@@ -460,7 +460,7 @@
               </div>
             </div>
             <p id="home-motivasi-text" class="home-editable text-xs sm:text-sm text-slate-600 leading-relaxed">
-              "Kelas XII adalah gerbang ikhtiar penentu langkah masa depan kalian. Jangan pernah takut menghadapi soal matematika yang tampak rumit—setiap rumus besar selalu tersusun dari konsep dasar yang sederhana. Jadikan setiap latihan soal sebagai ibadah menuntut ilmu, iringi dengan doa di sepertiga malam, dan buktikan bahwa santri SMAS Buq'atun Mubarakah mampu unggul dalam akhlak sekaligus cemerlang dalam sains dan TKA!"
+              "Kelas XII adalah gerbang ikhtiar penentu langkah masa depan kalian. Jangan pernah takut menghadapi soal matematika yang tampak rumit—setiap rumus besar selalu tersusun dari konsep dasar yang sederhana. Buktikan bahwa santri SMAS Buq'atun Mubarakah mampu unggul dalam akhlak sekaligus cemerlang dalam sains dan TKA!"
             </p>
           </div>
         </div>
@@ -2898,8 +2898,8 @@
         return `
           <div class="border-b-4 border-double border-pesantren-900 pb-3 mb-5 flex items-center justify-between gap-4">
             <div class="w-14 h-14 rounded-2xl bg-pesantren-900 text-islamicgold-400 flex flex-col items-center justify-center shrink-0 border border-islamicgold-400">
-              <span class="font-arabic text-base leading-none">بُقْعَةُ</span>
-              <span class="text-[9px] font-extrabold text-white mt-0.5">DARUL AMAN</span>
+              <span class="text-2xl font-extrabold text-islamicgold-400 leading-none">∑</span>
+                <span class="text-[6px] font-bold tracking-widest text-sky-200 mt-1">KELAS XII</span>
             </div>
             <div class="text-center flex-1">
               <p class="text-[11px] font-bold uppercase tracking-widest text-pesantren-800">Pondok Pesantren Darul Aman Gombara</p>
@@ -2924,14 +2924,14 @@
               <p class="font-bold text-slate-900">Kepala SMAS Buq'atun Mubarakah</p>
               <div class="h-14"></div>
               <p class="font-extrabold underline text-pesantren-950">Drs. Mashuri, M.Pd.</p>
-              <p class="text-[11px] text-slate-500">NIP. ............................</p>
+              <p class="text-[11px] text-slate-500">NIP. 196701311997021002</p>
             </div>
             <div class="text-right">
-              <p class="text-slate-600">Makassar, Tahun Pelajaran 2026/2027</p>
-              <p class="font-bold text-slate-900">Guru Mata Pelajaran Matematika Kelas XII</p>
+              <p class="text-slate-600">Makassar, ..............2026</p>
+              <p class="font-bold text-slate-900">Guru Matematika</p>
               <div class="h-14"></div>
               <p class="font-extrabold underline text-pesantren-950">Asbar, S.Pd., Gr.</p>
-              <p class="text-[11px] text-slate-500">NUPTK. ............................</p>
+              <p class="text-[11px] text-slate-500">NUPTK. 8156769670130103</p>
             </div>
           </div>
         `;
@@ -4681,7 +4681,7 @@
             <div><strong>Nama Santri:</strong> ${record.studentName}</div>
             <div><strong>Kelas / Rombel:</strong> ${record.studentClass}</div>
             <div><strong>Tanggal Pengerjaan:</strong> ${record.date}</div>
-            <div><strong>Nilai Akhir:</strong> <span style="font-size:14px;font-weight:800;color:#0b2952;">${record.score} / 100</span> (${record.score >= 75 ? "TUNTAS" : "REMEDIAL"})</div>
+            <div><strong>Nilai Akhir:</strong> <span style="font-size:14px;font-weight:800;color:#0b2952;">${record.score} / 100</span> (${record.score >= 85 ? "TUNTAS" : "REMEDIAL"})</div>
             <div class="col-span-2"><strong>Materi / Paket:</strong> ${record.title}</div>
             ${record.lockdownStatus ? `<div class="col-span-2"><strong>Catatan Pengawas Ujian:</strong> ${record.lockdownStatus}</div>` : ""}
           </div>
