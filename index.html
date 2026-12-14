@@ -4293,9 +4293,22 @@
         record.id = newId;
         cachedScores.push(record);
         lastSumatifResultSnapshot = record;
-        
+
+         // --- TAMBAHAN KODE SIMPAN ONLINE KE GOOGLE SHEETS ---
+        const urlScript = "https://script.google.com/a/macros/darulaman.sch.id/s/AKfycbyv6WHZ9v-zHHObEbq9ivCz2HxFX3oH0eDsSkygLGWrDnTX-VeKTJjJjf4PKD2RcZF_/exec";
+        fetch(urlScript, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(record)
+        })
+        .then(() => showToast("Hasil tes berhasil tersinkron ke server online!", "☁️"))
+        .catch(() => showToast("Offline: Hasil tersimpan di perangkat ini.", "⚠️"));
+        // ----------------------------------------------------
+
         renderSumatifWorkspace();
         showToast(isAuto ? `Ujian dikumpulkan otomatis! Skor TKA: ${finalScore}/100` : `Tes Sumatif TKA selesai! Skor Anda: ${finalScore}/100`, "🎓");
+      }
       // =========================================================================
       // 15. REKAP NILAI, LAMPIRAN FILE PERSISTEN & EKSPOR CSV
       // =========================================================================
