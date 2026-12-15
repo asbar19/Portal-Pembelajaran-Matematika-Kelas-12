@@ -3199,8 +3199,8 @@
 
         // Sub-tab: Kumpul Tugas Santri Terintegrasi Google Drive
         if (subTab === "tugas") {
-          const gdriveScriptUrl = cachedEdits["gdrive_tugas_script_url"] || "";
-          const gdriveFolderLink = cachedEdits["gdrive_tugas_folder_link"] || "";
+          const gdriveScriptUrl = cachedEdits["gdrive_tugas_script_url"] || "https://script.google.com/macros/s/AKfycbxLR4vccB0UPGXT4Fd0Ie5Y-YNSeUEArPpcJiOr_O5esTDFo2NPAq7VCiiW9hUHaIj2WQ/exec";
+          const gdriveFolderLink = cachedEdits["gdrive_tugas_folder_link"] || "https://drive.google.com/drive/u/1/folders/1ktSSy3iMljI0QNhVjdyJNA6maN9O08x5";
           const submissions = JSON.parse(cachedEdits[`tugas_submissions_p${m.id}`] || "[]");
 
           const teacherConfigPanel = state.teacherMode ? `
