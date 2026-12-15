@@ -581,16 +581,17 @@
               📅 Program Semester (Promes)
             </button>
             <button onclick="window.switchDocSubTab('modul')" id="subtab-modul" class="doc-subtab px-4 py-2 rounded-xl text-xs font-bold bg-sky-50 text-pesantren-900 hover:bg-sky-100">
-              📋 Modul Ajar
+              📋 Modul Ajar (Kurikulum Merdeka)
             </button>
             <button onclick="window.switchDocSubTab('bahan')" id="subtab-bahan" class="doc-subtab px-4 py-2 rounded-xl text-xs font-bold bg-sky-50 text-pesantren-900 hover:bg-sky-100">
-              📘 Bahan Ajar
+              📘 Bahan Ajar Lengkap
             </button>
             <button onclick="window.switchDocSubTab('lkpd')" id="subtab-lkpd" class="doc-subtab px-4 py-2 rounded-xl text-xs font-bold bg-sky-50 text-pesantren-900 hover:bg-sky-100">
-              📝 LKPD Digital
+              📝 LKPD Digital & Cetak
             </button>
+           <!-- TAMBAHKAN TOMBOL INI DI SEBELAH KANAN LKPD DIGITAL -->
             <button onclick="window.switchDocSubTab('tugas')" id="subtab-tugas" class="doc-subtab px-4 py-2 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-900 hover:bg-emerald-100 border border-emerald-200">
-              📤 Kumpul Tugas
+              📤 Kumpul Tugas (Google Drive)
             </button>
           </div>
         </div>
@@ -769,7 +770,6 @@
               </div>
             </div>
           </div>
-        </div>
 
         <div id="sumatif-workspace" class="bg-white rounded-3xl shadow-sm border border-sky-100 p-5 sm:p-8"></div>
 
@@ -2668,7 +2668,7 @@
           const el = document.getElementById(id);
           if (el) el.classList.toggle("hidden", !show);
         });
-        syncExamLockdownUI();
+       syncExamLockdownUI(); // <-- TAMBAHKAN BARIS INI
       }
 
       function toggleTeacherMode() {
@@ -2885,23 +2885,29 @@
         selectMeeting(nextId);
       }
 
-      function switchDocSubTab(sub) {
+     function switchDocSubTab(sub) {
         state.docSubTab = sub;
         state.docEditMode = false;
         updateEditButtonLabels();
-        ["promes", "modul", "bahan", "lkpd"].forEach(s => {
+        ["promes", "modul", "bahan", "lkpd", "tugas"].forEach(s => {
           const btn = document.getElementById(`subtab-${s}`);
           if (btn) {
-            btn.className = s === sub
-              ? "doc-subtab px-4 py-2 rounded-xl text-xs font-extrabold bg-pesantren-900 text-white"
-              : "doc-subtab px-4 py-2 rounded-xl text-xs font-bold bg-sky-50 text-pesantren-900 hover:bg-sky-100";
+            if (s === sub) {
+              btn.className = s === "tugas"
+                ? "doc-subtab px-4 py-2 rounded-xl text-xs font-extrabold bg-emerald-700 text-white shadow"
+                : "doc-subtab px-4 py-2 rounded-xl text-xs font-extrabold bg-pesantren-900 text-white";
+            } else {
+              btn.className = s === "tugas"
+                ? "doc-subtab px-4 py-2 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-900 hover:bg-emerald-100 border border-emerald-200"
+                : "doc-subtab px-4 py-2 rounded-xl text-xs font-bold bg-sky-50 text-pesantren-900 hover:bg-sky-100";
+            }
           }
         });
         renderPerangkatViewer();
       }
 
       // =========================================================================
-      // 10. GENERATOR DOKUMEN PERANGKAT PEMBELAJARAN (PROMES, MODUL, BAHAN, LKPD)
+      // 10. GENERATOR DOKUMEN PERANGKAT PEMBELAJARAN (PROMES, MODUL, BAHAN, LKPD, KUMPUL TUGAS)
       // =========================================================================
       function buildOfficialKopHTML(docLabel) {
         return `
@@ -3191,6 +3197,118 @@
           `;
         }
 
+        // Sub-tab: Kumpul Tugas Santri Terintegrasi Google Drive
+        if (subTab === "tugas") {
+          const gdriveScriptUrl = cachedEdits["gdrive_tugas_script_url"] || "";
+          const gdriveFolderLink = cachedEdits["gdrive_tugas_folder_link"] || "";
+          const submissions = JSON.parse(cachedEdits[`tugas_submissions_p${m.id}`] || "[]");
+
+          const teacherConfigPanel = state.teacherMode ? `
+            <div class="mb-6 p-5 rounded-2xl bg-amber-50 border-2 border-amber-300 space-y-3">
+              <div class="flex items-center justify-between">
+                <h4 class="text-xs sm:text-sm font-extrabold text-amber-950 uppercase">⚙️ Pengaturan Integrasi Folder Google Drive (Mode Guru)</h4>
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-950 text-[10px] font-extrabold">Khusus Guru</span>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                <div>
+                  <label class="font-bold text-slate-700 block mb-1">1. URL Web App Google Apps Script (Upload Otomatis ke Drive):</label>
+                  <input type="url" id="cfg-gdrive-script-url" value="${gdriveScriptUrl}" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 rounded-xl border border-amber-300 bg-white font-mono text-xs" />
+                </div>
+                <div>
+                  <label class="font-bold text-slate-700 block mb-1">2. Link Folder Google Drive Anda (Untuk Buka / Cek Tugas):</label>
+                  <input type="url" id="cfg-gdrive-folder-link" value="${gdriveFolderLink}" placeholder="https://drive.google.com/drive/folders/..." class="w-full px-3 py-2 rounded-xl border border-amber-300 bg-white font-mono text-xs" />
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <button onclick="window.saveGDriveTaskConfig()" class="px-4 py-2 rounded-xl bg-pesantren-900 hover:bg-pesantren-800 text-white text-xs font-extrabold shadow">
+                  💾 Simpan Konfigurasi Google Drive
+                </button>
+                ${gdriveFolderLink ? `<a href="${gdriveFolderLink}" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold">📂 Buka Folder Tugas di Google Drive ↗</a>` : ""}
+              </div>
+            </div>
+          ` : "";
+
+          const historyRows = submissions.length ? submissions.slice().reverse().map((item, idx) => `
+            <tr class="border-b border-slate-200 text-xs">
+              <td class="p-2.5 text-center font-bold">${idx + 1}</td>
+              <td class="p-2.5 text-slate-500">${item.submittedAt}</td>
+              <td class="p-2.5 font-extrabold text-pesantren-950">${item.studentName}</td>
+              <td class="p-2.5 text-center font-bold">${item.studentClass}</td>
+              <td class="p-2.5 text-slate-700">${item.fileName}</td>
+              <td class="p-2.5 text-center">
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${item.driveSynced ? "bg-emerald-100 text-emerald-800" : "bg-sky-100 text-pesantren-900"}">
+                  ${item.driveSynced ? "☁️ Terkirim ke Google Drive" : "💾 Tersimpan Lokal"}
+                </span>
+              </td>
+            </tr>
+          `).join("") : `<tr><td colspan="6" class="p-4 text-center text-xs text-slate-500">Belum ada tugas yang dikumpulkan pada Pertemuan ke-${m.id}.</td></tr>`;
+
+          return `
+            ${buildOfficialKopHTML(`PENGUMPULAN TUGAS SANTRI (TERINTEGRASI GOOGLE DRIVE) — PERTEMUAN KE-${m.id}`)}
+            ${teacherConfigPanel}
+
+            <div class="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-200 mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="text-xs sm:text-sm text-emerald-950">
+                <p class="font-extrabold">📤 Kumpul Tugas Pertemuan ${m.id}: ${m.title}</p>
+                <p class="text-xs text-emerald-800 mt-0.5">Unggah file hasil pengerjaan tugas/LKPD (PDF, DOCX, JPG/PNG) agar otomatis tersimpan ke folder Google Drive guru pengampu.</p>
+              </div>
+              ${gdriveFolderLink ? `<a href="${gdriveFolderLink}" target="_blank" rel="noopener" class="shrink-0 px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold shadow">📂 Lihat Folder Google Drive ↗</a>` : ""}
+            </div>
+
+            <div class="p-5 rounded-2xl border border-slate-300 bg-slate-50/60 space-y-4 text-xs sm:text-sm">
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Nama Lengkap Santri *</label>
+                  <input type="text" id="tugas-student-name" placeholder="Masukkan nama lengkap..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs font-semibold" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Kelas / Rombel *</label>
+                  <select id="tugas-student-class" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs font-bold">
+                    <option value="XII-A1">XII-A1</option>
+                    <option value="XII-A2">XII-A2</option>
+                    <option value="XII-A3">XII-A3</option>
+                    <option value="XII-B1">XII-B1</option>
+                    <option value="XII-B2">XII-B2</option>
+                    <option value="XII-B3">XII-B3</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Pilih File Tugas (Maks 10 MB) *</label>
+                  <input type="file" id="tugas-file-input" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png,.xlsx,.pptx" class="w-full text-xs text-slate-600 file:mr-2 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-emerald-100 file:text-emerald-900" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Catatan Tambahan (Opsional)</label>
+                <input type="text" id="tugas-note-input" placeholder="Contoh: Tugas LKPD Pertemuan ${m.id} sudah selesai dikerjakan..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs" />
+              </div>
+              <div class="flex justify-end">
+                <button id="btn-submit-tugas-gdrive" onclick="window.submitStudentTaskToGDrive(${m.id})" class="px-6 py-3 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-extrabold shadow-lg">
+                  🚀 Kirim Tugas ke Google Drive
+                </button>
+              </div>
+            </div>
+
+            <div class="mt-6 space-y-2">
+              <h4 class="text-xs font-extrabold uppercase text-pesantren-900">📋 Riwayat Pengumpulan Tugas Pertemuan Ke-${m.id}</h4>
+              <div class="overflow-x-auto">
+                <table class="w-full border-collapse border border-slate-300 text-left">
+                  <thead>
+                    <tr class="bg-pesantren-900 text-white text-xs">
+                      <th class="p-2.5 text-center w-12">No</th>
+                      <th class="p-2.5 w-36">Waktu Kirim</th>
+                      <th class="p-2.5">Nama Santri</th>
+                      <th class="p-2.5 text-center w-24">Kelas</th>
+                      <th class="p-2.5">Nama File</th>
+                      <th class="p-2.5 text-center w-44">Status Integrasi</th>
+                    </tr>
+                  </thead>
+                  <tbody>${historyRows}</tbody>
+                </table>
+              </div>
+            </div>
+          `;
+        }
+        
         // Sub-tab: LKPD Digital & Cetak (Auto-save ke IndexedDB)
         const savedLkpd1 = cachedEdits[`lkpd_xii_p${m.id}_ans1`] || "";
         const savedLkpd2 = cachedEdits[`lkpd_xii_p${m.id}_ans2`] || "";
@@ -3874,7 +3992,9 @@
 
       function syncExamLockdownUI() {
         const locked = isExamLocked();
-        // Kunci/buka tab navigasi portal lainnya
+        const canEditExamCfg = Boolean(state.teacherMode && !locked);
+
+        // Kunci/buka tab navigasi portal lainnya saat ujian berlangsung
         ["home", "perangkat", "kuis", "rekap"].forEach(tabName => {
           const navBtn = document.getElementById(`nav-${tabName}`);
           if (!navBtn) return;
@@ -3887,7 +4007,6 @@
           }
         });
 
-        // Kunci tombol Mode Guru & dropdown paket soal selama ujian berlangsung
         const btnTeacher = document.getElementById("btn-teacher-mode");
         if (btnTeacher) {
           btnTeacher.disabled = Boolean(locked && examLockConfig.lockPortal);
@@ -3904,11 +4023,142 @@
           btnStartTop.textContent = locked ? "🔒 Ujian Berlangsung" : "🚀 Mulai Ujian";
         }
 
-        // Disable perubahan panel pengaturan lockdown saat ujian sedang berjalan
+        // Pengaturan Pengawas Ujian TERKUNCI kecuali Mode Guru Aktif (dan ujian tidak sedang berlangsung)
         ["cfg-lock-portal", "cfg-detect-tab", "cfg-fullscreen-anticopy", "cfg-max-violations"].forEach(id => {
           const el = document.getElementById(id);
-          if (el) el.disabled = locked;
+          if (el) {
+            el.disabled = !canEditExamCfg;
+            el.classList.toggle("opacity-70", !canEditExamCfg);
+            el.classList.toggle("cursor-not-allowed", !canEditExamCfg);
+          }
         });
+
+        document.querySelectorAll(".exam-cfg-label").forEach(lbl => {
+          lbl.classList.toggle("opacity-70", !canEditExamCfg);
+          lbl.classList.toggle("cursor-not-allowed", !canEditExamCfg);
+          lbl.classList.toggle("cursor-pointer", canEditExamCfg);
+        });
+
+        const roleBadge = document.getElementById("exam-lockdown-role-badge");
+        if (roleBadge) {
+          if (canEditExamCfg) {
+            roleBadge.textContent = "🔓 Mode Guru Aktif (Dapat Diedit)";
+            roleBadge.className = "px-3 py-1 rounded-full text-[11px] font-extrabold bg-islamicgold-400/25 text-islamicgold-400 border border-islamicgold-400/50";
+          } else {
+            roleBadge.textContent = "🔒 Terkunci (Aktifkan Mode Guru untuk Mengedit)";
+            roleBadge.className = "px-3 py-1 rounded-full text-[11px] font-extrabold bg-rose-500/25 text-rose-200 border border-rose-400/40";
+          }
+        }
+      }
+
+      async function saveGDriveTaskConfig() {
+        const scriptUrl = (document.getElementById("cfg-gdrive-script-url")?.value || "").trim();
+        const folderLink = (document.getElementById("cfg-gdrive-folder-link")?.value || "").trim();
+        cachedEdits["gdrive_tugas_script_url"] = scriptUrl;
+        cachedEdits["gdrive_tugas_folder_link"] = folderLink;
+        await dbPut("edits", { key: "gdrive_tugas_script_url", value: scriptUrl });
+        await dbPut("edits", { key: "gdrive_tugas_folder_link", value: folderLink });
+        renderPerangkatViewer();
+        showToast("Konfigurasi Folder Google Drive berhasil disimpan!", "✓");
+      }
+
+      async function submitStudentTaskToGDrive(meetingId) {
+        const studentName = (document.getElementById("tugas-student-name")?.value || "").trim();
+        const studentClass = document.getElementById("tugas-student-class")?.value || "XII-A1";
+        const note = (document.getElementById("tugas-note-input")?.value || "").trim();
+        const fileInput = document.getElementById("tugas-file-input");
+
+        if (!studentName) {
+          showToast("Harap isi Nama Lengkap Santri terlebih dahulu!", "⚠️");
+          return;
+        }
+        if (!fileInput || !fileInput.files || !fileInput.files.length) {
+          showToast("Harap pilih file tugas yang akan dikirim!", "⚠️");
+          return;
+        }
+
+        const file = fileInput.files[0];
+        if (file.size > 10 * 1024 * 1024) {
+          showToast("Ukuran file maksimal 10 MB.", "⚠️");
+          return;
+        }
+
+        const btn = document.getElementById("btn-submit-tugas-gdrive");
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = "⏳ Mengunggah ke Google Drive...";
+        }
+
+        const m = MEETINGS_XII.find(x => x.id === meetingId) || MEETINGS_XII[0];
+        const scriptUrl = cachedEdits["gdrive_tugas_script_url"] || "";
+
+        const reader = new FileReader();
+        reader.onload = async (e) => {
+          const dataUrl = e.target.result;
+          const base64Data = dataUrl.split(",")[1];
+          const formattedFileName = `Pertemuan_${meetingId}_${studentClass}_${studentName.replace(/\s+/g, "_")}_${file.name}`;
+          let driveSynced = false;
+
+          if (scriptUrl) {
+            try {
+              await fetch(scriptUrl, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  action: "uploadTugas",
+                  pertemuan: meetingId,
+                  materi: m.title.replace(/\$/g, ""),
+                  studentName,
+                  studentClass,
+                  note,
+                  fileName: formattedFileName,
+                  mimeType: file.type || "application/octet-stream",
+                  base64Data
+                })
+              });
+              driveSynced = true;
+            } catch (err) {
+              console.warn("Gagal kirim ke Apps Script:", err);
+            }
+          }
+
+          // Simpan juga ke arsip lokal browser sebagai cadangan
+          const fileRecord = {
+            scope: `Tugas Pertemuan ${meetingId}`,
+            title: `Tugas ${studentName} (${studentClass})`,
+            fileName: formattedFileName,
+            mimeType: file.type || "application/octet-stream",
+            size: file.size,
+            dataUrl,
+            uploadedAt: new Date().toLocaleString("id-ID")
+          };
+          const fId = await dbPut("files", fileRecord);
+          fileRecord.id = fId;
+          cachedFiles.push(fileRecord);
+
+          const subKey = `tugas_submissions_p${meetingId}`;
+          const list = JSON.parse(cachedEdits[subKey] || "[]");
+          list.push({
+            submittedAt: new Date().toLocaleString("id-ID"),
+            studentName,
+            studentClass,
+            fileName: formattedFileName,
+            note,
+            driveSynced
+          });
+          cachedEdits[subKey] = JSON.stringify(list);
+          await dbPut("edits", { key: subKey, value: cachedEdits[subKey] });
+
+          renderPerangkatViewer();
+          showToast(
+            driveSynced
+              ? "Tugas berhasil dikirim langsung ke Folder Google Drive!"
+              : "Tugas tersimpan di portal! (Aktifkan Mode Guru untuk menautkan URL Apps Script Google Drive)",
+            driveSynced ? "☁️" : "✓"
+          );
+        };
+        reader.readAsDataURL(file);
       }
 
       function enterExamFullscreenSafely() {
@@ -4973,10 +5223,12 @@
         exportLastQuizResultPDF,
         exportLastSumatifResultPDF,
         exportScoreRecordPDF,
-        exportRekapPDF
+        exportRekapPDF,
+        saveGDriveTaskConfig,
+        submitStudentTaskToGDrive
       });
 
-      window.addEventListener("DOMContentLoaded", async () => {
+     window.addEventListener("DOMContentLoaded", async () => {
         await loadAllPersistentData();
         renderCurriculumMapChips();
         syncSemesterSelectors();
@@ -4984,6 +5236,7 @@
         syncQuizSelectors();
         populateSumatifPackageSelect();
         updateExamSecurityConfig();
+        syncExamLockdownUI(); // <-- TAMBAHKAN BARIS INI AGAR PENGAWAS UJIAN TERKUNCI SAAT HALAMAN DIBUKA
         applyHomeSavedTexts();
         renderMathSafely(document.body);
       });
