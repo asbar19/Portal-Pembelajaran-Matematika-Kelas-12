@@ -3197,10 +3197,9 @@
           `;
         }
 
-        // Sub-tab: Kumpul Tugas Santri Terintegrasi Google Drive
+       // Sub-tab: Kumpul Tugas Santri Terintegrasi Google Drive
         if (subTab === "tugas") {
           const gdriveScriptUrl = cachedEdits["gdrive_tugas_script_url"] || "https://script.google.com/macros/s/AKfycbxLR4vccB0UPGXT4Fd0Ie5Y-YNSeUEArPpcJiOr_O5esTDFo2NPAq7VCiiW9hUHaIj2WQ/exec";
-          const gdriveFolderLink = cachedEdits["gdrive_tugas_folder_link"] || "https://drive.google.com/drive/u/1/folders/1ktSSy3iMljI0QNhVjdyJNA6maN9O08x5";
           const submissions = JSON.parse(cachedEdits[`tugas_submissions_p${m.id}`] || "[]");
 
           const historyRows = submissions.length ? submissions.slice().reverse().map((item, idx) => `
@@ -3218,12 +3217,12 @@
             </tr>
           `).join("") : `<tr><td colspan="6" class="p-4 text-center text-xs text-slate-500">Belum ada tugas yang dikumpulkan pada Pertemuan ke-${m.id}.</td></tr>`;
 
-            <div class="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-200 mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          return `
+            <div class="p-5 rounded-2xl bg-emerald-50/70 border border-emerald-200 mb-5">
               <div class="text-xs sm:text-sm text-emerald-950">
                 <p class="font-extrabold">📤 Kumpul Tugas Pertemuan ${m.id}: ${m.title}</p>
                 <p class="text-xs text-emerald-800 mt-0.5">Unggah file hasil pengerjaan tugas/LKPD (PDF, DOCX, JPG/PNG) agar otomatis tersimpan ke folder Google Drive guru pengampu.</p>
               </div>
-              ${gdriveFolderLink ? `<a href="${gdriveFolderLink}" target="_blank" rel="noopener" class="shrink-0 px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold shadow">📂 Lihat Folder Google Drive ↗</a>` : ""}
             </div>
 
             <div class="p-5 rounded-2xl border border-slate-300 bg-slate-50/60 space-y-4 text-xs sm:text-sm">
