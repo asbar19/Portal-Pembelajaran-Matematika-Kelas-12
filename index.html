@@ -677,12 +677,6 @@
               <button id="btn-edit-sumatif" onclick="window.toggleSumatifEditMode()" class="hidden px-3.5 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-xs font-extrabold">
                 ✏️ Edit Paket Soal TKA
               </button>
-              <button id="btn-download-tka-pdf" onclick="window.exportCurrentSumatifQuestionsPDF()" class="px-4 py-2.5 rounded-xl bg-pesantren-800 hover:bg-pesantren-900 text-white text-xs font-extrabold shadow flex items-center gap-1.5">
-  <span>📥</span> Unduh Soal TKA PDF A4
-</button>
-<button id="btn-preview-tka-print" onclick="window.printCurrentSumatifQuestionsA4()" class="px-4 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-pesantren-900 border border-sky-200 text-xs font-extrabold flex items-center gap-1.5">
-  <span>🖨️</span> Pratinjau & Cetak Soal TKA
-</button>
               <button id="btn-upload-sumatif" onclick="window.openSumatifUpload()" class="hidden px-3.5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-extrabold">
                 📎 Unggah Naskah TKA
               </button>
@@ -4641,7 +4635,7 @@
         try {
           if (statusEl) statusEl.textContent = "Mengonversi & Mengunduh File PDF A4...";
           const opt = {
-            margin: [5, 5, 5, 5],
+            margin: [10, 10, 10, 10],
             filename,
             image: { type: "jpeg", quality: 0.96 },
             html2canvas: { scale: 2, useCORS: true, logging: false, scrollY: 0 },
