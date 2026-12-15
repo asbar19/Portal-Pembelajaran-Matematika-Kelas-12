@@ -4193,8 +4193,8 @@
           resultBanner = `
             <div class="mb-6 p-5 rounded-3xl bg-gradient-to-r from-pesantren-950 to-pesantren-800 text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-lg">
               <div>
-                <span class="px-3 py-0.5 rounded-full text-[11px] font-extrabold ${snap.score >= 75 ? "bg-emerald-600" : "bg-amber-600"}">
-                  ${snap.score >= 75 ? "LULUS STANDAR TKA (≥ 75)" : "PERLU REMEDIAL (< 75)"}
+                <span class="px-3 py-0.5 rounded-full text-[11px] font-extrabold ${snap.score >= 85 ? "bg-emerald-600" : "bg-amber-600"}">
+                  ${snap.score >= 85 ? "LULUS STANDAR TKA (≥ 85)" : "PERLU REMEDIAL (< 85)"}
                 </span>
                 <h4 class="text-xl sm:text-2xl font-extrabold mt-1">Skor Tes Sumatif TKA: ${snap.score} / 100</h4>
                 <p class="text-xs text-sky-200 mt-0.5">Peserta: <strong>${snap.studentName}</strong> (${snap.studentClass}) • ${snap.lockdownStatus || "Selesai Normal"}</p>
@@ -4258,16 +4258,23 @@
 
         let totalPts = 0;
         const details = sumatifState.questions.map((q, idx) => {
-          const frac = computeQuestionScoreFraction(q, sumatifState.userAnswers[idx]);
+          const userAns = sumatifState.userAnswers[idx];
+          const frac = computeQuestionScoreFraction(q, userAns);
           totalPts += frac;
           return {
             no: idx + 1,
+            type: q.type || "pg",
             stem: q.stem,
+            options: q.options ? [...q.options] : [],
+            statements: q.statements ? [...q.statements] : [],
+            pairs: q.pairs ? q.pairs.map(p => ({ ...p })) : [],
+            answer: q.answer,
+            answers: q.answers ? [...q.answers] : [],
+            userAnswer: userAns !== undefined ? JSON.parse(JSON.stringify(userAns)) : null,
             earned: Math.round(frac * 100),
             explanation: q.explanation
           };
         });
-
         const finalScore = Math.round((totalPts / sumatifState.questions.length) * 100);
         sumatifState.started = false;
         sumatifState.submitted = true;
@@ -4674,29 +4681,168 @@
         openPrintPreviewModal("Pratinjau Perangkat Pembelajaran A4 — Kelas XII", container.innerHTML, fname);
       }
 
+     function renderReportQuestionOptionsHTML(d) {
+        if (!d.type) return "";
+
+        // 1. Pilihan Ganda Tunggal (A - E)
+        if (d.type === "pg" && Array.isArray(d.options)) {
+          const items = d.options.map((opt, idx) => {
+            const letter = String.fromCharCode(65 + idx);
+            const isCorrect = idx === d.answer;
+            const isChosen = idx === d.userAnswer;
+            let bg = "#ffffff", border = "#cbd5e1", badge = "";
+
+            if (isCorrect && isChosen) {
+              bg = "#ecfdf5"; border = "#10b981";
+              badge = `<span style="font-size:10px;font-weight:800;color:#047857;margin-left:6px;">[✓ Jawaban Anda • Benar]</span>`;
+            } else if (isCorrect) {
+              bg = "#ecfdf5"; border = "#10b981";
+              badge = `<span style="font-size:10px;font-weight:800;color:#047857;margin-left:6px;">[✓ Kunci Jawaban]</span>`;
+            } else if (isChosen) {
+              bg = "#fef2f2"; border = "#ef4444";
+              badge = `<span style="font-size:10px;font-weight:800;color:#b91c1c;margin-left:6px;">[✕ Jawaban Anda]</span>`;
+            }
+
+            return `
+              <div style="padding:5px 8px;margin-bottom:4px;border:1px solid ${border};border-radius:6px;background:${bg};font-size:11px;line-height:1.45;word-break:break-word;">
+                <strong>${letter}.</strong> ${opt} ${badge}
+              </div>
+            `;
+          }).join("");
+
+          const emptyNote = (d.userAnswer === null || d.userAnswer === undefined)
+            ? `<div style="font-size:10px;color:#b91c1c;font-weight:700;margin-bottom:4px;">Status: Tidak dijawab peserta</div>`
+            : "";
+          return `<div style="margin:6px 0 8px 0;">${emptyNote}${items}</div>`;
+        }
+
+        // 2. PGK Benar / Salah
+        if (d.type === "pgk" && Array.isArray(d.statements)) {
+          const userArr = Array.isArray(d.userAnswer) ? d.userAnswer : [];
+          const trs = d.statements.map((st, idx) => {
+            const keyText = d.answers[idx] ? "Benar" : "Salah";
+            const stuVal = userArr[idx];
+            const stuText = stuVal === true ? "Benar" : (stuVal === false ? "Salah" : "Kosong");
+            const rowBg = stuVal === d.answers[idx] ? "#ecfdf5" : "#fef2f2";
+            return `
+              <tr style="background:${rowBg};">
+                <td style="padding:5px 6px;border:1px solid #cbd5e1;word-break:break-word;">${st}</td>
+                <td style="padding:5px 6px;border:1px solid #cbd5e1;text-align:center;font-weight:700;">${stuText}</td>
+                <td style="padding:5px 6px;border:1px solid #cbd5e1;text-align:center;font-weight:700;color:#047857;">${keyText}</td>
+              </tr>
+            `;
+          }).join("");
+
+          return `
+            <table style="width:100%;table-layout:fixed;border-collapse:collapse;margin:6px 0 8px 0;font-size:10.5px;">
+              <thead>
+                <tr style="background:#f1f5f9;">
+                  <th style="padding:5px 6px;border:1px solid #cbd5e1;text-align:left;width:64%;">Pernyataan</th>
+                  <th style="padding:5px 6px;border:1px solid #cbd5e1;text-align:center;width:18%;">Jawaban Anda</th>
+                  <th style="padding:5px 6px;border:1px solid #cbd5e1;text-align:center;width:18%;">Kunci</th>
+                </tr>
+              </thead>
+              <tbody>${trs}</tbody>
+            </table>
+          `;
+        }
+
+        // 3. PGK Pilih > 1 Jawaban (MCMA)
+        if (d.type === "mcma" && Array.isArray(d.options)) {
+          const chosenSet = Array.isArray(d.userAnswer) ? d.userAnswer : [];
+          const items = d.options.map((opt, idx) => {
+            const isCorrect = Array.isArray(d.answers) && d.answers.includes(idx);
+            const isChosen = chosenSet.includes(idx);
+            let bg = "#ffffff", border = "#cbd5e1", badge = "";
+
+            if (isCorrect && isChosen) {
+              bg = "#ecfdf5"; border = "#10b981";
+              badge = `<span style="font-size:10px;font-weight:800;color:#047857;margin-left:6px;">[✓ Dipilih & Benar]</span>`;
+            } else if (isCorrect) {
+              bg = "#ecfdf5"; border = "#10b981";
+              badge = `<span style="font-size:10px;font-weight:800;color:#047857;margin-left:6px;">[✓ Kunci Jawaban]</span>`;
+            } else if (isChosen) {
+              bg = "#fef2f2"; border = "#ef4444";
+              badge = `<span style="font-size:10px;font-weight:800;color:#b91c1c;margin-left:6px;">[✕ Pilihan Salah]</span>`;
+            }
+
+            return `
+              <div style="padding:5px 8px;margin-bottom:4px;border:1px solid ${border};border-radius:6px;background:${bg};font-size:11px;line-height:1.45;word-break:break-word;">
+                <strong>${isChosen ? "☑" : "☐"}</strong> ${opt} ${badge}
+              </div>
+            `;
+          }).join("");
+          return `<div style="margin:6px 0 8px 0;">${items}</div>`;
+        }
+
+        // 4. Menjodohkan Pasangan
+        if (d.type === "matching" && Array.isArray(d.pairs)) {
+          const ansMap = (d.userAnswer && typeof d.userAnswer === "object") ? d.userAnswer : {};
+          const trs = d.pairs.map((p, idx) => {
+            const stuRight = ansMap[idx] || "(Belum dipilih)";
+            const rowBg = stuRight === p.right ? "#ecfdf5" : "#fef2f2";
+            return `
+              <tr style="background:${rowBg};">
+                <td style="padding:5px 6px;border:1px solid #cbd5e1;word-break:break-word;">${idx + 1}. ${p.left}</td>
+                <td style="padding:5px 6px;border:1px solid #cbd5e1;word-break:break-word;">${stuRight}</td>
+                <td style="padding:5px 6px;border:1px solid #cbd5e1;font-weight:700;color:#047857;word-break:break-word;">${p.right}</td>
+              </tr>
+            `;
+          }).join("");
+
+          return `
+            <table style="width:100%;table-layout:fixed;border-collapse:collapse;margin:6px 0 8px 0;font-size:10.5px;">
+              <thead>
+                <tr style="background:#f1f5f9;">
+                  <th style="padding:5px 6px;border:1px solid #cbd5e1;text-align:left;width:40%;">Premis / Soal</th>
+                  <th style="padding:5px 6px;border:1px solid #cbd5e1;text-align:left;width:30%;">Pasangan Anda</th>
+                  <th style="padding:5px 6px;border:1px solid #cbd5e1;text-align:left;width:30%;">Kunci Pasangan</th>
+                </tr>
+              </thead>
+              <tbody>${trs}</tbody>
+            </table>
+          `;
+        }
+
+        return "";
+      }
+
       function buildScoreReportHTML(record) {
-        const rows = (record.details || []).map(d => `
-          <div class="p-3 rounded-xl border border-slate-200 mb-2 pdf-avoid-break text-xs">
-            <div class="flex justify-between font-bold text-pesantren-950 mb-1">
-              <span>Soal No. ${d.no}</span>
-              <span>Capaian: ${d.earned}%</span>
+        const typeLabelMap = {
+          pg: "Pilihan Ganda",
+          pgk: "PGK Benar/Salah",
+          mcma: "PGK Pilih >1 Jawaban",
+          matching: "Menjodohkan"
+        };
+
+        const rows = (record.details || []).map(d => {
+          const typeLabel = d.type ? ` (${typeLabelMap[d.type] || d.type.toUpperCase()})` : "";
+          return `
+            <div class="p-3 rounded-xl border border-slate-300 mb-3 pdf-avoid-break text-xs" style="box-sizing:border-box;width:100%;word-break:break-word;">
+              <div style="display:flex;justify-content:space-between;align-items:center;font-weight:800;color:#071b36;margin-bottom:4px;border-bottom:1px solid #e2e8f0;padding-bottom:4px;">
+                <span>Soal No. ${d.no}${typeLabel}</span>
+                <span style="color:${d.earned >= 100 ? "#047857" : (d.earned > 0 ? "#b45309" : "#b91c1c")};">Skor Butir: ${d.earned}%</span>
+              </div>
+              <div style="color:#0f172a;margin-bottom:6px;line-height:1.5;">${d.stem}</div>
+              ${renderReportQuestionOptionsHTML(d)}
+              <div style="color:#1e293b;background:#f0f9ff;border:1px solid #bae6fd;padding:6px 8px;border-radius:6px;font-size:11px;line-height:1.45;">
+                <strong style="color:#0b2952;">Pembahasan:</strong> ${d.explanation}
+              </div>
             </div>
-            <p class="text-slate-800 mb-1">${d.stem}</p>
-            <p class="text-slate-600 bg-sky-50 p-2 rounded-lg"><strong>Pembahasan:</strong> ${d.explanation}</p>
-          </div>
-        `).join("");
+          `;
+        }).join("");
 
         return `
           ${buildOfficialKopHTML(`LAPORAN HASIL EVALUASI & PEMBAHASAN — ${record.category.toUpperCase()}`)}
-          <div class="grid grid-cols-2 gap-2 text-xs bg-slate-50 p-3.5 rounded-xl border border-slate-200 mb-4">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:11px;background:#f8fafc;padding:10px 12px;border-radius:8px;border:1px solid #cbd5e1;margin-bottom:12px;">
             <div><strong>Nama Santri:</strong> ${record.studentName}</div>
             <div><strong>Kelas / Rombel:</strong> ${record.studentClass}</div>
-            <div><strong>Tanggal Pengerjaan:</strong> ${record.date}</div>
-            <div><strong>Nilai Akhir:</strong> <span style="font-size:14px;font-weight:800;color:#0b2952;">${record.score} / 100</span> (${record.score >= 85 ? "TUNTAS" : "REMEDIAL"})</div>
-            <div class="col-span-2"><strong>Materi / Paket:</strong> ${record.title}</div>
-            ${record.lockdownStatus ? `<div class="col-span-2"><strong>Catatan Pengawas Ujian:</strong> ${record.lockdownStatus}</div>` : ""}
+            <div><strong>Waktu Selesai:</strong> ${record.date}</div>
+            <div><strong>Nilai Akhir:</strong> <span style="font-size:13px;font-weight:800;color:#0b2952;">${record.score} / 100</span> (${record.score >= 85 ? "TUNTAS (≥ 85)" : "REMEDIAL (< 85)"})</div>
+            <div style="grid-column:1 / -1;"><strong>Paket Evaluasi:</strong> ${record.title}</div>
+            ${record.lockdownStatus ? `<div style="grid-column:1 / -1;"><strong>Catatan Pengawas Ujian:</strong> ${record.lockdownStatus}</div>` : ""}
           </div>
-          <h4 class="text-xs font-extrabold uppercase text-pesantren-900 mb-2">Rincian Analisis & Pembahasan Soal:</h4>
+          <h4 style="font-size:11px;font-weight:800;text-transform:uppercase;color:#0b2952;margin-bottom:8px;">Naskah Soal Lengkap, Pilihan Jawaban & Pembahasan:</h4>
           ${rows}
           ${buildOfficialSignatureHTML()}
         `;
