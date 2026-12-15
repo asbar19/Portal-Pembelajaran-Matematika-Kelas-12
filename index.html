@@ -4022,17 +4022,6 @@
         }
       }
 
-      async function saveGDriveTaskConfig() {
-        const scriptUrl = (document.getElementById("cfg-gdrive-script-url")?.value || "").trim();
-        const folderLink = (document.getElementById("cfg-gdrive-folder-link")?.value || "").trim();
-        cachedEdits["gdrive_tugas_script_url"] = scriptUrl;
-        cachedEdits["gdrive_tugas_folder_link"] = folderLink;
-        await dbPut("edits", { key: "gdrive_tugas_script_url", value: scriptUrl });
-        await dbPut("edits", { key: "gdrive_tugas_folder_link", value: folderLink });
-        renderPerangkatViewer();
-        showToast("Konfigurasi Folder Google Drive berhasil disimpan!", "✓");
-      }
-
       async function submitStudentTaskToGDrive(meetingId) {
         const studentName = (document.getElementById("tugas-student-name")?.value || "").trim();
         const studentClass = document.getElementById("tugas-student-class")?.value || "XII-A1";
