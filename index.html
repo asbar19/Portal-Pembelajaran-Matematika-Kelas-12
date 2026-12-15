@@ -2882,27 +2882,21 @@
         selectMeeting(nextId);
       }
 
-     function switchDocSubTab(sub) {
-        state.docSubTab = sub;
-        state.docEditMode = false;
-        updateEditButtonLabels();
-        ["promes", "modul", "bahan", "lkpd", "tugas"].forEach(s => {
-          const btn = document.getElementById(`subtab-${s}`);
-          if (btn) {
-            if (s === sub) {
-              btn.className = s === "tugas"
-                ? "doc-subtab px-4 py-2 rounded-xl text-xs font-extrabold bg-emerald-700 text-white shadow"
-                : "doc-subtab px-4 py-2 rounded-xl text-xs font-extrabold bg-pesantren-900 text-white";
-            } else {
-              btn.className = s === "tugas"
-                ? "doc-subtab px-4 py-2 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-900 hover:bg-emerald-100 border border-emerald-200"
-                : "doc-subtab px-4 py-2 rounded-xl text-xs font-bold bg-sky-50 text-pesantren-900 hover:bg-sky-100";
-            }
-          }
-        });
-        renderPerangkatViewer();
-      }
-
+    function switchDocSubTab(sub) {
+  state.docSubTab = sub;
+  state.docEditMode = false;
+  updateEditButtonLabels();
+  ["promes", "modul", "bahan", "lkpd"].forEach(s => {
+    const btn = document.getElementById(`subtab-${s}`);
+    if (btn) {
+      btn.className = s === sub
+        ? "doc-subtab px-4 py-2 rounded-xl text-xs font-extrabold bg-pesantren-900 text-white"
+        : "doc-subtab px-4 py-2 rounded-xl text-xs font-bold bg-sky-50 text-pesantren-900 hover:bg-sky-100";
+    }
+  });
+  renderPerangkatViewer();
+}
+      
       // =========================================================================
       // 10. GENERATOR DOKUMEN PERANGKAT PEMBELAJARAN (PROMES, MODUL, BAHAN, LKPD)
       // =========================================================================
@@ -3934,105 +3928,6 @@
             roleBadge.className = "px-3 py-1 rounded-full text-[11px] font-extrabold bg-rose-500/25 text-rose-200 border border-rose-400/40";
           }
         }
-      }
-
-      async function submitStudentTaskToGDrive(meetingId) {
-        const studentName = (document.getElementById("tugas-student-name")?.value || "").trim();
-        const studentClass = document.getElementById("tugas-student-class")?.value || "XII-A1";
-        const note = (document.getElementById("tugas-note-input")?.value || "").trim();
-        const fileInput = document.getElementById("tugas-file-input");
-
-        if (!studentName) {
-          showToast("Harap isi Nama Lengkap Santri terlebih dahulu!", "⚠️");
-          return;
-        }
-        if (!fileInput || !fileInput.files || !fileInput.files.length) {
-          showToast("Harap pilih file tugas yang akan dikirim!", "⚠️");
-          return;
-        }
-
-        const file = fileInput.files[0];
-        if (file.size > 10 * 1024 * 1024) {
-          showToast("Ukuran file maksimal 10 MB.", "⚠️");
-          return;
-        }
-
-        const btn = document.getElementById("btn-submit-tugas-gdrive");
-        if (btn) {
-          btn.disabled = true;
-          btn.textContent = "⏳ Mengunggah ke Google Drive...";
-        }
-
-        const m = MEETINGS_XII.find(x => x.id === meetingId) || MEETINGS_XII[0];
-       const scriptUrl = cachedEdits["gdrive_tugas_script_url"] || "https://script.google.com/macros/s/AKfycbxLR4vccB0UPGXT4Fd0Ie5Y-YNSeUEArPpcJiOr_O5esTDFo2NPAq7VCiiW9hUHaIj2WQ/exec";
-
-        const reader = new FileReader();
-        reader.onload = async (e) => {
-          const dataUrl = e.target.result;
-          const base64Data = dataUrl.split(",")[1];
-          const formattedFileName = `Pertemuan_${meetingId}_${studentClass}_${studentName.replace(/\s+/g, "_")}_${file.name}`;
-          let driveSynced = false;
-
-          if (scriptUrl) {
-            try {
-              await fetch(scriptUrl, {
-                method: "POST",
-                mode: "no-cors",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                  action: "uploadTugas",
-                  pertemuan: meetingId,
-                  materi: m.title.replace(/\$/g, ""),
-                  studentName,
-                  studentClass,
-                  note,
-                  fileName: formattedFileName,
-                  mimeType: file.type || "application/octet-stream",
-                  base64Data
-                })
-              });
-              driveSynced = true;
-            } catch (err) {
-              console.warn("Gagal kirim ke Apps Script:", err);
-            }
-          }
-
-          // Simpan juga ke arsip lokal browser sebagai cadangan
-          const fileRecord = {
-            scope: `Tugas Pertemuan ${meetingId}`,
-            title: `Tugas ${studentName} (${studentClass})`,
-            fileName: formattedFileName,
-            mimeType: file.type || "application/octet-stream",
-            size: file.size,
-            dataUrl,
-            uploadedAt: new Date().toLocaleString("id-ID")
-          };
-          const fId = await dbPut("files", fileRecord);
-          fileRecord.id = fId;
-          cachedFiles.push(fileRecord);
-
-          const subKey = `tugas_submissions_p${meetingId}`;
-          const list = JSON.parse(cachedEdits[subKey] || "[]");
-          list.push({
-            submittedAt: new Date().toLocaleString("id-ID"),
-            studentName,
-            studentClass,
-            fileName: formattedFileName,
-            note,
-            driveSynced
-          });
-          cachedEdits[subKey] = JSON.stringify(list);
-          await dbPut("edits", { key: subKey, value: cachedEdits[subKey] });
-
-          renderPerangkatViewer();
-          showToast(
-            driveSynced
-              ? "Tugas berhasil dikirim langsung ke Folder Google Drive!"
-              : "Tugas tersimpan di portal! (Aktifkan Mode Guru untuk menautkan URL Apps Script Google Drive)",
-            driveSynced ? "☁️" : "✓"
-          );
-        };
-        reader.readAsDataURL(file);
       }
 
       function enterExamFullscreenSafely() {
