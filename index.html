@@ -770,6 +770,7 @@
               </div>
             </div>
           </div>
+        </div>
 
         <div id="sumatif-workspace" class="bg-white rounded-3xl shadow-sm border border-sky-100 p-5 sm:p-8"></div>
 
@@ -4060,7 +4061,7 @@
         }
 
         const m = MEETINGS_XII.find(x => x.id === meetingId) || MEETINGS_XII[0];
-        const scriptUrl = cachedEdits["gdrive_tugas_script_url"] || "";
+       const scriptUrl = cachedEdits["gdrive_tugas_script_url"] || "https://script.google.com/macros/s/AKfycbxLR4vccB0UPGXT4Fd0Ie5Y-YNSeUEArPpcJiOr_O5esTDFo2NPAq7VCiiW9hUHaIj2WQ/exec";
 
         const reader = new FileReader();
         reader.onload = async (e) => {
