@@ -835,7 +835,7 @@
               <p class="text-xs text-slate-500">Unggah hasil pekerjaan tugas atau scan LKPD (PDF, Foto JPG/PNG, DOCX) langsung ke folder Google Drive guru.</p>
             </div>
             <div class="flex flex-wrap gap-2">
-              <a id="btn-open-gdrive-folder" href="https://drive.google.com/drive/folders/GANTI_DENGAN_ID_FOLDER_DRIVE_ANDA" target="_blank" rel="noopener noreferrer"
+              <a id="btn-open-gdrive-folder" href="https://drive.google.com/drive/folders/1ktSSy3iMljI0QNhVjdyJNA6maN9O08x5" target="_blank" rel="noopener noreferrer"
                 class="px-4 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-pesantren-900 border border-sky-200 text-xs font-extrabold flex items-center gap-1.5">
                 <span>📁</span> Buka Folder Google Drive
               </a>
@@ -906,9 +906,14 @@
           </div>
         </div>
 
-        <!-- Riwayat Pengumpulan Tugas -->
+      <!-- Riwayat Pengumpulan Tugas -->
         <div class="bg-white rounded-3xl p-6 shadow-sm border border-sky-100 space-y-4">
-          <h3 class="text-base sm:text-lg font-extrabold text-pesantren-950">Riwayat Pengumpulan Tugas Terkirim</h3>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-base sm:text-lg font-extrabold text-pesantren-950">Riwayat Pengumpulan Tugas Terkirim</h3>
+            <button id="btn-clear-tugas" onclick="window.clearAllTugasHistory()" class="hidden px-3.5 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-extrabold">
+              🗑️ Hapus Semua Riwayat
+            </button>
+          </div>
           <div id="tugas-history-wrapper" class="overflow-x-auto"></div>
         </div>
       </section>
@@ -2753,13 +2758,14 @@
           "btn-edit-perangkat", "btn-reset-perangkat", "btn-upload-perangkat",
           "btn-edit-quiz", "btn-upload-quiz",
           "btn-edit-sumatif", "btn-upload-sumatif",
-          "btn-clear-scores", "btn-config-gdrive"
+          "btn-clear-scores", "btn-config-gdrive", "btn-clear-tugas"
         ];
         ids.forEach(id => {
           const el = document.getElementById(id);
           if (el) el.classList.toggle("hidden", !show);
         });
        syncExamLockdownUI();
+        if (state.activeTab === "tugas") renderTugasTab();
       }
 
       function toggleTeacherMode() {
@@ -2778,6 +2784,7 @@
           applyTeacherModeVisibility();
           updateEditButtonLabels();
           renderPerangkatViewer();
+          if (state.activeTab === "tugas") renderTugasTab();
           showToast("Mode Guru dinonaktifkan.", "ℹ️");
         } else {
           document.getElementById("teacher-pin-input").value = "";
@@ -5061,10 +5068,13 @@
         showToast("Konfigurasi folder Google Drive berhasil disimpan!", "✓");
       }
 
-      function renderTugasTab() {
+     function renderTugasTab() {
         const cfg = getGdriveConfig();
         const linkBtn = document.getElementById("btn-open-gdrive-folder");
         if (linkBtn) linkBtn.href = cfg.folderUrl;
+
+        const clearBtn = document.getElementById("btn-clear-tugas");
+        if (clearBtn) clearBtn.classList.toggle("hidden", !state.teacherMode);
 
         const sel = document.getElementById("tugas-meeting-select");
         if (sel && !sel.options.length) {
@@ -5082,6 +5092,10 @@
           return;
         }
 
+        const reversedWithIndex = tugasList
+          .map((item, origIndex) => ({ item, origIndex }))
+          .reverse();
+
         historyWrap.innerHTML = `
           <table class="w-full border-collapse border border-slate-200 text-xs">
             <thead>
@@ -5093,10 +5107,11 @@
                 <th class="p-2.5 text-left">Materi / Pertemuan</th>
                 <th class="p-2.5 text-left">Nama File</th>
                 <th class="p-2.5 text-center">Status Drive</th>
+                ${state.teacherMode ? `<th class="p-2.5 text-center">Aksi</th>` : ""}
               </tr>
             </thead>
             <tbody>
-              ${tugasList.slice().reverse().map((item, i) => `
+              ${reversedWithIndex.map(({ item, origIndex }, i) => `
                 <tr class="border-b border-slate-200 hover:bg-sky-50/50">
                   <td class="p-2.5 text-center font-bold">${i + 1}</td>
                   <td class="p-2.5 text-slate-500">${item.date}</td>
@@ -5107,11 +5122,35 @@
                   <td class="p-2.5 text-center">
                     <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800">${item.status}</span>
                   </td>
+                  ${state.teacherMode ? `
+                    <td class="p-2.5 text-center">
+                      <button onclick="window.deleteTugasHistoryItem(${origIndex})" class="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold" title="Hapus riwayat ini">✕</button>
+                    </td>
+                  ` : ""}
                 </tr>
               `).join("")}
             </tbody>
           </table>
         `;
+      }
+
+      async function deleteTugasHistoryItem(origIndex) {
+        if (!state.teacherMode) return;
+        const tugasList = JSON.parse(cachedEdits["tugas_submissions_list"] || "[]");
+        if (origIndex < 0 || origIndex >= tugasList.length) return;
+        tugasList.splice(origIndex, 1);
+        cachedEdits["tugas_submissions_list"] = JSON.stringify(tugasList);
+        await dbPut("edits", { key: "tugas_submissions_list", value: cachedEdits["tugas_submissions_list"] });
+        renderTugasTab();
+        showToast("Riwayat tugas berhasil dihapus.", "🗑️");
+      }
+
+      async function clearAllTugasHistory() {
+        if (!state.teacherMode) return;
+        cachedEdits["tugas_submissions_list"] = "[]";
+        await dbPut("edits", { key: "tugas_submissions_list", value: "[]" });
+        renderTugasTab();
+        showToast("Seluruh riwayat tugas telah dikosongkan.", "🗑️");
       }
 
       async function submitTugasToDrive() {
@@ -5261,6 +5300,8 @@
      saveGdriveConfig,
      renderTugasTab,
      submitTugasToDrive,
+        deleteTugasHistoryItem,
+        clearAllTugasHistory,
         exportLastQuizResultPDF,
         exportLastSumatifResultPDF,
         exportScoreRecordPDF,
