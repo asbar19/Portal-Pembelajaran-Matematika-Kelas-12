@@ -5040,10 +5040,12 @@
       const DEFAULT_GDRIVE_FOLDER_URL = "https://drive.google.com/drive/folders/1ktSSy3iMljI0QNhVjdyJNA6maN9O08x5";
       const DEFAULT_GDRIVE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyNqRktOlisuREvBB8Ea9t-Y6Ceb_rn_b_Ry--h8aPsbkQe_I09-TlvE7aEXqhF132XTQ/exec";
 
-      function getGdriveConfig() {
+     function getGdriveConfig() {
+        const savedFolder = cachedEdits["gdrive_folder_url"];
+        const savedScript = cachedEdits["gdrive_script_url"];
         return {
-          folderUrl: cachedEdits["gdrive_folder_url"] || DEFAULT_GDRIVE_FOLDER_URL,
-          scriptUrl: cachedEdits["gdrive_script_url"] || DEFAULT_GDRIVE_SCRIPT_URL
+          folderUrl: (savedFolder && !savedFolder.includes("GANTI_DENGAN")) ? savedFolder : DEFAULT_GDRIVE_FOLDER_URL,
+          scriptUrl: (savedScript && !savedScript.includes("GANTI_DENGAN")) ? savedScript : DEFAULT_GDRIVE_SCRIPT_URL
         };
       }
 
