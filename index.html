@@ -275,9 +275,12 @@
             <h3 id="print-modal-title" class="text-sm sm:text-base font-extrabold">Pratinjau Dokumen Cetak A4</h3>
             <p class="text-[11px] text-sky-200">Format Resmi Kertas A4 (210 mm × 297 mm) — SMAS Buq'atun Mubarakah</p>
           </div>
-          <div class="flex items-center gap-2">
+         <div class="flex items-center gap-2">
             <button onclick="window.downloadFromPreviewA4PDF()" class="px-4 py-2 rounded-xl bg-islamicgold-400 hover:bg-amber-400 text-pesantren-950 text-xs font-extrabold shadow">
               📥 Unduh File PDF A4
+            </button>
+            <button onclick="window.downloadFromPreviewDOCX()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold shadow">
+              📝 Unduh File DOCX
             </button>
             <button onclick="window.executeDirectPrintA4()" class="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/30 text-xs font-extrabold">
               🖨️ Cetak Kertas / Print Dialog
@@ -333,7 +336,7 @@
           </div>
         </div>
 
-        <!-- Navigasi 5 Tab Utama -->
+        <!-- Navigasi 6 Tab Utama -->
         <nav class="mt-5 flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" aria-label="Navigasi Utama">
           <button onclick="window.switchTab('home')" id="nav-home" class="nav-btn shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-white text-pesantren-900 shadow-md transition-all">
             <span>🕌</span> Halaman Utama
@@ -536,9 +539,12 @@
               <span class="text-xs font-extrabold uppercase tracking-wider text-pesantren-700">Perangkat Pembelajaran Kurikulum Merdeka • Kelas XII</span>
               <h2 class="text-lg sm:text-xl font-extrabold text-pesantren-950">Program Semester, Modul Ajar, Bahan Ajar & LKPD</h2>
             </div>
-            <div class="flex flex-wrap items-center gap-2">
+           <div class="flex flex-wrap items-center gap-2">
               <button onclick="window.exportCurrentDocPDF()" class="px-4 py-2.5 rounded-xl bg-pesantren-800 hover:bg-pesantren-900 text-white text-xs font-extrabold shadow flex items-center gap-1.5">
-                <span>📥</span> Unduh Dokumen PDF A4
+                <span>📥</span> Unduh PDF A4
+              </button>
+              <button onclick="window.exportCurrentDocDOCX()" class="px-4 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs font-extrabold shadow flex items-center gap-1.5">
+                <span>📝</span> Unduh DOCX (Word)
               </button>
               <button onclick="window.printCurrentDocA4()" class="px-4 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-pesantren-900 border border-sky-200 text-xs font-extrabold flex items-center gap-1.5">
                 <span>🖨️</span> Pratinjau & Cetak A4
@@ -4810,6 +4816,115 @@
         openPrintPreviewModal("Pratinjau Perangkat Pembelajaran A4 — Kelas XII", container.innerHTML, fname);
       }
 
+function generateWordDocxFile(rawHtmlContent, filename) {
+        // 1. Bersihkan elemen interaktif (tombol, input/textarea diubah jadi teks kotak)
+        const cleanedHtml = cleanCloneForExport(rawHtmlContent);
+
+        // 2. Render rumus KaTeX agar terbaca rapi di Word
+        const tempDiv = document.createElement("div");
+        tempDiv.innerHTML = cleanedHtml;
+        renderMathSafely(tempDiv);
+
+        // Hapus elemen visual KaTeX HTML yang bertumpuk di Word, sisakan MathML/teks bersih
+        tempDiv.querySelectorAll(".katex-html").forEach(el => el.remove());
+
+        // 3. Susun struktur XML/HTML standar Microsoft Word (.doc/.docx compatible) ukuran A4
+        const wordDocument = `
+          <html xmlns:o='urn:schemas-microsoft-com:office:office'
+                xmlns:w='urn:schemas-microsoft-com:office:word'
+                xmlns='http://www.w3.org/TR/REC-html40'>
+          <head>
+            <meta charset="utf-8">
+            <title>${filename}</title>
+            <!--[if gte mso 9]>
+            <xml>
+              <w:WordDocument>
+                <w:View>Print</w:View>
+                <w:Zoom>100</w:Zoom>
+                <w:DoNotOptimizeForBrowser/>
+              </w:WordDocument>
+            </xml>
+            <![endif]-->
+            <style>
+              @page Section1 {
+                size: 210mm 297mm;
+                margin: 15mm 15mm 15mm 15mm;
+                mso-header-margin: 10mm;
+                mso-footer-margin: 10mm;
+              }
+              div.Section1 { page: Section1; }
+              body {
+                font-family: 'Calibri', 'Arial', sans-serif;
+                font-size: 11pt;
+                line-height: 1.45;
+                color: #0f172a;
+              }
+              table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-top: 8pt;
+                margin-bottom: 10pt;
+              }
+              th, td {
+                border: 1px solid #64748b;
+                padding: 5pt 6pt;
+                font-size: 10pt;
+                vertical-align: top;
+              }
+              th {
+                background-color: #0b2952;
+                color: #ffffff;
+                font-weight: bold;
+              }
+              h2, h3, h4 {
+                color: #0b2952;
+                margin-top: 8pt;
+                margin-bottom: 4pt;
+              }
+              p {
+                margin-top: 3pt;
+                margin-bottom: 6pt;
+              }
+            </style>
+          </head>
+          <body>
+            <div class="Section1">
+              ${tempDiv.innerHTML}
+            </div>
+          </body>
+          </html>
+        `;
+
+        // 4. Buat Blob dan picu unduhan otomatis
+        const blob = new Blob(["\ufeff", wordDocument], {
+          type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+        });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = filename;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        URL.revokeObjectURL(url);
+
+        showToast(`Dokumen Word "${filename}" berhasil diunduh!`, "📝");
+      }
+
+      function exportCurrentDocDOCX() {
+        const container = document.getElementById("perangkat-doc-container");
+        if (!container) return;
+        const fname = state.docSubTab === "promes"
+          ? `Promes_Matematika_XII_${state.semester}.docx`
+          : `${state.docSubTab.toUpperCase()}_Matematika_XII_Pertemuan_${state.meetingId}.docx`;
+        generateWordDocxFile(container.innerHTML, fname);
+      }
+
+      function downloadFromPreviewDOCX() {
+        const docxFilename = currentPreviewFilename.replace(/\.pdf$/i, ".docx");
+        generateWordDocxFile(currentPreviewHTML, docxFilename);
+      }
+      
      function renderReportQuestionOptionsHTML(d) {
         if (!d.type) return "";
 
@@ -5292,8 +5407,10 @@
         clearAllScores,
         exportScoresCSV,
         exportCurrentDocPDF,
+        exportCurrentDocDOCX,
         printCurrentDocA4,
         downloadFromPreviewA4PDF,
+        downloadFromPreviewDOCX,
         executeDirectPrintA4,
         closePrintModal,
         closePdfRenderOverlay,
