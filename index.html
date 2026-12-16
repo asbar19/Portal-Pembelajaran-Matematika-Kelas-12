@@ -350,6 +350,9 @@
           <button onclick="window.switchTab('rekap')" id="nav-rekap" class="nav-btn shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-pesantren-800/85 text-sky-100 hover:bg-pesantren-700 border border-white/10 transition-all">
             <span>📊</span> Rekap Nilai & Arsip
           </button>
+          <button onclick="window.switchTab('tugas')" id="nav-tugas" class="nav-btn shrink-0 flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-pesantren-800/85 text-sky-100 hover:bg-pesantren-700 border border-white/10 transition-all">
+            <span>📤</span> Kumpul Tugas
+          </button>
         </nav>
       </div>
       <div class="islamic-divider"></div>
@@ -819,7 +822,97 @@
           <div id="all-files-list"></div>
         </div>
       </section>
+      
+<!-- ===================================================================== -->
+      <!-- TAB 6: KUMPUL TUGAS SANTRI KE GOOGLE DRIVE                            -->
+      <!-- ===================================================================== -->
+      <section id="tab-tugas" class="hidden space-y-6">
+        <div class="bg-white rounded-3xl p-6 shadow-sm border border-sky-100 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-pesantren-700">Penugasan Mandiri & LKPD • Terintegrasi Google Drive</span>
+              <h2 class="text-lg sm:text-xl font-extrabold text-pesantren-950">Pengumpulan Tugas Matematika Kelas XII</h2>
+              <p class="text-xs text-slate-500">Unggah hasil pekerjaan tugas atau scan LKPD (PDF, Foto JPG/PNG, DOCX) langsung ke folder Google Drive guru.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <a id="btn-open-gdrive-folder" href="https://drive.google.com/drive/folders/GANTI_DENGAN_ID_FOLDER_DRIVE_ANDA" target="_blank" rel="noopener noreferrer"
+                class="px-4 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-pesantren-900 border border-sky-200 text-xs font-extrabold flex items-center gap-1.5">
+                <span>📁</span> Buka Folder Google Drive
+              </a>
+              <button id="btn-config-gdrive" onclick="window.toggleGdriveConfigPanel()" class="hidden px-3.5 py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 text-xs font-extrabold">
+                ⚙️ Atur Link Drive (Mode Guru)
+              </button>
+            </div>
+          </div>
 
+          <!-- Panel Pengaturan Link Google Drive (Khusus Mode Guru) -->
+          <div id="gdrive-config-panel" class="hidden p-4 rounded-2xl bg-amber-50 border border-amber-200 space-y-3 text-xs">
+            <h3 class="font-extrabold text-amber-950">⚙️ Konfigurasi Koneksi Google Drive (Mode Guru)</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">URL Folder Google Drive (Untuk Tombol Buka Folder):</label>
+                <input type="url" id="cfg-gdrive-folder-url" placeholder="https://drive.google.com/drive/folders/..." class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">URL Web App Google Apps Script (Untuk Upload Otomatis):</label>
+                <input type="url" id="cfg-gdrive-script-url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white" />
+              </div>
+            </div>
+            <div class="flex justify-end">
+              <button onclick="window.saveGdriveConfig()" class="px-4 py-2 rounded-xl bg-pesantren-800 text-white font-extrabold">💾 Simpan Konfigurasi Drive</button>
+            </div>
+          </div>
+
+          <!-- Form Pengumpulan Tugas Santri -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 bg-sky-50/50 p-5 rounded-2xl border border-sky-100">
+            <div class="md:col-span-5">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Nama Lengkap Santri *</label>
+              <input type="text" id="tugas-student-name" placeholder="Contoh: Ahmad Fauzan" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-semibold" />
+            </div>
+            <div class="md:col-span-3">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Kelas / Rombel *</label>
+              <select id="tugas-student-class" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-bold text-pesantren-900">
+                <option value="XII-A1">XII-A1</option>
+                <option value="XII-A2">XII-A2</option>
+                <option value="XII-A3">XII-A3</option>
+                <option value="XII-B1">XII-B1</option>
+                <option value="XII-B2">XII-B2</option>
+                <option value="XII-B3">XII-B3</option>
+              </select>
+            </div>
+            <div class="md:col-span-4">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Pilih Pertemuan / Jenis Tugas *</label>
+              <select id="tugas-meeting-select" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-bold text-pesantren-900"></select>
+            </div>
+
+            <div class="md:col-span-6">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Pilih File Tugas (PDF, JPG, PNG, DOCX — Maks 10 MB) *</label>
+              <input type="file" id="tugas-file-input" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
+                class="w-full text-xs text-slate-600 bg-white p-2 rounded-xl border border-slate-300 file:mr-3 file:py-1.5 file:px-3.5 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-pesantren-100 file:text-pesantren-800 hover:file:bg-pesantren-200" />
+            </div>
+            <div class="md:col-span-6">
+              <label class="block text-xs font-bold text-slate-700 mb-1">Catatan Tambahan (Opsional)</label>
+              <input type="text" id="tugas-notes-input" placeholder="Contoh: Tugas LKPD Pertemuan 3 bagian HOTS..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm" />
+            </div>
+
+            <div class="md:col-span-12 flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
+              <p class="text-[11px] text-slate-500">
+                ℹ️ File akan otomatis dinamai ulang dengan format <strong>[Kelas]_[Nama]_[Pertemuan]</strong> saat dikirim ke Google Drive guru.
+              </p>
+              <button id="btn-submit-tugas" onclick="window.submitTugasToDrive()" class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-pesantren-800 hover:bg-pesantren-900 text-white text-xs sm:text-sm font-extrabold shadow-lg flex items-center justify-center gap-2">
+                <span>🚀</span> Kirim Tugas ke Google Drive
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Riwayat Pengumpulan Tugas -->
+        <div class="bg-white rounded-3xl p-6 shadow-sm border border-sky-100 space-y-4">
+          <h3 class="text-base sm:text-lg font-extrabold text-pesantren-950">Riwayat Pengumpulan Tugas Terkirim</h3>
+          <div id="tugas-history-wrapper" class="overflow-x-auto"></div>
+        </div>
+      </section>
+      
     </main>
 
     <!-- FOOTER RESMI -->
@@ -2599,7 +2692,7 @@
           return;
         }
         state.activeTab = tab;
-        ["home", "perangkat", "kuis", "sumatif", "rekap"].forEach(t => {
+        ["home", "perangkat", "kuis", "sumatif", "rekap", "tugas"].forEach(t => {
           const sec = document.getElementById(`tab-${t}`);
           const nav = document.getElementById(`nav-${t}`);
           if (sec) sec.classList.toggle("hidden", t !== tab);
@@ -2622,6 +2715,7 @@
           else renderSumatifWorkspace();
         }
         if (tab === "rekap") renderRekapTab();
+        if (tab === "tugas") renderTugasTab();
       }
 
       function jumpToSemesterPerangkat(sem) {
@@ -2659,13 +2753,13 @@
           "btn-edit-perangkat", "btn-reset-perangkat", "btn-upload-perangkat",
           "btn-edit-quiz", "btn-upload-quiz",
           "btn-edit-sumatif", "btn-upload-sumatif",
-          "btn-clear-scores"
+          "btn-clear-scores", "btn-config-gdrive"
         ];
         ids.forEach(id => {
           const el = document.getElementById(id);
           if (el) el.classList.toggle("hidden", !show);
         });
-       syncExamLockdownUI(); // <-- TAMBAHKAN BARIS INI
+       syncExamLockdownUI();
       }
 
       function toggleTeacherMode() {
@@ -3874,7 +3968,7 @@
         const canEditExamCfg = Boolean(state.teacherMode && !locked);
 
         // Kunci/buka tab navigasi portal lainnya saat ujian berlangsung
-        ["home", "perangkat", "kuis", "rekap"].forEach(tabName => {
+        ["home", "perangkat", "kuis", "rekap", "Tugas"].forEach(tabName => {
           const navBtn = document.getElementById(`nav-${tabName}`);
           if (!navBtn) return;
           if (locked && examLockConfig.lockPortal) {
@@ -4933,6 +5027,173 @@
         generateA4PdfViaVisibleOverlay(html, "Rekap_Nilai_Matematika_Kelas_XII_SMAS_Buqatun_Mubarakah.pdf");
       }
 
+// =========================================================================
+      // 16B. FITUR KUMPUL TUGAS SANTRI KE GOOGLE DRIVE
+      // =========================================================================
+      const DEFAULT_GDRIVE_FOLDER_URL = "https://drive.google.com/drive/folders/1ktSSy3iMljI0QNhVjdyJNA6maN9O08x5";
+      const DEFAULT_GDRIVE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyNqRktOlisuREvBB8Ea9t-Y6Ceb_rn_b_Ry--h8aPsbkQe_I09-TlvE7aEXqhF132XTQ/exec";
+
+      function getGdriveConfig() {
+        return {
+          folderUrl: cachedEdits["gdrive_folder_url"] || DEFAULT_GDRIVE_FOLDER_URL,
+          scriptUrl: cachedEdits["gdrive_script_url"] || DEFAULT_GDRIVE_SCRIPT_URL
+        };
+      }
+
+      function toggleGdriveConfigPanel() {
+        const panel = document.getElementById("gdrive-config-panel");
+        if (!panel) return;
+        const cfg = getGdriveConfig();
+        document.getElementById("cfg-gdrive-folder-url").value = cfg.folderUrl;
+        document.getElementById("cfg-gdrive-script-url").value = cfg.scriptUrl;
+        panel.classList.toggle("hidden");
+      }
+
+      async function saveGdriveConfig() {
+        const folderUrl = document.getElementById("cfg-gdrive-folder-url").value.trim();
+        const scriptUrl = document.getElementById("cfg-gdrive-script-url").value.trim();
+        cachedEdits["gdrive_folder_url"] = folderUrl;
+        cachedEdits["gdrive_script_url"] = scriptUrl;
+        await dbPut("edits", { key: "gdrive_folder_url", value: folderUrl });
+        await dbPut("edits", { key: "gdrive_script_url", value: scriptUrl });
+        document.getElementById("gdrive-config-panel").classList.add("hidden");
+        renderTugasTab();
+        showToast("Konfigurasi folder Google Drive berhasil disimpan!", "✓");
+      }
+
+      function renderTugasTab() {
+        const cfg = getGdriveConfig();
+        const linkBtn = document.getElementById("btn-open-gdrive-folder");
+        if (linkBtn) linkBtn.href = cfg.folderUrl;
+
+        const sel = document.getElementById("tugas-meeting-select");
+        if (sel && !sel.options.length) {
+          sel.innerHTML = MEETINGS_XII.map(m =>
+            `<option value="Pertemuan ${m.id} - ${m.babTitle}">Pertemuan ${m.id}: ${m.title.replace(/\$/g, "")}</option>`
+          ).join("") + `<option value="Tugas Proyek / Remedial Akhir">Tugas Proyek / Remedial Akhir</option>`;
+        }
+
+        const historyWrap = document.getElementById("tugas-history-wrapper");
+        const tugasList = JSON.parse(cachedEdits["tugas_submissions_list"] || "[]");
+        if (!historyWrap) return;
+
+        if (!tugasList.length) {
+          historyWrap.innerHTML = `<div class="p-6 text-center text-xs text-slate-500 bg-slate-50 rounded-2xl border border-slate-200">Belum ada tugas yang dikumpulkan dari perangkat ini.</div>`;
+          return;
+        }
+
+        historyWrap.innerHTML = `
+          <table class="w-full border-collapse border border-slate-200 text-xs">
+            <thead>
+              <tr class="bg-pesantren-900 text-white">
+                <th class="p-2.5 text-center">No</th>
+                <th class="p-2.5 text-left">Waktu Kirim</th>
+                <th class="p-2.5 text-left">Nama Santri</th>
+                <th class="p-2.5 text-center">Kelas</th>
+                <th class="p-2.5 text-left">Materi / Pertemuan</th>
+                <th class="p-2.5 text-left">Nama File</th>
+                <th class="p-2.5 text-center">Status Drive</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${tugasList.slice().reverse().map((item, i) => `
+                <tr class="border-b border-slate-200 hover:bg-sky-50/50">
+                  <td class="p-2.5 text-center font-bold">${i + 1}</td>
+                  <td class="p-2.5 text-slate-500">${item.date}</td>
+                  <td class="p-2.5 font-extrabold text-pesantren-950">${item.studentName}</td>
+                  <td class="p-2.5 text-center font-bold">${item.studentClass}</td>
+                  <td class="p-2.5">${item.meeting}</td>
+                  <td class="p-2.5 font-mono text-[11px]">${item.fileName}</td>
+                  <td class="p-2.5 text-center">
+                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800">${item.status}</span>
+                  </td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        `;
+      }
+
+      async function submitTugasToDrive() {
+        const studentName = document.getElementById("tugas-student-name").value.trim();
+        const studentClass = document.getElementById("tugas-student-class").value;
+        const meeting = document.getElementById("tugas-meeting-select").value;
+        const notes = document.getElementById("tugas-notes-input").value.trim();
+        const fileInput = document.getElementById("tugas-file-input");
+
+        if (!studentName) {
+          showToast("Harap isi Nama Lengkap Santri terlebih dahulu!", "⚠️");
+          return;
+        }
+        if (!fileInput || !fileInput.files || !fileInput.files.length) {
+          showToast("Pilih file tugas yang akan diunggah!", "⚠️");
+          return;
+        }
+
+        const file = fileInput.files[0];
+        if (file.size > 10 * 1024 * 1024) {
+          showToast("Ukuran file maksimal 10 MB!", "⚠️");
+          return;
+        }
+
+        const btn = document.getElementById("btn-submit-tugas");
+        btn.disabled = true;
+        btn.innerHTML = `<span>⏳</span> Mengunggah ke Google Drive...`;
+
+        const reader = new FileReader();
+        reader.onload = async (e) => {
+          const base64Data = e.target.result.split(",")[1];
+          const formattedFileName = `${studentClass}_${studentName.replace(/\s+/g, "_")}_${meeting.split("-")[0].trim().replace(/\s+/g, "_")}_${file.name}`;
+          const cfg = getGdriveConfig();
+
+          let uploadStatus = "Terkirim ke Drive";
+          try {
+            if (cfg.scriptUrl && !cfg.scriptUrl.includes("GANTI_DENGAN")) {
+              await fetch(cfg.scriptUrl, {
+                method: "POST",
+                mode: "no-cors",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  action: "uploadTugas",
+                  studentName,
+                  studentClass,
+                  meeting,
+                  notes,
+                  fileName: formattedFileName,
+                  mimeType: file.type || "application/octet-stream",
+                  fileBase64: base64Data
+                })
+              });
+            } else {
+              uploadStatus = "Tersimpan Lokal (URL Script Belum Diisi)";
+            }
+          } catch (err) {
+            uploadStatus = "Tersimpan Lokal (Gagal Koneksi)";
+          }
+
+          const tugasList = JSON.parse(cachedEdits["tugas_submissions_list"] || "[]");
+          tugasList.push({
+            date: new Date().toLocaleString("id-ID"),
+            studentName,
+            studentClass,
+            meeting,
+            notes,
+            fileName: formattedFileName,
+            status: uploadStatus
+          });
+          cachedEdits["tugas_submissions_list"] = JSON.stringify(tugasList);
+          await dbPut("edits", { key: "tugas_submissions_list", value: cachedEdits["tugas_submissions_list"] });
+
+          fileInput.value = "";
+          document.getElementById("tugas-notes-input").value = "";
+          btn.disabled = false;
+          btn.innerHTML = `<span>🚀</span> Kirim Tugas ke Google Drive`;
+          renderTugasTab();
+          showToast(`Tugas "${formattedFileName}" berhasil diproses!`, "🎉");
+        };
+        reader.readAsDataURL(file);
+      }
+        
       // =========================================================================
       // 17. EKSPOS FUNGSI GLOBAL KE WINDOW & INISIALISASI PORTAL
       // =========================================================================
@@ -4989,6 +5250,10 @@
         closePrintModal,
         closePdfRenderOverlay,
         fallbackBrowserPrintFromPdfOverlay,
+        toggleGdriveConfigPanel,
+     saveGdriveConfig,
+     renderTugasTab,
+     submitTugasToDrive,
         exportLastQuizResultPDF,
         exportLastSumatifResultPDF,
         exportScoreRecordPDF,
