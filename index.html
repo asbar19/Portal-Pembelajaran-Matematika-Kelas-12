@@ -3981,7 +3981,7 @@
         const canEditExamCfg = Boolean(state.teacherMode && !locked);
 
         // Kunci/buka tab navigasi portal lainnya saat ujian berlangsung
-        ["home", "perangkat", "kuis", "rekap", "Tugas"].forEach(tabName => {
+        ["home", "perangkat", "kuis", "rekap", "tugas"].forEach(tabName => {
           const navBtn = document.getElementById(`nav-${tabName}`);
           if (!navBtn) return;
           if (locked && examLockConfig.lockPortal) {
