@@ -5359,6 +5359,134 @@ function generateWordDocxFile(rawHtmlContent, filename) {
         reader.readAsDataURL(file);
       }
       
+     // =========================================================================
+      // FUNGSI PEMBERSIH RUMUS KATEX & GENERATOR WORD (.DOCX) ASLI
+      // =========================================================================
+      function prepareCleanKatexHtml(sourceElement) {
+        const clone = sourceElement.cloneNode(true);
+
+        // Bersihkan input/textarea/select menjadi kotak teks rapi
+        clone.querySelectorAll("input, textarea, select").forEach(el => {
+          const span = document.createElement("div");
+          span.style.border = "1px solid #94a3b8";
+          span.style.padding = "6px 8px";
+          span.style.marginTop = "4px";
+          span.style.background = "#f8fafc";
+          span.textContent = el.value || "(Belum diisi)";
+          el.replaceWith(span);
+        });
+
+        // Ubah elemen KaTeX menjadi teks matematika bersih agar tidak bertumpuk di Word
+        clone.querySelectorAll(".katex").forEach(katexEl => {
+          const annotation = katexEl.querySelector('annotation[encoding="application/x-tex"]');
+          const rawTex = annotation ? annotation.textContent.trim() : katexEl.textContent.trim();
+          const formattedText = formatBasicTexToUnicode(rawTex);
+          const displayParent = katexEl.closest(".katex-display");
+
+          if (displayParent) {
+            const p = document.createElement("p");
+            p.style.textAlign = "center";
+            p.style.fontFamily = "'Cambria Math', 'Times New Roman', serif";
+            p.textContent = formattedText;
+            displayParent.replaceWith(p);
+          } else {
+            const span = document.createElement("span");
+            span.style.fontFamily = "'Cambria Math', 'Times New Roman', serif";
+            span.textContent = formattedText;
+            katexEl.replaceWith(span);
+          }
+        });
+
+        clone.querySelectorAll("button, .no-print").forEach(el => el.remove());
+        return clone.innerHTML;
+      }
+
+      function formatBasicTexToUnicode(tex) {
+        return tex
+          .replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, "($1/$2)")
+          .replace(/\\sqrt\{([^}]+)\}/g, "√($1)")
+          .replace(/\\int/g, "∫")
+          .replace(/\\sum/g, "∑")
+          .replace(/\\infty/g, "∞")
+          .replace(/\\pi/g, "π")
+          .replace(/\\theta/g, "θ")
+          .replace(/\\alpha/g, "α")
+          .replace(/\\beta/g, "β")
+          .replace(/\\le|\\leq/g, "≤")
+          .replace(/\\ge|\\geq/g, "≥")
+          .replace(/\\neq/g, "≠")
+          .replace(/\\times/g, "×")
+          .replace(/\\div/g, "÷")
+          .replace(/\\pm/g, "±")
+          .replace(/\\cdot/g, "·")
+          .replace(/\\rightarrow|\\to/g, "→")
+          .replace(/\^2/g, "²")
+          .replace(/\^3/g, "³")
+          .replace(/[{}]/g, "");
+      }
+
+      function generateRealDocxFile(sourceElement, filename) {
+        if (!sourceElement) {
+          showToast("Konten dokumen tidak ditemukan.", "⚠️");
+          return;
+        }
+        if (typeof htmlDocx === "undefined") {
+          showToast("Library html-docx-js belum termuat. Periksa koneksi internet.", "⚠️");
+          return;
+        }
+
+        const cleanBodyHtml = prepareCleanKatexHtml(sourceElement);
+
+        const fullHtml = `
+          <!DOCTYPE html>
+          <html>
+          <head>
+            <meta charset="utf-8">
+            <style>
+              body { font-family: 'Times New Roman', serif; font-size: 12pt; line-height: 1.5; color: #000; }
+              table { border-collapse: collapse; width: 100%; margin: 10px 0; }
+              th, td { border: 1px solid #000; padding: 6px 8px; text-align: left; }
+              h1, h2, h3, h4 { color: #0b2952; margin-top: 12pt; margin-bottom: 6pt; }
+            </style>
+          </head>
+          <body>
+            ${cleanBodyHtml}
+          </body>
+          </html>
+        `;
+
+        const convertedBlob = htmlDocx.asBlob(fullHtml, {
+          orientation: "portrait",
+          margins: { top: 720, right: 720, bottom: 720, left: 720 }
+        });
+
+        const url = URL.createObjectURL(convertedBlob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename.endsWith(".docx") ? filename : `${filename}.docx`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast(`Dokumen Word "${a.download}" berhasil diunduh!`, "📝");
+      }
+
+      function exportCurrentDocDOCX() {
+        const container = document.getElementById("perangkat-doc-container");
+        if (!container) return;
+        const fname = state.docSubTab === "promes"
+          ? `Promes_Matematika_XII_${state.semester}.docx`
+          : `${state.docSubTab.toUpperCase()}_Matematika_XII_Pertemuan_${state.meetingId}.docx`;
+        generateRealDocxFile(container, fname);
+      }
+
+      function downloadFromPreviewDOCX() {
+        const previewBody = document.getElementById("print-modal-body");
+        if (!previewBody) return;
+        const docxFilename = currentPreviewFilename.replace(/\.pdf$/i, ".docx");
+        generateRealDocxFile(previewBody, docxFilename);
+      }
+
       // =========================================================================
       // 17. EKSPOS FUNGSI GLOBAL KE WINDOW & INISIALISASI PORTAL
       // =========================================================================
@@ -5409,123 +5537,18 @@ function generateWordDocxFile(rawHtmlContent, filename) {
         clearAllScores,
         exportScoresCSV,
         exportCurrentDocPDF,
-        function prepareCleanKatexHtml(sourceElement) {
-  const clone = sourceElement.cloneNode(true);
-
-  clone.querySelectorAll('.katex').forEach(katexEl => {
-    const annotation = katexEl.querySelector('annotation[encoding="application/x-tex"]');
-    const rawTex = annotation ? annotation.textContent.trim() : katexEl.textContent.trim();
-
-    const formattedText = formatBasicTexToUnicode(rawTex);
-    const displayParent = katexEl.closest('.katex-display');
-
-    if (displayParent) {
-      const p = document.createElement('p');
-      p.style.textAlign = 'center';
-      p.style.fontFamily = "'Cambria Math', 'Times New Roman', serif";
-      p.textContent = formattedText;
-      displayParent.replaceWith(p);
-    } else {
-      const span = document.createElement('span');
-      span.style.fontFamily = "'Cambria Math', 'Times New Roman', serif";
-      span.textContent = formattedText;
-      katexEl.replaceWith(span);
-    }
-  });
-
-  // Hapus tombol atau elemen interaktif agar tidak ikut tercetak di Word
-  clone.querySelectorAll('button, .no-print').forEach(el => el.remove());
-
-  return clone.innerHTML;
-}
-
-function formatBasicTexToUnicode(tex) {
-  return tex
-    .replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, '($1/$2)')
-    .replace(/\\sqrt\{([^}]+)\}/g, '√($1)')
-    .replace(/\\int/g, '∫')
-    .replace(/\\sum/g, '∑')
-    .replace(/\\infty/g, '∞')
-    .replace(/\\pi/g, 'π')
-    .replace(/\\theta/g, 'θ')
-    .replace(/\\alpha/g, 'α')
-    .replace(/\\beta/g, 'β')
-    .replace(/\\le|\\leq/g, '≤')
-    .replace(/\\ge|\\geq/g, '≥')
-    .replace(/\\neq/g, '≠')
-    .replace(/\\times/g, '×')
-    .replace(/\\div/g, '÷')
-    .replace(/\\pm/g, '±')
-    .replace(/\\cdot/g, '·')
-    .replace(/\\rightarrow|\\to/g, '→')
-    .replace(/\^2/g, '²')
-    .replace(/\^3/g, '³')
-    .replace(/[{}]/g, '');
-}
-
-function generateRealDocxFile(sourceElement, filename) {
-  if (!sourceElement) {
-    alert("Konten dokumen tidak ditemukan.");
-    return;
-  }
-
-  const cleanBodyHtml = prepareCleanKatexHtml(sourceElement);
-
-  const fullHtml = `
-    <!DOCTYPE html>
-    <html>
-    <head>
-      <meta charset="utf-8">
-      <style>
-        body { font-family: 'Times New Roman', serif; font-size: 12pt; line-height: 1.5; color: #000; }
-        table { border-collapse: collapse; width: 100%; margin: 10px 0; }
-        th, td { border: 1px solid #000; padding: 6px 8px; text-align: left; }
-        h1, h2, h3, h4 { color: #000; margin-top: 12pt; margin-bottom: 6pt; }
-      </style>
-    </head>
-    <body>
-      ${cleanBodyHtml}
-    </body>
-    </html>
-  `;
-
-  const convertedBlob = htmlDocx.asBlob(fullHtml, {
-    orientation: 'portrait',
-    margins: { top: 720, right: 720, bottom: 720, left: 720 }
-  });
-
-  const url = URL.createObjectURL(convertedBlob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = filename.endsWith(".docx") ? filename : `${filename}.docx`;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  URL.revokeObjectURL(url);
-}
-        function exportCurrentDocDOCX() {
-  // Sesuaikan ID elemen kontainer dokumen aktif di portal Anda
-  const docContainer = document.getElementById("perangkat-doc-body") || document.getElementById("doc-content-area");
-  const titleEl = document.getElementById("perangkat-doc-title");
-  const rawTitle = titleEl ? titleEl.textContent.trim().replace(/[^a-zA-Z0-9_-]+/g, "_") : "Perangkat_Ajar_Matematika";
-  
-  generateRealDocxFile(docContainer, `${rawTitle}.docx`);
-}
+        exportCurrentDocDOCX,
         printCurrentDocA4,
         downloadFromPreviewA4PDF,
-        function downloadFromPreviewDOCX() {
-  // Sesuaikan ID elemen pratinjau A4 modal di portal Anda
-  const previewContainer = document.getElementById("print-preview-content") || document.getElementById("a4-preview-sheet");
-  generateRealDocxFile(previewContainer, "Dokumen_Pratinjau_Matematika.docx");
-}
+        downloadFromPreviewDOCX,
         executeDirectPrintA4,
         closePrintModal,
         closePdfRenderOverlay,
         fallbackBrowserPrintFromPdfOverlay,
         toggleGdriveConfigPanel,
-     saveGdriveConfig,
-     renderTugasTab,
-     submitTugasToDrive,
+        saveGdriveConfig,
+        renderTugasTab,
+        submitTugasToDrive,
         deleteTugasHistoryItem,
         clearAllTugasHistory,
         exportLastQuizResultPDF,
@@ -5534,7 +5557,7 @@ function generateRealDocxFile(sourceElement, filename) {
         exportRekapPDF
       });
 
-     window.addEventListener("DOMContentLoaded", async () => {
+      window.addEventListener("DOMContentLoaded", async () => {
         await loadAllPersistentData();
         renderCurriculumMapChips();
         syncSemesterSelectors();
