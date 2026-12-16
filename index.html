@@ -5148,7 +5148,7 @@
 
       let uploadStatus = "Terkirim ke Drive";
           try {
-            if (cfg.scriptUrl && !cfg.scriptUrl.includes("GANTI_DENGAN")) {
+            if (cfg.scriptUrl && !cfg.scriptUrl.includes("https://script.google.com/macros/s/AKfycbyNqRktOlisuREvBB8Ea9t-Y6Ceb_rn_b_Ry--h8aPsbkQe_I09-TlvE7aEXqhF132XTQ/exec")) {
               const response = await fetch(cfg.scriptUrl, {
                 method: "POST",
                 headers: { "Content-Type": "text/plain;charset=utf-8" },
