@@ -4913,19 +4913,21 @@ function generateWordDocxFile(rawHtmlContent, filename) {
         showToast(`Dokumen Word "${filename}" berhasil diunduh!`, "📝");
       }
 
-      function exportCurrentDocDOCX() {
-        const container = document.getElementById("perangkat-doc-container");
-        if (!container) return;
-        const fname = state.docSubTab === "promes"
-          ? `Promes_Matematika_XII_${state.semester}.docx`
-          : `${state.docSubTab.toUpperCase()}_Matematika_XII_Pertemuan_${state.meetingId}.docx`;
-        generateWordDocxFile(container.innerHTML, fname);
-      }
+     function exportCurrentDocDOCX() {
+  const container = document.getElementById("perangkat-doc-container");
+  if (!container) return;
+  const fname = state.docSubTab === "promes"
+    ? `Promes_Matematika_XII_${state.semester}.doc`
+    : `${state.docSubTab.toUpperCase()}_Matematika_XII_Pertemuan_${state.meetingId}.doc`;
+  generateRealDocxFile(container, fname);
+}
 
-      function downloadFromPreviewDOCX() {
-        const docxFilename = currentPreviewFilename.replace(/\.pdf$/i, ".docx");
-        generateWordDocxFile(currentPreviewHTML, docxFilename);
-      }
+function downloadFromPreviewDOCX() {
+  const bodyEl = document.getElementById("print-modal-body");
+  if (!bodyEl) return;
+  const docFilename = currentPreviewFilename.replace(/\.(pdf|docx)$/i, ".doc");
+  generateRealDocxFile(bodyEl, docFilename);
+}
       
      function renderReportQuestionOptionsHTML(d) {
         if (!d.type) return "";
