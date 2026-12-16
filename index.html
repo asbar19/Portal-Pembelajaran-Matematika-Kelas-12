@@ -4917,16 +4917,15 @@ function generateWordDocxFile(rawHtmlContent, filename) {
   const container = document.getElementById("perangkat-doc-container");
   if (!container) return;
   const fname = state.docSubTab === "promes"
-    ? `Promes_Matematika_XII_${state.semester}.doc`
-    : `${state.docSubTab.toUpperCase()}_Matematika_XII_Pertemuan_${state.meetingId}.doc`;
-  generateRealDocxFile(container, fname);
+    ? `Promes_Matematika_XII_${state.semester}.docx`
+    : `${state.docSubTab.toUpperCase()}_Matematika_XII_Pertemuan_${state.meetingId}.docx`;
+  exportToRealDocx(container, fname);
 }
 
 function downloadFromPreviewDOCX() {
   const bodyEl = document.getElementById("print-modal-body");
   if (!bodyEl) return;
-  const docFilename = currentPreviewFilename.replace(/\.(pdf|docx)$/i, ".doc");
-  generateRealDocxFile(bodyEl, docFilename);
+  exportToRealDocx(bodyEl, currentPreviewFilename);
 }
       
      function renderReportQuestionOptionsHTML(d) {
@@ -5536,103 +5535,57 @@ function downloadFromPreviewDOCX() {
         return clone.innerHTML;
       }
 
-      function generateRealDocxFile(sourceElement, filename) {
-        if (!sourceElement) {
-          showToast("Konten dokumen tidak ditemukan.", "⚠️");
-          return;
-        }
+      function exportToRealDocx(sourceElement, filename) {
+  if (!sourceElement) {
+    showToast("Konten dokumen tidak ditemukan.", "⚠️");
+    return;
+  }
 
-        const cleanBodyHtml = prepareCleanKatexHtml(sourceElement);
+  // 1. Bersihkan elemen & konversi rumus KaTeX + Kop Surat
+  const cleanBodyHtml = prepareCleanKatexHtml(sourceElement);
 
-        // Gunakan Namespace XML Resmi Microsoft Office Word (pasti terbuka di Word 2007-2024 & WPS)
-        const wordXmlHtml = `
-          <html xmlns:o="urn:schemas-microsoft-com:office:office"
-                xmlns:w="urn:schemas-microsoft-com:office:word"
-                xmlns="http://www.w3.org/TR/REC-html40">
-          <head>
-            <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-            <meta name="ProgId" content="Word.Document">
-            <meta name="Generator" content="Microsoft Word 15">
-            <meta name="Originator" content="Microsoft Word 15">
-            <!--[if gte mso 9]>
-            <xml>
-              <w:WordDocument>
-                <w:View>Print</w:View>
-                <w:Zoom>100</w:Zoom>
-                <w:DoNotOptimizeForBrowser/>
-              </w:WordDocument>
-            </xml>
-            <![endif]-->
-            <style>
-              @page Section1 {
-                size: 21.0cm 29.7cm;
-                margin: 1.5cm 1.5cm 1.5cm 1.5cm;
-                mso-header-margin: 1.0cm;
-                mso-footer-margin: 1.0cm;
-              }
-              div.Section1 { page: Section1; }
-              body {
-                font-family: 'Calibri', 'Arial', sans-serif;
-                font-size: 11pt;
-                line-height: 1.4;
-                color: #0f172a;
-              }
-              table {
-                border-collapse: collapse;
-                width: 100%;
-                margin: 6pt 0;
-              }
-              th {
-                background-color: #0b2952;
-                color: #ffffff;
-                border: 1px solid #475569;
-                padding: 5pt 7pt;
-                font-size: 10pt;
-                font-weight: bold;
-              }
-              td {
-                border: 1px solid #94a3b8;
-                padding: 5pt 7pt;
-                font-size: 10.5pt;
-                vertical-align: top;
-              }
-              h2, h3, h4 {
-                color: #0b2952;
-                margin-top: 10pt;
-                margin-bottom: 4pt;
-              }
-              p {
-                margin-top: 2pt;
-                margin-bottom: 5pt;
-              }
-            </style>
-          </head>
-          <body>
-            <div class="Section1">
-              ${cleanBodyHtml}
-            </div>
-          </body>
-          </html>
-        `;
+  // 2. Bungkus dengan HTML standar tanpa namespace palsu Word
+  const fullHtml = `
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <meta charset="utf-8">
+      <style>
+        body { font-family: Calibri, Arial, sans-serif; font-size: 11pt; line-height: 1.4; color: #0f172a; }
+        table { border-collapse: collapse; width: 100%; margin: 6pt 0; }
+        th { background-color: #0b2952; color: #ffffff; border: 1px solid #475569; padding: 5pt 7pt; font-size: 10pt; font-weight: bold; }
+        td { border: 1px solid #94a3b8; padding: 5pt 7pt; font-size: 10.5pt; vertical-align: top; }
+        h2, h3, h4 { color: #0b2952; margin-top: 10pt; margin-bottom: 4pt; }
+        p { margin-top: 2pt; margin-bottom: 5pt; }
+      </style>
+    </head>
+    <body>${cleanBodyHtml}</body>
+    </html>
+  `;
 
-        // Simpan dengan ekstensi .doc (native HTML-Word resmi Microsoft) agar tidak diblokir oleh validasi ZIP OOXML
-        const baseName = filename.replace(/\.(docx|doc|pdf)$/i, "");
-        const finalFilename = `${baseName}.doc`;
+  // 3. Wajib gunakan window.htmlDocx.asBlob() agar menjadi arsip ZIP .docx asli
+  if (typeof window.htmlDocx === "undefined") {
+    showToast("Library html-docx-js belum termuat. Periksa koneksi internet.", "⚠️");
+    return;
+  }
 
-        const blob = new Blob(["\ufeff", wordXmlHtml], {
-          type: "application/msword;charset=utf-8"
-        });
+  const docxBlob = window.htmlDocx.asBlob(fullHtml, {
+    orientation: "portrait",
+    margins: { top: 850, right: 850, bottom: 850, left: 850 }
+  });
 
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = finalFilename;
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        showToast(`Dokumen Word "${finalFilename}" berhasil diunduh!`, "📝");
-      }
+  const finalFilename = filename.replace(/\.(doc|docx|pdf)$/i, "") + ".docx";
+  const url = URL.createObjectURL(docxBlob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = finalFilename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+
+  showToast(`Dokumen "${finalFilename}" siap dibuka di Word & Google Docs!`, "📝");
+}
       
       // =========================================================================
       // 17. EKSPOS FUNGSI GLOBAL KE WINDOW & INISIALISASI PORTAL
