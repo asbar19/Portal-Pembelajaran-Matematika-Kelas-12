@@ -5359,7 +5359,7 @@ function generateWordDocxFile(rawHtmlContent, filename) {
         reader.readAsDataURL(file);
       }
       
-   // =========================================================================
+  // =========================================================================
       // FUNGSI KONVERSI KOP SURAT & RUMUS MATEMATIKA AGAR IDENTIK DENGAN PDF DI WORD
       // =========================================================================
       function formatMathToWordHtml(tex) {
@@ -5614,6 +5614,7 @@ function generateWordDocxFile(rawHtmlContent, filename) {
         URL.revokeObjectURL(url);
         showToast(`Dokumen Word "${a.download}" berhasil diunduh!`, "📝");
       }
+      
       // =========================================================================
       // 17. EKSPOS FUNGSI GLOBAL KE WINDOW & INISIALISASI PORTAL
       // =========================================================================
