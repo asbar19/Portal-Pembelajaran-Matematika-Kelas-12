@@ -5146,13 +5146,12 @@
           const formattedFileName = `${studentClass}_${studentName.replace(/\s+/g, "_")}_${meeting.split("-")[0].trim().replace(/\s+/g, "_")}_${file.name}`;
           const cfg = getGdriveConfig();
 
-          let uploadStatus = "Terkirim ke Drive";
+        let uploadStatus = "Terkirim ke Drive";
           try {
             if (cfg.scriptUrl && !cfg.scriptUrl.includes("GANTI_DENGAN")) {
-              await fetch(cfg.scriptUrl, {
+              const response = await fetch(cfg.scriptUrl, {
                 method: "POST",
-                mode: "no-cors",
-                headers: { "Content-Type": "application/json" },
+                headers: { "Content-Type": "text/plain;charset=utf-8" },
                 body: JSON.stringify({
                   action: "uploadTugas",
                   studentName,
@@ -5164,35 +5163,18 @@
                   fileBase64: base64Data
                 })
               });
+              const result = await response.json();
+              if (result.status !== "success") {
+                uploadStatus = "Gagal Drive: " + (result.message || "Error Script");
+                showToast("Gagal unggah ke Drive: " + result.message, "⚠️");
+              }
             } else {
               uploadStatus = "Tersimpan Lokal (URL Script Belum Diisi)";
             }
           } catch (err) {
-            uploadStatus = "Tersimpan Lokal (Gagal Koneksi)";
+            uploadStatus = "Gagal Koneksi / Izin Apps Script";
+            showToast("Gagal terhubung ke Google Apps Script. Cek izin deploy!", "⚠️");
           }
-
-          const tugasList = JSON.parse(cachedEdits["tugas_submissions_list"] || "[]");
-          tugasList.push({
-            date: new Date().toLocaleString("id-ID"),
-            studentName,
-            studentClass,
-            meeting,
-            notes,
-            fileName: formattedFileName,
-            status: uploadStatus
-          });
-          cachedEdits["tugas_submissions_list"] = JSON.stringify(tugasList);
-          await dbPut("edits", { key: "tugas_submissions_list", value: cachedEdits["tugas_submissions_list"] });
-
-          fileInput.value = "";
-          document.getElementById("tugas-notes-input").value = "";
-          btn.disabled = false;
-          btn.innerHTML = `<span>🚀</span> Kirim Tugas ke Google Drive`;
-          renderTugasTab();
-          showToast(`Tugas "${formattedFileName}" berhasil diproses!`, "🎉");
-        };
-        reader.readAsDataURL(file);
-      }
         
       // =========================================================================
       // 17. EKSPOS FUNGSI GLOBAL KE WINDOW & INISIALISASI PORTAL
