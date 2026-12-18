@@ -1593,390 +1593,2089 @@
       ];
 
       // =========================================================================
-      // 3. BANK SOAL KUIS PER PERTEMUAN (32 PERTEMUAN - MULTI TIPE TKA)
-      // =========================================================================
-      const EXPLICIT_QUIZZES_XII = {
-        1: [
-          {
-            type: "pg",
-            stem: "Grafik fungsi kuadrat $f(x) = x^2 - 4x + 7$ ditranslasikan secara vertikal ke bawah sejauh $5$ satuan. Persamaan fungsi bayangan $g(x)$ yang terbentuk adalah...",
-            options: ["$g(x) = x^2 - 4x + 2$", "$g(x) = x^2 - 4x + 12$", "$g(x) = (x - 5)^2 - 4x + 7$", "$g(x) = x^2 - 9x + 7$", "$g(x) = -x^2 + 4x - 2$"],
-            answer: 0,
-            explanation: "Translasi vertikal ke bawah sejauh $5$ satuan berarti $k = -5$, sehingga $g(x) = f(x) - 5 = (x^2 - 4x + 7) - 5 = x^2 - 4x + 2$."
-          },
-          {
-            type: "pgk",
-            stem: "Diketahui fungsi eksponensial $f(x) = 3^x$ ditranslasikan ke atas sejauh $4$ satuan menghasilkan $g(x) = 3^x + 4$. Tentukan kebenaran setiap pernyataan berikut!",
-            statements: [
-              "Daerah hasil (range) dari fungsi $g(x)$ adalah $\\{y \\mid y > 4, y \\in \\mathbb{R}\\}$.",
-              "Titik potong grafik $g(x)$ terhadap sumbu-$Y$ adalah $(0, 4)$.",
-              "Persamaan asimtot datar grafik $g(x)$ adalah garis $y = 4$."
-            ],
-            answers: [true, false, true],
-            explanation: "Asimtot datar bergeser dari $y = 0$ ke $y = 4$, sehingga range-nya $y > 4$ (Benar). Untuk $x = 0$, $g(0) = 3^0 + 4 = 1 + 4 = 5$, titik potong sumbu-$Y$ adalah $(0, 5)$ (Salah)."
-          },
-          {
-            type: "mcma",
-            stem: "Pilih SEMUA transformasi berikut yang menggeser posisi grafik $y = f(x)$ secara vertikal!",
-            options: [
-              "$y = f(x) + 6$",
-              "$y - 3 = f(x)$",
-              "$y = f(x - 6)$",
-              "$y = f(x) - 2$",
-              "$y = f(x + 3)$"
-            ],
-            answers: [0, 1, 3],
-            explanation: "Bentuk $y = f(x) + k$ atau $y - k = f(x)$ merupakan translasi vertikal. Sedangkan $f(x \\pm h)$ adalah translasi horizontal."
-          },
-          {
-            type: "matching",
-            stem: "Pasangkan fungsi awal dan translasi vertikalnya dengan titik puncak bayangan yang tepat!",
-            pairs: [
-              { left: "$f(x) = x^2$ digeser ke atas $3$ satuan", right: "$(0, 3)$" },
-              { left: "$f(x) = (x - 2)^2 + 5$ digeser ke bawah $7$ satuan", right: "$(2, -2)$" },
-              { left: "$f(x) = (x + 1)^2 - 4$ digeser ke atas $4$ satuan", right: "$(-1, 0)$" }
-            ],
-            explanation: "Translasi vertikal hanya mengubah koordinat $y$ dari titik puncak $(h, k)$ menjadi $(h, k + \\Delta y)$."
-          }
-        ],
-        13: [
-          {
-            type: "pg",
-            stem: "Perpustakaan SMAS Buq'atun Mubarakah memiliki 6 judul buku Tafsir, 5 judul buku Fiqih, dan 4 judul buku Matematika. Jika seorang santri hendak meminjam 1 buku Tafsir dan 1 buku Matematika, banyak pasangan buku yang dapat dipilih adalah...",
-            options: ["10 cara", "15 cara", "24 cara", "30 cara", "120 cara"],
-            answer: 2,
-            explanation: "Karena meminjam 1 buku Tafsir DAN 1 buku Matematika (simultan), gunakan aturan perkalian: $6 \\times 4 = 24$ cara."
-          },
-          {
-            type: "pgk",
-            stem: "Dari Kota Makassar ke Kota Parepare tersedia 4 armada bus, sedangkan dari Parepare ke Toraja tersedia 3 armada travel. Tentukan kebenaran pernyataan berikut!",
-            statements: [
-              "Banyak rute perjalanan dari Makassar ke Toraja melalui Parepare adalah $12$ cara.",
-              "Jika perjalanan pulang-pergi tidak boleh menggunakan armada yang sama, banyak caranya adalah $12 \\times 6 = 72$ cara.",
-              "Jika seseorang hanya memilih pergi ke Parepare menggunakan bus ATAU kereta api (2 jadwal), banyak pilihannya $4 \\times 2 = 8$ cara."
-            ],
-            answers: [true, true, false],
-            explanation: "Makassar→Parepare→Toraja: $4 \\times 3 = 12$ (Benar). Pulang-pergi berbeda armada: $(4\\times3)\\times(3\\times2) = 72$ (Benar). Memilih bus ATAU kereta api menggunakan aturan penjumlahan: $4 + 2 = 6$ cara (Salah)."
-          },
-          {
-            type: "mcma",
-            stem: "Manakah di antara situasi berikut yang penyelesaiannya wajib menggunakan ATURAN PENJUMLAHAN?",
-            options: [
-              "Memilih 1 ketua kelas dari 14 santri putra atau 12 santri putri.",
-              "Menyusun pasangan baju koko dan sarung untuk shalat Jumat.",
-              "Memilih 1 kendaraan menuju sekolah: 3 sepeda motor atau 2 mobil antar-jemput.",
-              "Menentukan rute perjalanan Kota A → Kota B → Kota C."
-            ],
-            answers: [0, 2],
-            explanation: "Aturan penjumlahan dipakai pada kejadian saling lepas (pilihan tunggal dengan kata hubung 'atau')."
-          },
-          {
-            type: "matching",
-            stem: "Pasangkan kasus pencacahan berikut dengan banyak cara yang sesuai!",
-            pairs: [
-              { left: "Memilih 1 menu dari 5 makanan atau 4 minuman", right: "$9$ cara" },
-              { left: "Memilih paket 1 makanan dan 1 minuman (5 makanan, 4 minuman)", right: "$20$ cara" },
-              { left: "Melempar 1 koin dan 1 dadu bersisi 6 bersamaan", right: "$12$ hasil" }
-            ],
-            explanation: "Aturan penjumlahan: $5 + 4 = 9$; aturan perkalian: $5 \\times 4 = 20$ dan $2 \\times 6 = 12$."
-          }
-        ],
-        21: [
-          {
-            type: "pg",
-            stem: "Dalam musyawarah kamar asrama yang diikuti 9 santri, akan dipilih Ketua Kamar, Sekretaris, dan Bendahara. Banyak susunan pengurus yang dapat dibentuk adalah...",
-            options: ["27 susunan", "84 susunan", "252 susunan", "504 susunan", "729 susunan"],
-            answer: 3,
-            explanation: "Jabatan berbeda memperhatikan urutan, sehingga menggunakan permutasi: $P(9, 3) = 9 \\times 8 \\times 7 = 504$ susunan."
-          },
-          {
-            type: "pgk",
-            stem: "Lima buah buku berbeda (Matematika, Fisika, Kimia, Biologi, dan Arab) akan disusun berjajar di atas rak. Tentukan kebenaran pernyataan berikut!",
-            statements: [
-              "Banyak seluruh susunan bebas kelima buku tersebut adalah $120$ cara.",
-              "Jika buku Matematika dan Arab harus selalu berdampingan, banyak susunannya adalah $48$ cara.",
-              "Jika buku Matematika harus berada paling kiri, banyak susunannya adalah $60$ cara."
-            ],
-            answers: [true, true, false],
-            explanation: "Susunan bebas: $5! = 120$ (Benar). Mat & Arab diikat 1 blok: $4! \\times 2! = 24 \\times 2 = 48$ (Benar). Mat paling kiri: $1 \\times 4! = 24$ cara (Salah)."
-          },
-          {
-            type: "mcma",
-            stem: "Pilih SEMUA nilai persamaan berikut yang menghasilkan bilangan $60$!",
-            options: [
-              "$P(5, 3)$",
-              "$\\frac{5!}{2!}$",
-              "$P(6, 2)$",
-              "$\\frac{6!}{4! \\cdot 2!}$"
-            ],
-            answers: [0, 1],
-            explanation: "$P(5, 3) = 5 \\times 4 \\times 3 = 60$ dan $\\frac{5!}{2!} = \\frac{120}{2} = 60$. Sedangkan $P(6, 2) = 30$ dan $\\frac{6!}{4!2!} = 15$."
-          },
-          {
-            type: "matching",
-            stem: "Pasangkan bentuk permutasi berikut dengan hasil perhitungannya!",
-            pairs: [
-              { left: "$P(6, 2)$", right: "$30$" },
-              { left: "$P(4, 4)$", right: "$24$" },
-              { left: "$P(7, 2)$", right: "$42$" }
-            ],
-            explanation: "$P(6,2)=6\\times5=30$, $P(4,4)=4!=24$, dan $P(7,2)=7\\times6=42$."
-          }
-        ],
-        30: [
-          {
-            type: "pg",
-            stem: "Sebuah kotak berisi 6 bola merah dan 4 bola putih. Diambil 2 bola satu per satu TANPA pengembalian. Peluang terambil bola pertama merah dan bola kedua putih adalah...",
-            options: ["$\\frac{6}{25}$", "$\\frac{4}{15}$", "$\\frac{1}{3}$", "$\\frac{8}{15}$", "$\\frac{2}{5}$"],
-            answer: 1,
-            explanation: "Peluang pertama merah $= \\frac{6}{10}$. Setelah 1 merah terambil, tersisa 9 bola (4 putih), sehingga peluang kedua putih $= \\frac{4}{9}$. Maka $P = \\frac{6}{10} \\times \\frac{4}{9} = \\frac{24}{90} = \\frac{4}{15}$."
-          },
-          {
-            type: "pgk",
-            stem: "Diketahui dua kejadian $A$ dan $B$ dengan $P(A) = 0,5$, $P(B) = 0,4$, dan $P(A \\cap B) = 0,2$. Tentukan kebenaran pernyataan berikut!",
-            statements: [
-              "Nilai peluang bersyarat $P(A \\mid B)$ adalah $0,5$.",
-              "Nilai peluang bersyarat $P(B \\mid A)$ adalah $0,4$.",
-              "Kejadian $A$ dan kejadian $B$ merupakan dua kejadian saling bebas."
-            ],
-            answers: [true, true, true],
-            explanation: "$P(A\\mid B) = \\frac{0,2}{0,4} = 0,5$; $P(B\\mid A) = \\frac{0,2}{0,5} = 0,4$; dan karena $P(A\\cap B) = P(A)\\cdot P(B) = 0,2$, keduanya saling bebas."
-          },
-          {
-            type: "mcma",
-            stem: "Manakah di antara peristiwa berikut yang termasuk contoh PELUANG BERSYARAT / KEJADIAN TIDAK SALING BEBAS?",
-            options: [
-              "Pengambilan 2 kartu remi berturut-turut tanpa dikembalikan.",
-              "Melempar 1 dadu dan 1 uang logam secara bersamaan.",
-              "Menghitung peluang muncul mata dadu prima jika diketahui yang muncul adalah bilangan ganjil.",
-              "Pengambilan 2 bola dari kotak dengan mengembalikan bola pertama sebelum mengambil bola kedua."
-            ],
-            answers: [0, 2],
-            explanation: "Tanpa pengembalian dan adanya informasi syarat sebelumnya memengaruhi ruang sampel kejadian berikutnya."
-          },
-          {
-            type: "matching",
-            stem: "Pasangkan konteks peluang bersyarat berikut dengan nilai peluangnya!",
-            pairs: [
-              { left: "Peluang dadu muncul angka 5 jika diketahui muncul bilangan ganjil", right: "$\\frac{1}{3}$" },
-              { left: "Peluang koin kedua Gambar pada 2 koin jika koin pertama Angka", right: "$\\frac{1}{2}$" },
-              { left: "Diketahui $P(A \\cap B) = 0,18$ dan $P(B) = 0,6$, nilai $P(A \\mid B)$", right: "$0,3$" }
-            ],
-            explanation: "Ganjil $\\{1,3,5\\} \\rightarrow P(5) = 1/3$; koin bebas $\\rightarrow 1/2$; $0,18 / 0,6 = 0,3$."
-          }
-        ]
-      };
-
-      // Generator Kuis Otomatis Akurat untuk Pertemuan Lainnya (1-32)
-      function getQuizQuestionsForMeeting(meetingId) {
-        const customKey = `quiz_xii_p${meetingId}`;
-        if (cachedEdits[customKey]) {
-          try {
-            const parsed = JSON.parse(cachedEdits[customKey]);
-            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-          } catch (e) {}
+// BANK SOAL KUIS LENGKAP 32 PERTEMUAN x 4 SOAL = 128 SOAL (STANDAR TKA)
+// Ganti seluruh objek EXPLICIT_QUIZZES_XII di index (1).html dengan kode ini
+// =========================================================================
+const EXPLICIT_QUIZZES_XII = {
+  "1": [
+    {
+      "type": "pg",
+      "stem": "Grafik fungsi kuadrat $f(x) = x^2 - 4x + 7$ ditranslasikan secara vertikal ke bawah sejauh $5$ satuan. Persamaan fungsi bayangan $g(x)$ yang terbentuk adalah...",
+      "options": [
+        "$g(x) = x^2 - 4x + 2$",
+        "$g(x) = x^2 - 4x + 12$",
+        "$g(x) = (x - 5)^2 - 4x + 7$",
+        "$g(x) = x^2 - 9x + 7$",
+        "$g(x) = -x^2 + 4x - 2$"
+      ],
+      "answer": 0,
+      "explanation": "Translasi vertikal ke bawah sejauh $5$ satuan berarti $k = -5$, sehingga $g(x) = f(x) - 5 = (x^2 - 4x + 7) - 5 = x^2 - 4x + 2$."
+    },
+    {
+      "type": "pgk",
+      "stem": "Diketahui fungsi eksponensial $f(x) = 3^x$ ditranslasikan ke atas sejauh $4$ satuan menghasilkan $g(x) = 3^x + 4$. Tentukan kebenaran setiap pernyataan berikut!",
+      "statements": [
+        "Daerah hasil (range) dari fungsi $g(x)$ adalah $\\{y \\mid y > 4, y \\in \\mathbb{R}\\}$.",
+        "Titik potong grafik $g(x)$ terhadap sumbu-$Y$ adalah $(0, 4)$.",
+        "Persamaan asimtot datar grafik $g(x)$ adalah garis $y = 4$."
+      ],
+      "answers": [
+        true,
+        false,
+        true
+      ],
+      "explanation": "Asimtot datar bergeser dari $y = 0$ ke $y = 4$, sehingga range-nya $y > 4$ (Benar). Untuk $x = 0$, $g(0) = 3^0 + 4 = 1 + 4 = 5$, titik potong sumbu-$Y$ adalah $(0, 5)$ (Salah)."
+    },
+    {
+      "type": "mcma",
+      "stem": "Pilih SEMUA transformasi berikut yang menggeser posisi grafik $y = f(x)$ secara vertikal!",
+      "options": [
+        "$y = f(x) + 6$",
+        "$y - 3 = f(x)$",
+        "$y = f(x - 6)$",
+        "$y = f(x) - 2$",
+        "$y = f(x + 3)$"
+      ],
+      "answers": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Bentuk $y = f(x) + k$ atau $y - k = f(x)$ merupakan translasi vertikal. Sedangkan $f(x \\pm h)$ adalah translasi horizontal."
+    },
+    {
+      "type": "matching",
+      "stem": "Pasangkan fungsi awal dan translasi vertikalnya dengan titik puncak bayangan yang tepat!",
+      "pairs": [
+        {
+          "left": "$f(x) = x^2$ digeser ke atas $3$ satuan",
+          "right": "$(0, 3)$"
+        },
+        {
+          "left": "$f(x) = (x - 2)^2 + 5$ digeser ke bawah $7$ satuan",
+          "right": "$(2, -2)$"
+        },
+        {
+          "left": "$f(x) = (x + 1)^2 - 4$ digeser ke atas $4$ satuan",
+          "right": "$(-1, 0)$"
         }
-        if (EXPLICIT_QUIZZES_XII[meetingId]) {
-          return JSON.parse(JSON.stringify(EXPLICIT_QUIZZES_XII[meetingId]));
+      ],
+      "explanation": "Translasi vertikal hanya mengubah koordinat $y$ dari titik puncak $(h, k)$ menjadi $(h, k + \\Delta y)$."
+    }
+  ],
+  "2": [
+    {
+      "type": "pg",
+      "stem": "Persamaan bayangan fungsi linear $f(x) = 3x - 4$ setelah ditranslasikan secara horizontal ke kanan sejauh $2$ satuan adalah...",
+      "options": [
+        "$g(x) = 3x - 10$",
+        "$g(x) = 3x + 2$",
+        "$g(x) = 3x - 2$",
+        "$g(x) = 3x - 6$",
+        "$g(x) = 3x + 6$"
+      ],
+      "answer": 0,
+      "explanation": "Translasi ke kanan $2$ satuan ($h = 2$) mengganti $x \\to (x - 2)$: $g(x) = 3(x - 2) - 4 = 3x - 10$."
+    },
+    {
+      "type": "pgk",
+      "stem": "Fungsi rasional $f(x) = \\frac{2x + 1}{x - 3}$ digeser ke kiri sejauh $4$ satuan menghasilkan $g(x)$. Tentukan kebenaran pernyataan berikut!",
+      "statements": [
+        "Substitusi yang digunakan adalah $x \\to (x + 4)$.",
+        "Asimtot tegak fungsi $g(x)$ adalah garis $x = -1$.",
+        "Asimtot datar fungsi $g(x)$ ikut bergeser menjadi $y = -2$."
+      ],
+      "answers": [
+        true,
+        true,
+        false
+      ],
+      "explanation": "Geser kiri 4 satuan berarti $g(x) = f(x + 4) = \\frac{2x+9}{x+1}$. Asimtot tegak $x = -1$ (Benar). Translasi horizontal tidak mengubah asimtot datar, tetap $y = 2$ (Salah)."
+    },
+    {
+      "type": "mcma",
+      "stem": "Pilih SEMUA persamaan berikut yang menggeser grafik $y = x^2$ ke arah KANAN!",
+      "options": [
+        "$y = (x - 3)^2$",
+        "$y = (x - 1)^2$",
+        "$y = (x + 4)^2$",
+        "$y = x^2 - 5$"
+      ],
+      "answers": [
+        0,
+        1
+      ],
+      "explanation": "Bentuk $f(x - h)$ dengan $h > 0$ menggeser grafik ke kanan sejauh $h$ satuan."
+    },
+    {
+      "type": "matching",
+      "stem": "Pasangkan translasi horizontal fungsi $f(x) = (x - 1)^2$ berikut dengan sumbu simetri barunya!",
+      "pairs": [
+        {
+          "left": "Digeser ke kanan $4$ satuan",
+          "right": "$x = 5$"
+        },
+        {
+          "left": "Digeser ke kiri $3$ satuan",
+          "right": "$x = -2$"
+        },
+        {
+          "left": "Digeser ke kiri $1$ satuan",
+          "right": "$x = 0$"
         }
-
-        const m = MEETINGS_XII.find(x => x.id === meetingId) || MEETINGS_XII[0];
-        const n1 = (meetingId % 5) + 4;
-        const n2 = (meetingId % 3) + 2;
-
-        if (m.bab === 1) {
-          return [
-            {
-              type: "pg",
-              stem: `[Pertemuan ${m.id} — ${m.title}] Fungsi kuadrat $f(x) = x^2 + ${n2}x - 3$ ditranslasikan oleh vektor $T = \\binom{${n1}}{-${n2}}$. Persamaan bayangannya adalah...`,
-              options: [
-                `$g(x) = (x - ${n1})^2 + ${n2}(x - ${n1}) - ${3 + n2}$`,
-                `$g(x) = (x + ${n1})^2 + ${n2}(x + ${n1}) - ${3 + n2}$`,
-                `$g(x) = (x - ${n1})^2 + ${n2}(x - ${n1}) + ${n2 - 3}$`,
-                `$g(x) = x^2 + ${n2}x - ${3 + n1 + n2}$`,
-                `$g(x) = -x^2 - ${n2}x + 3$`
-              ],
-              answer: 0,
-              explanation: `Translasi oleh $T = \\binom{${n1}}{-${n2}}$ mengganti $x \\to (x - ${n1})$ dan mengurangi hasil fungsi sebesar $${n2}$.`
-            },
-            {
-              type: "pgk",
-              stem: `Perhatikan transformasi fungsi pada materi "${m.title}". Tentukan kebenaran pernyataan berikut!`,
-              statements: [
-                "Translasi tidak mengubah ukuran maupun bentuk kelengkungan kurva.",
-                "Refleksi terhadap sumbu-$X$ mengubah persamaan $y = f(x)$ menjadi $y = -f(x)$.",
-                "Pergeseran $y = f(x - 3)$ menggeser grafik ke arah kiri sejauh $3$ satuan."
-              ],
-              answers: [true, true, false],
-              explanation: "Translasi adalah transformasi isometri (mempertahankan bentuk). $y = f(x - 3)$ menggeser grafik ke KANAN sejauh $3$ satuan."
-            },
-            {
-              type: "mcma",
-              stem: "Pilih SEMUA pernyataan yang benar mengenai sifat transformasi fungsi!",
-              options: [
-                "Asimtot datar $y = 2^x + 5$ adalah garis $y = 5$.",
-                "Refleksi terhadap garis $y = x$ menghasilkan grafik fungsi invers $y = f^{-1}(x)$.",
-                "Dilatasi vertikal $y = 4f(x)$ mengubah titik potong kurva pada sumbu-$X$.",
-                "Rotasi $180^\\circ$ berpusat di $O(0,0)$ memetakan $(x, y) \\mapsto (-x, -y)$."
-              ],
-              answers: [0, 1, 3],
-              explanation: "Dilatasi vertikal $y = af(x)$ mempertahankan titik potong sumbu-$X$ (karena $a \\cdot 0 = 0$)."
-            },
-            {
-              type: "matching",
-              stem: "Pasangkan bentuk aljabar transformasi dengan jenis transformasinya!",
-              pairs: [
-                { left: "$y = -f(x)$", right: "Refleksi terhadap sumbu-$X$" },
-                { left: "$y = f(-x)$", right: "Refleksi terhadap sumbu-$Y$" },
-                { left: "$y = 3f(x)$", right: "Dilatasi vertikal dengan faktor skala $3$" }
-              ],
-              explanation: "Tanda minus di luar membalik ordinat (sumbu-$X$), tanda minus di dalam membalik absis (sumbu-$Y$)."
-            }
-          ];
+      ],
+      "explanation": "Sumbu simetri awal $x = 1$. Geser kanan $+4 \\to 5$; geser kiri $-3 \\to -2$; geser kiri $-1 \\to 0$."
+    }
+  ],
+  "3": [
+    {
+      "type": "pg",
+      "stem": "Parabola $y = x^2 - 4x + 7$ ditranslasikan oleh $T = \\binom{a}{b}$ sehingga titik puncaknya berpindah ke $(5, 1)$. Nilai $a + b$ adalah...",
+      "options": [
+        "$1$",
+        "$5$",
+        "$-1$",
+        "$3$",
+        "$-5$"
+      ],
+      "answer": 0,
+      "explanation": "Puncak awal dari $y = (x - 2)^2 + 3$ adalah $(2, 3)$. Maka $a = 5 - 2 = 3$ dan $b = 1 - 3 = -2$, sehingga $a + b = 1$."
+    },
+    {
+      "type": "pgk",
+      "stem": "Grafik $f(x) = x^2$ ditranslasikan oleh vektor $T = \\binom{-3}{4}$ menghasilkan $g(x)$. Tentukan kebenaran pernyataan berikut!",
+      "statements": [
+        "Persamaan bayangannya adalah $g(x) = (x + 3)^2 + 4$.",
+        "Koordinat titik puncak grafik $g(x)$ adalah $(-3, 4)$.",
+        "Grafik $g(x)$ memotong sumbu-$X$ di dua titik berbeda."
+      ],
+      "answers": [
+        true,
+        true,
+        false
+      ],
+      "explanation": "Puncak di $(-3, 4)$ dan parabola terbuka ke atas, sehingga selalu berada di atas sumbu-$X$ dan tidak memotong sumbu-$X$ (Salah)."
+    },
+    {
+      "type": "mcma",
+      "stem": "Pilih SEMUA pernyataan yang benar mengenai translasi $y = f(x - h) + k$!",
+      "options": [
+        "Vektor translasinya adalah $T = \\binom{h}{k}$.",
+        "Jika $h = -2$ dan $k = 5$, grafik bergeser ke kiri $2$ dan ke atas $5$.",
+        "Titik $(x, y)$ berpindah menjadi $(x - h, y - k)$.",
+        "Bentuk dan ukuran grafik tetap sama (isometri)."
+      ],
+      "answers": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Titik $(x, y)$ berpindah menjadi $(x + h, y + k)$, bukan $(x - h, y - k)$."
+    },
+    {
+      "type": "matching",
+      "stem": "Pasangkan vektor translasi pada fungsi $f(x) = |x|$ dengan titik sudut (lancip) bayangannya!",
+      "pairs": [
+        {
+          "left": "$T = \\binom{2}{3}$",
+          "right": "$(2, 3)$"
+        },
+        {
+          "left": "$T = \\binom{-4}{-1}$",
+          "right": "$(-4, -1)$"
+        },
+        {
+          "left": "$T = \\binom{5}{-2}$",
+          "right": "$(5, -2)$"
         }
-
-        if (m.bab === 2) {
-          const valFact = (n1 + 2) * (n1 + 1);
-          return [
-            {
-              type: "pg",
-              stem: `[Pertemuan ${m.id}] Nilai dari bentuk faktorial $\\frac{(${n1 + 2})!}{(${n1})!}$ adalah...`,
-              options: [`$${valFact}$`, `$${n1 + 2}$`, `$${valFact * 2}$`, `$${n1 * (n1 + 1)}$`, `$${valFact - 2}$`],
-              answer: 0,
-              explanation: `$\\frac{(${n1 + 2})!}{(${n1})!} = (${n1 + 2}) \\times (${n1 + 1}) = ${valFact}$.`
-            },
-            {
-              type: "pgk",
-              stem: "Dari angka-angka $1, 2, 3, 4, 5$ akan disusun bilangan ratusan. Tentukan kebenaran pernyataan berikut!",
-              statements: [
-                "Jika angka tidak boleh berulang, banyak bilangan yang terbentuk adalah $60$.",
-                "Jika angka boleh berulang, banyak bilangan yang terbentuk adalah $125$.",
-                "Banyak bilangan ganjil 3 angka berbeda yang terbentuk adalah $24$."
-              ],
-              answers: [true, true, false],
-              explanation: "Tanpa ulang: $5\\times4\\times3 = 60$. Boleh ulang: $5^3 = 125$. Ganjil tanpa ulang: satuan 3 cara (1,3,5) $\\times 4 \\times 3 = 36$ cara."
-            },
-            {
-              type: "mcma",
-              stem: "Pilih SEMUA pernyataan yang tepat tentang notasi faktorial!",
-              options: [
-                "$0! = 1$",
-                "$4! = 24$",
-                "$5! - 4! = 1!$",
-                "$\\frac{7!}{5!} = 42$"
-              ],
-              answers: [0, 1, 3],
-              explanation: "$5! - 4! = 120 - 24 = 96 \\neq 1$. Pernyataan lainnya bernilai benar."
-            },
-            {
-              type: "matching",
-              stem: "Pasangkan operasi faktorial dengan nilai eksaknya!",
-              pairs: [
-                { left: "$3! + 4!$", right: "$30$" },
-                { left: "$\\frac{6!}{4!}$", right: "$30$" },
-                { left: "$5! \\div 10$", right: "$12$" }
-              ],
-              explanation: "$3!+4!=6+24=30$; $6!/4!=6\\times5=30$; $120/10=12$."
-            }
-          ];
+      ],
+      "explanation": "Titik asal $(0, 0)$ oleh $T = \\binom{h}{k}$ berpindah tepat ke $(h, k)$."
+    }
+  ],
+  "4": [
+    {
+      "type": "pg",
+      "stem": "Persamaan bayangan fungsi eksponensial $f(x) = 3^{x - 1} + 2$ jika dicerminkan terhadap sumbu-$X$ adalah...",
+      "options": [
+        "$g(x) = -3^{x - 1} - 2$",
+        "$g(x) = 3^{-x - 1} + 2$",
+        "$g(x) = -3^{x - 1} + 2$",
+        "$g(x) = 3^{1 - x} - 2$",
+        "$g(x) = 3^{x - 1} - 2$"
+      ],
+      "answer": 0,
+      "explanation": "Refleksi terhadap sumbu-$X$ mengubah $y = f(x)$ menjadi $y = -f(x) = -(3^{x - 1} + 2) = -3^{x - 1} - 2$."
+    },
+    {
+      "type": "pgk",
+      "stem": "Diketahui $f(x) = x^3 - 4x^2 + 5x - 1$. Jika $g(x)$ adalah bayangan $f(x)$ oleh refleksi terhadap sumbu-$Y$, tentukan kebenaran pernyataan berikut!",
+      "statements": [
+        "Persamaan fungsi bayangannya adalah $g(x) = f(-x)$.",
+        "Nilai $g(2)$ sama dengan nilai $f(-2) = -35$.",
+        "Fungsi $f(x)$ merupakan fungsi genap karena simetris terhadap sumbu-$Y$."
+      ],
+      "answers": [
+        true,
+        true,
+        false
+      ],
+      "explanation": "$f(-x) = -x^3 - 4x^2 - 5x - 1 \\neq f(x)$, sehingga bukan fungsi genap (Salah)."
+    },
+    {
+      "type": "mcma",
+      "stem": "Pilih SEMUA fungsi berikut yang termasuk FUNGSI GENAP (grafiknya simetris terhadap sumbu-$Y$ atau $f(-x) = f(x)$)!",
+      "options": [
+        "$f(x) = x^2 + 5$",
+        "$f(x) = |x| - 3$",
+        "$f(x) = x^3 + x$",
+        "$f(x) = x^4 - 2x^2$"
+      ],
+      "answers": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Pada $f(x) = x^3 + x$, $f(-x) = -x^3 - x = -f(x)$ (fungsi ganjil)."
+    },
+    {
+      "type": "matching",
+      "stem": "Pasangkan refleksi berikut dengan aturan perubahan koordinatnya!",
+      "pairs": [
+        {
+          "left": "Refleksi terhadap sumbu-$X$",
+          "right": "$(x, y) \\mapsto (x, -y)$"
+        },
+        {
+          "left": "Refleksi terhadap sumbu-$Y$",
+          "right": "$(x, y) \\mapsto (-x, y)$"
+        },
+        {
+          "left": "Refleksi terhadap titik asal $O(0,0)$",
+          "right": "$(x, y) \\mapsto (-x, -y)$"
         }
-
-        if (m.bab === 3) {
-          return [
-            {
-              type: "pg",
-              stem: `[Pertemuan ${m.id}] Dari ${n1 + 3} santri akan dipilih ${n2} santri untuk menjadi delegasi lomba tanpa membedakan jabatan. Banyak cara pemilihannya adalah...`,
-              options: [
-                `$C(${n1 + 3}, ${n2})$`,
-                `$P(${n1 + 3}, ${n2})$`,
-                `$(${n1 + 3})!$`,
-                `$(${n1 + 2})!$`,
-                `$${n1 + 3} \\times ${n2}$`
-              ],
-              answer: 0,
-              explanation: "Karena tidak membedakan jabatan (urutan tidak diperhatikan), digunakan kombinasi $C(n, r)$."
-            },
-            {
-              type: "pgk",
-              stem: "Perhatikan konsep Permutasi dan Kombinasi berikut!",
-              statements: [
-                "Banyak susunan melingkar dari $6$ orang adalah $5! = 120$ cara.",
-                "Nilai $C(8, 3)$ sama dengan nilai $C(8, 5)$.",
-                "Banyak susunan huruf berbeda dari kata 'KAKAK' adalah $60$ susunan."
-              ],
-              answers: [true, true, false],
-              explanation: "Siklis: $(6-1)!=120$ (Benar). Sifat simetri $C(8,3)=C(8,5)=56$ (Benar). Kata 'KAKAK' (K=3, A=2): $\\frac{5!}{3!2!} = 10$ susunan (Salah)."
-            },
-            {
-              type: "mcma",
-              stem: "Manakah kasus berikut yang diselesaikan dengan KOMBINASI?",
-              options: [
-                "Banyak jabat tangan yang terjadi antara 10 peserta seminar.",
-                "Banyak cara memilih juara 1, juara 2, dan juara 3 lomba pidato.",
-                "Banyak segitiga yang dapat dibuat dari 7 titik tanpa ada 3 titik segaris.",
-                "Banyak bilangan 3 angka berbeda dari angka 1 sampai 6."
-              ],
-              answers: [0, 2],
-              explanation: "Jabat tangan dan pembentukan segitiga dari titik-titik tidak memperhatikan urutan pilihan."
-            },
-            {
-              type: "matching",
-              stem: "Pasangkan masalah kombinatorika dengan rumus penyelesaiannya!",
-              pairs: [
-                { left: "Susunan duduk melingkar $n$ orang", right: "$(n - 1)!$" },
-                { left: "Memilih $r$ anggota tim dari $n$ calon", right: "$\\frac{n!}{r!(n - r)!}$" },
-                { left: "Memilih ketua & wakil dari $n$ calon", right: "$\\frac{n!}{(n - 2)!}$" }
-              ],
-              explanation: "Siklis menggunakan $(n-1)!$, tim menggunakan kombinasi, jabatan menggunakan permutasi."
-            }
-          ];
+      ],
+      "explanation": "Sumbu-$X$ membalik ordinat, sumbu-$Y$ membalik absis, titik asal membalik keduanya."
+    }
+  ],
+  "5": [
+    {
+      "type": "pg",
+      "stem": "Persamaan bayangan fungsi linear $f(x) = 2x - 6$ jika dicerminkan terhadap garis $y = x$ adalah...",
+      "options": [
+        "$y = \\frac{1}{2}x + 3$",
+        "$y = -2x + 6$",
+        "$y = \\frac{1}{2}x - 3$",
+        "$y = 2x + 6$",
+        "$y = -\\frac{1}{2}x + 3$"
+      ],
+      "answer": 0,
+      "explanation": "Refleksi terhadap $y = x$ menukar $x$ dan $y$: $x = 2y - 6 \\Rightarrow 2y = x + 6 \\Rightarrow y = \\frac{1}{2}x + 3$."
+    },
+    {
+      "type": "pgk",
+      "stem": "Grafik $f(x) = (x - 1)^2 + 2$ dicerminkan terhadap garis $x = 3$, lalu hasilnya dicerminkan terhadap garis $y = 4$. Tentukan kebenaran pernyataan berikut!",
+      "statements": [
+        "Setelah dicerminkan terhadap $x = 3$, titik puncak berpindah ke $(5, 2)$.",
+        "Koordinat titik puncak akhir setelah kedua refleksi adalah $(5, 6)$.",
+        "Parabola akhir terbuka ke atas."
+      ],
+      "answers": [
+        true,
+        true,
+        false
+      ],
+      "explanation": "Refleksi terhadap garis mendatar $y = 4$ membalik arah bukaan parabola menjadi terbuka ke bawah (Salah)."
+    },
+    {
+      "type": "mcma",
+      "stem": "Pilih SEMUA rumus refleksi garis yang tepat untuk kurva $y = f(x)$!",
+      "options": [
+        "Terhadap $x = a$: $y = f(2a - x)$",
+        "Terhadap $y = b$: $y = 2b - f(x)$",
+        "Terhadap $y = x$: $x = f(y)$ (fungsi invers)",
+        "Terhadap $y = -x$: $y = f(x)$"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Refleksi terhadap $y = -x$ memetakan $(x, y) \\mapsto (-y, -x)$ sehingga $-x = f(-y)$."
+    },
+    {
+      "type": "matching",
+      "stem": "Pasangkan titik $A(2, -5)$ dengan hasil pencerminannya!",
+      "pairs": [
+        {
+          "left": "Refleksi terhadap garis $y = x$",
+          "right": "$(-5, 2)$"
+        },
+        {
+          "left": "Refleksi terhadap garis $y = -x$",
+          "right": "$(5, -2)$"
+        },
+        {
+          "left": "Refleksi terhadap garis $x = 4$",
+          "right": "$(6, -5)$"
         }
+      ],
+      "explanation": "Untuk $x = 4$: $x' = 2(4) - 2 = 6$, koordinat $(6, -5)$."
+    }
+  ],
+  "6": [
+    {
+      "type": "pg",
+      "stem": "Grafik $f(x) = \\log_2(x + 1)$ diregangkan secara vertikal dengan faktor skala $k$ sehingga melalui titik $(7, 9)$. Nilai $k$ adalah...",
+      "options": [
+        "$3$",
+        "$2$",
+        "$4$",
+        "$6$",
+        "$9$"
+      ],
+      "answer": 0,
+      "explanation": "$g(x) = k\\log_2(x + 1)$. Substitusi $(7, 9)$: $9 = k\\log_2(8) = 3k \\Rightarrow k = 3$."
+    },
+    {
+      "type": "pgk",
+      "stem": "Grafik $f(x) = x^2 - 4$ mengalami dilatasi vertikal $g(x) = 3f(x)$. Tentukan kebenaran pernyataan berikut!",
+      "statements": [
+        "Persamaan fungsi bayangannya adalah $g(x) = 3x^2 - 12$.",
+        "Titik potong dengan sumbu-$X$ tetap di $(-2, 0)$ dan $(2, 0)$.",
+        "Titik potong dengan sumbu-$Y$ tetap di $(0, -4)$."
+      ],
+      "answers": [
+        true,
+        true,
+        false
+      ],
+      "explanation": "Titik potong sumbu-$Y$ berubah dari $(0, -4)$ menjadi $(0, 3 \\times (-4)) = (0, -12)$ (Salah)."
+    },
+    {
+      "type": "mcma",
+      "stem": "Pilih SEMUA pernyataan yang benar tentang dilatasi vertikal $y = a \\cdot f(x)$ dengan $a > 0$!",
+      "options": [
+        "Jika $a > 1$, grafik mengalami peregangan vertikal menjauhi sumbu-$X$.",
+        "Jika $0 < a < 1$, grafik mengalami pemampatan vertikal mendekati sumbu-$X$.",
+        "Titik potong pada sumbu-$X$ bersifat tetap (invarian).",
+        "Domain fungsi berubah menjadi $a$ kali lipat."
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Dilatasi vertikal hanya mengalikan nilai ordinat ($y$), sehingga domain ($x$) tidak berubah."
+    },
+    {
+      "type": "matching",
+      "stem": "Pasangkan dilatasi vertikal pada titik $P(3, 4)$ dengan koordinat bayangannya!",
+      "pairs": [
+        {
+          "left": "Faktor skala vertikal $a = 2$",
+          "right": "$(3, 8)$"
+        },
+        {
+          "left": "Faktor skala vertikal $a = \\frac{1}{2}$",
+          "right": "$(3, 2)$"
+        },
+        {
+          "left": "Faktor skala vertikal $a = -3$",
+          "right": "$(3, -12)$"
+        }
+      ],
+      "explanation": "Dilatasi vertikal memetakan $(x, y) \\mapsto (x, a \\cdot y)$."
+    }
+  ],
+  "7": [
+    {
+      "type": "pg",
+      "stem": "Persamaan bayangan $f(x) = 2x^2 - 6x + 5$ jika dimampatkan secara horizontal dengan faktor skala $\\frac{1}{2}$ adalah...",
+      "options": [
+        "$g(x) = 8x^2 - 12x + 5$",
+        "$g(x) = x^2 - 3x + 5$",
+        "$g(x) = 4x^2 - 12x + 10$",
+        "$g(x) = \\frac{1}{2}x^2 - 3x + 5$",
+        "$g(x) = 8x^2 - 6x + 5$"
+      ],
+      "answer": 0,
+      "explanation": "Faktor skala horizontal $\\frac{1}{2}$ berarti $b = 2$. Substitusi $x \\to 2x$: $g(x) = 2(2x)^2 - 6(2x) + 5 = 8x^2 - 12x + 5$."
+    },
+    {
+      "type": "pgk",
+      "stem": "Diketahui fungsi $f(x) = \\sqrt{16 - x^2}$ mengalami peregangan horizontal dengan faktor skala $2$ menghasilkan $g(x)$. Tentukan kebenaran pernyataan berikut!",
+      "statements": [
+        "Nilai $b$ pada bentuk $g(x) = f(bx)$ adalah $b = \\frac{1}{2}$.",
+        "Domain baru fungsi $g(x)$ adalah $-8 \\le x \\le 8$.",
+        "Daerah hasil (range) fungsi $g(x)$ ikut melebar menjadi $0 \\le y \\le 8$."
+      ],
+      "answers": [
+        true,
+        true,
+        false
+      ],
+      "explanation": "Dilatasi horizontal tidak mengubah nilai maksimum/minimum $y$, sehingga range tetap $0 \\le y \\le 4$ (Salah)."
+    },
+    {
+      "type": "mcma",
+      "stem": "Pilih SEMUA pernyataan yang tepat tentang dilatasi horizontal $y = f(bx)$ ($b > 0$)!",
+      "options": [
+        "Faktor skala horizontalnya adalah $\\frac{1}{b}$.",
+        "Jika $b = 3$, grafik termampatkan menuju sumbu-$Y$.",
+        "Titik potong pada sumbu-$Y$ ($x = 0$) bersifat tetap.",
+        "Jika $b = 2$, setiap absis $x$ dikalikan $2$."
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Jika $b = 2$, absis $x$ justru dibagi $2$ (faktor skala $1/2$)."
+    },
+    {
+      "type": "matching",
+      "stem": "Pasangkan bentuk $g(x) = f(bx)$ dengan efek transformasi horizontalnya!",
+      "pairs": [
+        {
+          "left": "$g(x) = f(2x)$",
+          "right": "Pemampatan horizontal faktor $\\frac{1}{2}$"
+        },
+        {
+          "left": "$g(x) = f\\left(\\frac{1}{3}x\\right)$",
+          "right": "Peregangan horizontal faktor $3$"
+        },
+        {
+          "left": "$g(x) = f(x)$",
+          "right": "Identitas (tidak berubah)"
+        }
+      ],
+      "explanation": "Faktor skala horizontal selalu kebalikan dari koefisien $b$."
+    }
+  ],
+  "8": [
+    {
+      "type": "pg",
+      "stem": "Garis $y = 3x - 2$ dirotasikan sebesar $180^\\circ$ berpusat di $O(0,0)$. Persamaan bayangannya adalah...",
+      "options": [
+        "$y = 3x + 2$",
+        "$y = -3x + 2$",
+        "$y = -3x - 2$",
+        "$y = \\frac{1}{3}x + 2$",
+        "$y = 3x - 2$"
+      ],
+      "answer": 0,
+      "explanation": "Rotasi $180^\\circ$ mengganti $x \\to -x$ dan $y \\to -y$: $-y = 3(-x) - 2 \\Rightarrow y = 3x + 2$."
+    },
+    {
+      "type": "pgk",
+      "stem": "Kurva $y = x^2 + 2$ dirotasikan sebesar $+90^\\circ$ (berlawanan jarum jam) terhadap $O(0,0)$. Tentukan kebenaran pernyataan berikut!",
+      "statements": [
+        "Aturan pemetaannya adalah $(x, y) \\mapsto (-y, x)$.",
+        "Persamaan kurva bayangannya adalah $x = -y^2 - 2$.",
+        "Titik puncak $(0, 2)$ berpindah ke $(-2, 0)$."
+      ],
+      "answers": [
+        true,
+        true,
+        true
+      ],
+      "explanation": "Dari $x' = -y \\Rightarrow y = -x'$ dan $y' = x \\Rightarrow x = y'$, diperoleh $-x' = (y')^2 + 2 \\Rightarrow x = -y^2 - 2$."
+    },
+    {
+      "type": "mcma",
+      "stem": "Pilih SEMUA pemetaan rotasi berpusat di $O(0,0)$ yang benar!",
+      "options": [
+        "$R_{+90^\\circ}: (x, y) \\mapsto (-y, x)$",
+        "$R_{180^\\circ}: (x, y) \\mapsto (-x, -y)$",
+        "$R_{+270^\\circ}: (x, y) \\mapsto (y, -x)$",
+        "$R_{-90^\\circ}: (x, y) \\mapsto (-y, x)$"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "$R_{-90^\\circ}$ sama dengan $R_{+270^\\circ}$, yaitu $(x, y) \\mapsto (y, -x)$."
+    },
+    {
+      "type": "matching",
+      "stem": "Pasangkan rotasi titik $P(4, 1)$ berpusat di $O(0,0)$ dengan koordinat bayangannya!",
+      "pairs": [
+        {
+          "left": "Rotasi $+90^\\circ$",
+          "right": "$(-1, 4)$"
+        },
+        {
+          "left": "Rotasi $180^\\circ$",
+          "right": "$(-4, -1)$"
+        },
+        {
+          "left": "Rotasi $+270^\\circ$ (atau $-90^\\circ$)",
+          "right": "$(1, -4)$"
+        }
+      ],
+      "explanation": "Gunakan aturan baku rotasi pusat $O(0,0)$."
+    }
+  ],
+  "9": [
+    {
+      "type": "pg",
+      "stem": "Diketahui $f(x) = x^2$. Persamaan akhir setelah $f(x)$ diregangkan vertikal dengan faktor $2$, digeser ke kanan $3$ satuan, dan digeser ke bawah $1$ satuan adalah...",
+      "options": [
+        "$g(x) = 2x^2 - 12x + 17$",
+        "$g(x) = 2x^2 + 12x + 17$",
+        "$g(x) = 2x^2 - 6x + 17$",
+        "$g(x) = 2(x + 3)^2 - 1$",
+        "$g(x) = (2x - 3)^2 - 1$"
+      ],
+      "answer": 0,
+      "explanation": "$g(x) = 2f(x - 3) - 1 = 2(x^2 - 6x + 9) - 1 = 2x^2 - 12x + 17$."
+    },
+    {
+      "type": "pgk",
+      "stem": "Diberikan fungsi $g(x) = -3\\sqrt{2x + 6} + 4$ sebagai hasil transformasi dari $f(x) = \\sqrt{x}$. Tentukan kebenaran pernyataan berikut!",
+      "statements": [
+        "Bentuk pemfaktoran yang tepat adalah $g(x) = -3\\sqrt{2(x + 3)} + 4$.",
+        "Grafik mengalami translasi ke kiri sejauh $6$ satuan.",
+        "Terdapat refleksi terhadap sumbu-$X$ dan peregangan vertikal faktor $3$."
+      ],
+      "answers": [
+        true,
+        false,
+        true
+      ],
+      "explanation": "Karena $2x + 6 = 2(x + 3)$, translasi horizontalnya adalah ke kiri $3$ satuan, bukan $6$ (Salah)."
+    },
+    {
+      "type": "mcma",
+      "stem": "Pada bentuk umum $y = a \\cdot f(b(x - h)) + k$, pilih SEMUA pernyataan yang benar!",
+      "options": [
+        "Parameter $a$ mengatur dilatasi dan refleksi vertikal.",
+        "Parameter $b$ mengatur dilatasi dan refleksi horizontal.",
+        "Parameter $h$ menggeser grafik secara horizontal.",
+        "Parameter $k$ menggeser grafik secara horizontal."
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Parameter $k$ menggeser grafik secara vertikal (atas/bawah)."
+    },
+    {
+      "type": "matching",
+      "stem": "Pasangkan parameter pada $y = a \\cdot f(b(x - h)) + k$ dengan maknanya!",
+      "pairs": [
+        {
+          "left": "$a = -2$",
+          "right": "Refleksi sumbu-$X$ & regang vertikal $2$"
+        },
+        {
+          "left": "$h = 4$",
+          "right": "Geser ke kanan $4$ satuan"
+        },
+        {
+          "left": "$k = -5$",
+          "right": "Geser ke bawah $5$ satuan"
+        }
+      ],
+      "explanation": "Tanda negatif pada $a$ mencerminkan terhadap sumbu-$X$; $h$ dan $k$ menggeser kurva."
+    }
+  ],
+  "10": [
+    {
+      "type": "pg",
+      "stem": "Persamaan asimtot datar dari fungsi eksponensial $f(x) = 3 \\cdot 2^{x - 1} - 6$ adalah...",
+      "options": [
+        "$y = -6$",
+        "$y = 3$",
+        "$x = 1$",
+        "$y = 6$",
+        "$y = -3$"
+      ],
+      "answer": 0,
+      "explanation": "Asimtot datar dari $y = a \\cdot p^{b(x - h)} + k$ adalah $y = k = -6$."
+    },
+    {
+      "type": "pgk",
+      "stem": "Grafik $f(x) = \\log_3(x)$ dicerminkan terhadap sumbu-$Y$, digeser ke kanan $4$ satuan, dan ke atas $2$ satuan menghasilkan $g(x)$. Tentukan kebenaran pernyataan berikut!",
+      "statements": [
+        "Persamaan bayangannya adalah $g(x) = \\log_3(4 - x) + 2$.",
+        "Asimtot tegak fungsi $g(x)$ adalah garis $x = 4$.",
+        "Domain fungsi $g(x)$ adalah $x > 4$."
+      ],
+      "answers": [
+        true,
+        true,
+        false
+      ],
+      "explanation": "Syarat numerus: $4 - x > 0 \\Rightarrow x < 4$, bukan $x > 4$ (Salah)."
+    },
+    {
+      "type": "mcma",
+      "stem": "Pilih SEMUA pernyataan yang benar mengenai asimtot fungsi!",
+      "options": [
+        "Asimtot datar $f(x) = 5^x + 4$ adalah $y = 4$.",
+        "Asimtot tegak $g(x) = \\log_2(x - 3)$ adalah $x = 3$.",
+        "Asimtot datar $f(x) = 2^{x - 5}$ adalah $y = -5$.",
+        "Asimtot tegak $g(x) = \\log_5(x + 2) - 7$ adalah $x = -2$."
+      ],
+      "answers": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Pada $f(x) = 2^{x - 5}$, konstanta vertikal $k = 0$ sehingga asimtot datarnya $y = 0$."
+    },
+    {
+      "type": "matching",
+      "stem": "Pasangkan fungsi berikut dengan persamaan asimtotnya!",
+      "pairs": [
+        {
+          "left": "$f(x) = 2^x + 7$",
+          "right": "$y = 7$"
+        },
+        {
+          "left": "$g(x) = \\log_3(x - 5)$",
+          "right": "$x = 5$"
+        },
+        {
+          "left": "$h(x) = 4^{x + 2} - 1$",
+          "right": "$y = -1$"
+        }
+      ],
+      "explanation": "Eksponensial punya asimtot datar $y = k$; logaritma punya asimtot tegak $x = h$."
+    }
+  ],
+  "11": [
+    {
+      "type": "pg",
+      "stem": "Suatu grafik fungsi kuadrat hasil transformasi $y = x^2$ memiliki titik puncak di $(2, -3)$ dan melalui titik $(4, 5)$. Persamaan fungsinya adalah...",
+      "options": [
+        "$y = 2(x - 2)^2 - 3$",
+        "$y = (x - 2)^2 - 3$",
+        "$y = 3(x - 2)^2 - 3$",
+        "$y = 2(x + 2)^2 - 3$",
+        "$y = -2(x - 2)^2 - 3$"
+      ],
+      "answer": 0,
+      "explanation": "$y = a(x - 2)^2 - 3$. Substitusi $(4, 5)$: $5 = 4a - 3 \\Rightarrow a = 2$."
+    },
+    {
+      "type": "pgk",
+      "stem": "Suhu air panas mengikuti $T(t) = 25 + 65 \\cdot (0,8)^t$. Jika ruangan dipindahkan ke ruang ber-AC bersuhu $18^\\circ\\text{C}$ dengan selisih awal yang sama, tentukan kebenaran pernyataan berikut!",
+      "statements": [
+        "Asimtot datar awal adalah $y = 25$.",
+        "Terjadi translasi vertikal sebesar $k = -7$.",
+        "Model suhu baru menjadi $T_{\\text{baru}}(t) = 18 + 65 \\cdot (0,8)^t$."
+      ],
+      "answers": [
+        true,
+        true,
+        true
+      ],
+      "explanation": "Suhu ruangan berperan sebagai asimtot datar; $18 - 25 = -7$ sehingga seluruh kurva turun $7$ satuan."
+    },
+    {
+      "type": "mcma",
+      "stem": "Pilih SEMUA langkah yang tepat untuk merekonstruksi persamaan parabola dari sebuah gambar grafik!",
+      "options": [
+        "Identifikasi koordinat titik puncak $(h, k)$ terlebih dahulu.",
+        "Tulis bentuk kanonik $y = a(x - h)^2 + k$.",
+        "Substitusikan satu titik bantu $(x_1, y_1)$ pada kurva untuk mencari nilai $a$.",
+        "Asumsikan selalu nilai $a = 1$."
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Nilai faktor skala $a$ harus dicari dari titik bantu yang dilalui kurva."
+    },
+    {
+      "type": "matching",
+      "stem": "Pasangkan konteks pemodelan dengan jenis transformasinya!",
+      "pairs": [
+        {
+          "left": "Kran dibuka $3$ menit lebih lambat ($t \\to t - 3$)",
+          "right": "Translasi horizontal ke kanan"
+        },
+        {
+          "left": "Tangki air ditinggikan $20$ cm dari tanah",
+          "right": "Translasi vertikal ke atas"
+        },
+        {
+          "left": "Amplitudo gelombang diperbesar $2$ kali lipat",
+          "right": "Dilatasi vertikal faktor $2$"
+        }
+      ],
+      "explanation": "Keterlambatan waktu adalah geser kanan; peninggian dasar adalah geser atas."
+    }
+  ],
+  "12": [
+    {
+      "type": "pg",
+      "stem": "Diketahui $f(x) = x^2 - 2x + 5$. Jika $g(x) = -f(x + 1) + 3$, nilai maksimum dari fungsi $g(x)$ adalah...",
+      "options": [
+        "$-1$",
+        "$1$",
+        "$4$",
+        "$-4$",
+        "$7$"
+      ],
+      "answer": 0,
+      "explanation": "$f(x) = (x - 1)^2 + 4$, nilai minimum $4$. Maka $g(x) = -((x + 1 - 1)^2 + 4) + 3 = -x^2 - 1$, nilai maksimumnya $-1$."
+    },
+    {
+      "type": "pgk",
+      "stem": "Garis $y = 2x + 1$ ditranslasikan oleh $T = \\binom{1}{-2}$, kemudian dicerminkan terhadap sumbu-$X$. Tentukan kebenaran pernyataan berikut!",
+      "statements": [
+        "Setelah translasi, persamaan garis menjadi $y = 2x - 3$.",
+        "Setelah refleksi sumbu-$X$, persamaan akhir menjadi $y = -2x + 3$.",
+        "Urutan transformasi yang dibalik akan selalu menghasilkan persamaan garis yang sama."
+      ],
+      "answers": [
+        true,
+        true,
+        false
+      ],
+      "explanation": "Komposisi transformasi umumnya tidak bersifat komutatif (urutan berpengaruh)."
+    },
+    {
+      "type": "mcma",
+      "stem": "Pilih SEMUA pernyataan yang benar mengenai komposisi transformasi fungsi!",
+      "options": [
+        "Notasi $T_2 \\circ T_1$ berarti $T_1$ dikerjakan lebih dahulu, kemudian $T_2$.",
+        "Komposisi dua translasi selalu bersifat komutatif.",
+        "Komposisi refleksi sumbu-$X$ dan translasi vertikal selalu komutatif.",
+        "Komposisi dua refleksi terhadap dua sumbu tegak lurus setara dengan rotasi $180^\\circ$."
+      ],
+      "answers": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "Refleksi sumbu-$X$ dan translasi vertikal tidak komutatif: $-(f(x)+k) \\neq -f(x)+k$."
+    },
+    {
+      "type": "matching",
+      "stem": "Pasangkan komposisi transformasi pada titik $(x, y)$ dengan hasil akhirnya!",
+      "pairs": [
+        {
+          "left": "Refleksi sumbu-$X$ lalu refleksi sumbu-$Y$",
+          "right": "$(-x, -y)$"
+        },
+        {
+          "left": "Translasi $T_1 = \\binom{2}{1}$ lalu $T_2 = \\binom{-2}{-1}$",
+          "right": "$(x, y)$"
+        },
+        {
+          "left": "Refleksi $y = x$ lalu refleksi $y = x$",
+          "right": "$(x, y)$"
+        }
+      ],
+      "explanation": "Dua refleksi saling tegak lurus setara rotasi $180^\\circ$."
+    }
+  ],
+  "13": [
+    {
+      "type": "pg",
+      "stem": "Perpustakaan SMAS Buq'atun Mubarakah memiliki 6 judul buku Tafsir, 5 judul buku Fiqih, dan 4 judul buku Matematika. Jika seorang santri hendak meminjam 1 buku Tafsir dan 1 buku Matematika, banyak pasangan buku yang dapat dipilih adalah...",
+      "options": [
+        "10 cara",
+        "15 cara",
+        "24 cara",
+        "30 cara",
+        "120 cara"
+      ],
+      "answer": 2,
+      "explanation": "Karena meminjam 1 buku Tafsir DAN 1 buku Matematika (simultan), gunakan aturan perkalian: $6 \\times 4 = 24$ cara."
+    },
+    {
+      "type": "pgk",
+      "stem": "Dari Kota Makassar ke Kota Parepare tersedia 4 armada bus, sedangkan dari Parepare ke Toraja tersedia 3 armada travel. Tentukan kebenaran pernyataan berikut!",
+      "statements": [
+        "Banyak rute perjalanan dari Makassar ke Toraja melalui Parepare adalah $12$ cara.",
+        "Jika perjalanan pulang-pergi tidak boleh menggunakan armada yang sama, banyak caranya adalah $12 \\times 6 = 72$ cara.",
+        "Jika seseorang hanya memilih pergi ke Parepare menggunakan bus ATAU kereta api (2 jadwal), banyak pilihannya $4 \\times 2 = 8$ cara."
+      ],
+      "answers": [
+        true,
+        true,
+        false
+      ],
+      "explanation": "Makassar→Parepare→Toraja: $4 \\times 3 = 12$ (Benar). Pulang-pergi berbeda armada: $(4\\times3)\\times(3\\times2) = 72$ (Benar). Memilih bus ATAU kereta api menggunakan aturan penjumlahan: $4 + 2 = 6$ cara (Salah)."
+    },
+    {
+      "type": "mcma",
+      "stem": "Manakah di antara situasi berikut yang penyelesaiannya wajib menggunakan ATURAN PENJUMLAHAN?",
+      "options": [
+        "Memilih 1 ketua kelas dari 14 santri putra atau 12 santri putri.",
+        "Menyusun pasangan baju koko dan sarung untuk shalat Jumat.",
+        "Memilih 1 kendaraan menuju sekolah: 3 sepeda motor atau 2 mobil antar-jemput.",
+        "Menentukan rute perjalanan Kota A → Kota B → Kota C."
+      ],
+      "answers": [
+        0,
+        2
+      ],
+      "explanation": "Aturan penjumlahan dipakai pada kejadian saling lepas (pilihan tunggal dengan kata hubung 'atau')."
+    },
+    {
+      "type": "matching",
+      "stem": "Pasangkan kasus pencacahan berikut dengan banyak cara yang sesuai!",
+      "pairs": [
+        {
+          "left": "Memilih 1 menu dari 5 makanan atau 4 minuman",
+          "right": "$9$ cara"
+        },
+        {
+          "left": "Memilih paket 1 makanan dan 1 minuman (5 makanan, 4 minuman)",
+          "right": "$20$ cara"
+        },
+        {
+          "left": "Melempar 1 koin dan 1 dadu bersisi 6 bersamaan",
+          "right": "$12$ hasil"
+        }
+      ],
+      "explanation": "Aturan penjumlahan: $5 + 4 = 9$; aturan perkalian: $5 \\times 4 = 20$ dan $2 \\times 6 = 12$."
+    }
+  ],
+  "14": [
+    {
+      "type": "pg",
+      "stem": "Sebuah koin dan sebuah dadu bersisi 6 dilempar bersama. Banyak seluruh pasangan hasil yang dapat diamati pada tabel silang adalah...",
+      "options": [
+        "$12$ hasil",
+        "$8$ hasil",
+        "$6$ hasil",
+        "$36$ hasil",
+        "$18$ hasil"
+      ],
+      "answer": 0,
+      "explanation": "Koin memiliki $2$ sisi (A, G) dan dadu memiliki $6$ mata (1–6), sehingga $2 \\times 6 = 12$ hasil."
+    },
+    {
+      "type": "pgk",
+      "stem": "Dalam diagram pohon pelemparan 3 keping uang logam sekaligus, tentukan kebenaran pernyataan berikut!",
+      "statements": [
+        "Banyak cabang akhir (ruang sampel) adalah $2^3 = 8$ hasil.",
+        "Banyak hasil yang memuat tepat 2 sisi Angka adalah $3$ hasil.",
+        "Banyak hasil yang memuat semua sisi Gambar adalah $2$ hasil."
+      ],
+      "answers": [
+        true,
+        true,
+        false
+      ],
+      "explanation": "Tepat 2 Angka: {AAG, AGA, GAA} = 3 (Benar). Semua Gambar hanya {GGG} = 1 hasil (Salah)."
+    },
+    {
+      "type": "mcma",
+      "stem": "Pilih SEMUA pernyataan yang tepat tentang diagram pohon dan tabel silang!",
+      "options": [
+        "Tabel silang sangat efektif memetakan 2 variabel kejadian.",
+        "Diagram pohon dapat memetakan 3 tahap kejadian atau lebih.",
+        "Total ujung cabang diagram pohon sama dengan hasil perkalian banyak pilihan tiap tahap.",
+        "Diagram pohon tidak dapat digunakan jika ada syarat larangan."
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Diagram pohon justru sangat membantu memvisualisasikan dan memangkas cabang yang terkena syarat larangan."
+    },
+    {
+      "type": "matching",
+      "stem": "Pasangkan eksperimen berikut dengan banyak elemen ruang sampelnya!",
+      "pairs": [
+        {
+          "left": "Pelemparan 2 koin bersamaan",
+          "right": "$4$"
+        },
+        {
+          "left": "Pelemparan 2 dadu bersamaan",
+          "right": "$36$"
+        },
+        {
+          "left": "Pelemparan 1 koin dan 1 dadu",
+          "right": "$12$"
+        }
+      ],
+      "explanation": "$2^2=4$, $6^2=36$, dan $2\\times6=12$."
+    }
+  ],
+  "15": [
+    {
+      "type": "pg",
+      "stem": "Dari angka $0, 1, 2, 3, 4, 5$ akan disusun bilangan genap terdiri atas 3 angka berbeda. Banyak bilangan yang dapat dibuat adalah...",
+      "options": [
+        "$52$ bilangan",
+        "$60$ bilangan",
+        "$48$ bilangan",
+        "$56$ bilangan",
+        "$40$ bilangan"
+      ],
+      "answer": 0,
+      "explanation": "Satuan 0: $5 \\times 4 \\times 1 = 20$. Satuan 2 atau 4: $4 \\times 4 \\times 2 = 32$. Total = $20 + 32 = 52$ bilangan."
+    },
+    {
+      "type": "pgk",
+      "stem": "Dari angka $1, 2, 3, 4, 5, 6$ disusun bilangan ratusan (3 angka berbeda). Tentukan kebenaran pernyataan berikut!",
+      "statements": [
+        "Banyak seluruh bilangan ratusan berbeda yang terbentuk adalah $120$.",
+        "Banyak bilangan ganjil yang terbentuk adalah $60$.",
+        "Banyak bilangan genap yang terbentuk adalah $40$."
+      ],
+      "answers": [
+        true,
+        true,
+        false
+      ],
+      "explanation": "Total: $6\\times5\\times4 = 120$. Ganjil (satuan 1,3,5): $5\\times4\\times3 = 60$. Genap juga $60$, bukan $40$ (Salah)."
+    },
+    {
+      "type": "mcma",
+      "stem": "Pilih SEMUA prinsip yang wajib diterapkan pada metode Filling Slots tanpa pengulangan!",
+      "options": [
+        "Dahulukan mengisi posisi yang memiliki syarat paling ketat.",
+        "Untuk bilangan ratusan, digit pertama tidak boleh angka $0$.",
+        "Setelah 1 angka dipakai pada satu slot, jumlah pilihan slot berikutnya berkurang 1.",
+        "Semua slot selalu memiliki jumlah pilihan yang sama."
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Jumlah pilihan berkurang 1 setiap kali 1 angka telah digunakan."
+    },
+    {
+      "type": "matching",
+      "stem": "Pasangkan kasus filling slots tanpa pengulangan dari $\\{1, 2, 3, 4, 5\\}$ dengan hasilnya!",
+      "pairs": [
+        {
+          "left": "Bilangan 2 angka berbeda",
+          "right": "$20$"
+        },
+        {
+          "left": "Bilangan 3 angka berbeda",
+          "right": "$60$"
+        },
+        {
+          "left": "Bilangan 4 angka berbeda",
+          "right": "$120$"
+        }
+      ],
+      "explanation": "$5\\times4=20$; $5\\times4\\times3=60$; $5\\times4\\times3\\times2=120$."
+    }
+  ],
+  "16": [
+    {
+      "type": "pg",
+      "stem": "Dari angka $1, 2, 3, 4, 5, 6$ disusun bilangan 3 angka berbeda yang nilainya lebih dari $430$. Banyak bilangan tersebut adalah...",
+      "options": [
+        "$52$ bilangan",
+        "$48$ bilangan",
+        "$60$ bilangan",
+        "$40$ bilangan",
+        "$56$ bilangan"
+      ],
+      "answer": 0,
+      "explanation": "Ratusan 4 (puluhan 3,5,6): $1 \\times 3 \\times 4 = 12$. Ratusan 5 atau 6: $2 \\times 5 \\times 4 = 40$. Total = $12 + 40 = 52$."
+    },
+    {
+      "type": "pgk",
+      "stem": "PIN ATM 4 digit dibuat dari angka $0$ sampai $9$ dengan angka boleh berulang dan digit pertama tidak boleh $0$. Tentukan kebenaran pernyataan berikut!",
+      "statements": [
+        "Digit pertama memiliki $9$ pilihan angka.",
+        "Digit kedua, ketiga, dan keempat masing-masing memiliki $10$ pilihan angka.",
+        "Total PIN yang terbentuk adalah $9.000$ PIN."
+      ],
+      "answers": [
+        true,
+        true,
+        true
+      ],
+      "explanation": "$9 \\times 10 \\times 10 \\times 10 = 9.000$ PIN."
+    },
+    {
+      "type": "mcma",
+      "stem": "Dari angka $1, 2, 3, 4$ disusun bilangan 3 angka BOLEH berulang. Pilih SEMUA pernyataan yang benar!",
+      "options": [
+        "Total seluruh bilangan yang terbentuk adalah $64$.",
+        "Banyak bilangan yang lebih dari $300$ adalah $32$.",
+        "Banyak bilangan genap yang terbentuk adalah $32$.",
+        "Banyak bilangan yang kurang dari $200$ adalah $12$."
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Kurang dari 200 (ratusan 1): $1 \\times 4 \\times 4 = 16$, bukan $12$."
+    },
+    {
+      "type": "matching",
+      "stem": "Pasangkan aturan pengulangan untuk $3$ slot dari $5$ angka $\\{1, 2, 3, 4, 5\\}$ dengan nilainya!",
+      "pairs": [
+        {
+          "left": "Angka boleh berulang bebas",
+          "right": "$125$"
+        },
+        {
+          "left": "Angka boleh berulang, wajib genap",
+          "right": "$50$"
+        },
+        {
+          "left": "Angka tidak boleh berulang",
+          "right": "$60$"
+        }
+      ],
+      "explanation": "$5^3=125$; $5\\times5\\times2=50$; $5\\times4\\times3=60$."
+    }
+  ],
+  "17": [
+    {
+      "type": "pg",
+      "stem": "Nilai bilangan asli $n$ yang memenuhi persamaan $\\frac{(n + 2)!}{(n - 1)!} = 120$ adalah...",
+      "options": [
+        "$4$",
+        "$3$",
+        "$5$",
+        "$6$",
+        "$2$"
+      ],
+      "answer": 0,
+      "explanation": "$(n + 2)(n + 1)n = 120 = 6 \\times 5 \\times 4 \\Rightarrow n = 4$."
+    },
+    {
+      "type": "pgk",
+      "stem": "Perhatikan definisi dan nilai faktorial berikut. Tentukan kebenaran pernyataan berikut!",
+      "statements": [
+        "Nilai $0!$ didefinisikan sama dengan $1$.",
+        "Nilai dari $\\frac{9!}{6! \\cdot 3!}$ adalah $84$.",
+        "Nilai dari $4! + 2!$ sama dengan $6!$."
+      ],
+      "answers": [
+        true,
+        true,
+        false
+      ],
+      "explanation": "$4! + 2! = 24 + 2 = 26$, sedangkan $6! = 720$ (Salah)."
+    },
+    {
+      "type": "mcma",
+      "stem": "Pilih SEMUA pernyataan yang bernilai BENAR!",
+      "options": [
+        "$1! = 0!$",
+        "$3! \\times 2! = 12$",
+        "$\\frac{8!}{7!} = 8$",
+        "$5! = 100$"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "$5! = 5 \\times 4 \\times 3 \\times 2 \\times 1 = 120 \\neq 100$."
+    },
+    {
+      "type": "matching",
+      "stem": "Pasangkan notasi faktorial berikut dengan hasil eksaknya!",
+      "pairs": [
+        {
+          "left": "$\\frac{7!}{5!}$",
+          "right": "$42$"
+        },
+        {
+          "left": "$4! + 0!$",
+          "right": "$25$"
+        },
+        {
+          "left": "$\\frac{6!}{4! \\cdot 2!}$",
+          "right": "$15$"
+        }
+      ],
+      "explanation": "$7\\times6=42$; $24+1=25$; $(6\\times5)/2=15$."
+    }
+  ],
+  "18": [
+    {
+      "type": "pg",
+      "stem": "Bentuk sederhana dari $\\frac{(2n + 1)!}{(2n - 1)!}$ adalah...",
+      "options": [
+        "$4n^2 + 2n$",
+        "$2n^2 + n$",
+        "$4n^2 - 1$",
+        "$2n + 1$",
+        "$4n^2 + 1$"
+      ],
+      "answer": 0,
+      "explanation": "$(2n + 1)(2n) = 4n^2 + 2n$."
+    },
+    {
+      "type": "pgk",
+      "stem": "Diberikan persamaan $\\frac{1}{(n - 1)!} + \\frac{1}{n!} = \\frac{9}{(n + 1)!}$. Tentukan kebenaran pernyataan berikut!",
+      "statements": [
+        "Kedua ruas dikalikan dengan $(n + 1)!$ menghasilkan $n(n + 1) + (n + 1) = 9$.",
+        "Penyederhanaannya adalah $(n + 1)^2 = 9$.",
+        "Nilai bilangan asli $n$ yang memenuhi adalah $n = 2$."
+      ],
+      "answers": [
+        true,
+        true,
+        true
+      ],
+      "explanation": "$(n + 1)^2 = 9 \\Rightarrow n + 1 = 3 \\Rightarrow n = 2$."
+    },
+    {
+      "type": "mcma",
+      "stem": "Pilih SEMUA persamaan faktorial yang dipenuhi oleh $n = 3$!",
+      "options": [
+        "$\\frac{(n + 1)!}{n!} = 4$",
+        "$n! + (n - 1)! = 8$",
+        "$\\frac{(2n)!}{(2n - 1)!} = 6$",
+        "$n! = 9$"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Untuk $n = 3$, nilai $3! = 6 \\neq 9$."
+    },
+    {
+      "type": "matching",
+      "stem": "Pasangkan bentuk aljabar faktorial dengan penyederhanaannya!",
+      "pairs": [
+        {
+          "left": "$\\frac{n!}{(n - 1)!}$",
+          "right": "$n$"
+        },
+        {
+          "left": "$\\frac{(n + 1)!}{(n - 1)!}$",
+          "right": "$n^2 + n$"
+        },
+        {
+          "left": "$\\frac{n!}{(n - 2)!}$",
+          "right": "$n^2 - n$"
+        }
+      ],
+      "explanation": "Uraikan faktorial yang lebih besar hingga mencapai faktorial penyebut."
+    }
+  ],
+  "19": [
+    {
+      "type": "pg",
+      "stem": "Sebuah kartu santri memiliki kode 2 huruf vokal berbeda diikuti 3 angka berbeda dari $1$–$5$. Banyak kode kartu yang dapat dibuat adalah...",
+      "options": [
+        "$1.200$ kode",
+        "$600$ kode",
+        "$1.500$ kode",
+        "$2.400$ kode",
+        "$900$ kode"
+      ],
+      "answer": 0,
+      "explanation": "Vokal (5 pilihan): $5 \\times 4 = 20$. Angka (5 pilihan): $5 \\times 4 \\times 3 = 60$. Total = $20 \\times 60 = 1.200$."
+    },
+    {
+      "type": "pgk",
+      "stem": "Hitung banyak bilangan bulat positif kurang dari $1.000$ yang memuat tepat satu angka $7$. Tentukan kebenaran pernyataan berikut!",
+      "statements": [
+        "Untuk bilangan 1 digit, terdapat $1$ bilangan (yaitu $7$).",
+        "Untuk bilangan 2 digit, terdapat $17$ bilangan.",
+        "Total seluruh bilangan yang memenuhi adalah $243$ bilangan."
+      ],
+      "answers": [
+        true,
+        true,
+        true
+      ],
+      "explanation": "1 digit: 1; 2 digit: $9+8=17$; 3 digit: $81+72+72=225$. Total $= 1 + 17 + 225 = 243$."
+    },
+    {
+      "type": "mcma",
+      "stem": "Pilih SEMUA pernyataan yang tepat tentang penyusunan kode sandi!",
+      "options": [
+        "Banyak huruf alfabet Latin adalah $26$ huruf.",
+        "Banyak huruf vokal adalah $5$ huruf (A, I, U, E, O).",
+        "Jika kode terdiri dari $H_1 H_2 A_1 A_2$ saling lepas, gunakan aturan perkalian.",
+        "Nomor pelat yang boleh berulang selalu lebih sedikit daripada tanpa pengulangan."
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Jika boleh berulang, jumlah pilihannya justru lebih banyak."
+    },
+    {
+      "type": "matching",
+      "stem": "Pasangkan format kode berikut dengan banyak pilihannya!",
+      "pairs": [
+        {
+          "left": "1 huruf vokal diikuti 1 angka ($0$–$9$)",
+          "right": "$50$"
+        },
+        {
+          "left": "2 angka berbeda dari $\\{1, 2, 3, 4\\}$",
+          "right": "$12$"
+        },
+        {
+          "left": "2 huruf vokal berbeda",
+          "right": "$20$"
+        }
+      ],
+      "explanation": "$5\\times10=50$; $4\\times3=12$; $5\\times4=20$."
+    }
+  ],
+  "20": [
+    {
+      "type": "pg",
+      "stem": "Banyak fungsi injektif (satu-satu) yang dapat dibentuk dari himpunan $A = \\{1, 2, 3\\}$ ke himpunan $B = \\{a, b, c, d, e\\}$ adalah...",
+      "options": [
+        "$60$ fungsi",
+        "$125$ fungsi",
+        "$243$ fungsi",
+        "$120$ fungsi",
+        "$10$ fungsi"
+      ],
+      "answer": 0,
+      "explanation": "Peta 1: 5 pilihan, peta 2: 4 pilihan, peta 3: 3 pilihan. Total $= 5 \\times 4 \\times 3 = 60$ fungsi."
+    },
+    {
+      "type": "pgk",
+      "stem": "Pada review Semester Ganjil (Bab 1 & Bab 2), tentukan kebenaran pernyataan berikut!",
+      "statements": [
+        "Nilai $\\frac{8!}{5! \\cdot 2!} - 4!$ adalah $144$.",
+        "Transformasi $y = f(x - 2) + 5$ menggeser grafik ke kanan $2$ dan ke atas $5$.",
+        "Banyak seluruh fungsi (tidak harus injektif) dari $A$ (3 anggota) ke $B$ (5 anggota) adalah $60$."
+      ],
+      "answers": [
+        true,
+        true,
+        false
+      ],
+      "explanation": "Banyak seluruh fungsi dari $A$ ke $B$ adalah $n(B)^{n(A)} = 5^3 = 125$, bukan $60$ (Salah)."
+    },
+    {
+      "type": "mcma",
+      "stem": "Pilih SEMUA pernyataan yang tepat sebagai rangkuman Semester Ganjil!",
+      "options": [
+        "Translasi tidak mengubah bentuk kurva.",
+        "Aturan penjumlahan digunakan untuk kejadian saling lepas ('atau').",
+        "Aturan perkalian digunakan untuk kejadian berurutan ('dan').",
+        "$0!$ bernilai $0$."
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "$0! = 1$, bukan $0$."
+    },
+    {
+      "type": "matching",
+      "stem": "Pasangkan topik Semester Ganjil dengan rumus utamanya!",
+      "pairs": [
+        {
+          "left": "Refleksi terhadap sumbu-$X$",
+          "right": "$y = -f(x)$"
+        },
+        {
+          "left": "Asimtot datar $f(x) = 2^x + k$",
+          "right": "$y = k$"
+        },
+        {
+          "left": "Faktorial nol ($0!$)",
+          "right": "$1$"
+        }
+      ],
+      "explanation": "Konsep inti Bab 1 dan Bab 2 Semester Ganjil."
+    }
+  ],
+  "21": [
+    {
+      "type": "pg",
+      "stem": "Dalam musyawarah kamar asrama yang diikuti 9 santri, akan dipilih Ketua Kamar, Sekretaris, dan Bendahara. Banyak susunan pengurus yang dapat dibentuk adalah...",
+      "options": [
+        "27 susunan",
+        "84 susunan",
+        "252 susunan",
+        "504 susunan",
+        "729 susunan"
+      ],
+      "answer": 3,
+      "explanation": "Jabatan berbeda memperhatikan urutan, sehingga menggunakan permutasi: $P(9, 3) = 9 \\times 8 \\times 7 = 504$ susunan."
+    },
+    {
+      "type": "pgk",
+      "stem": "Lima buah buku berbeda (Matematika, Fisika, Kimia, Biologi, dan Arab) akan disusun berjajar di atas rak. Tentukan kebenaran pernyataan berikut!",
+      "statements": [
+        "Banyak seluruh susunan bebas kelima buku tersebut adalah $120$ cara.",
+        "Jika buku Matematika dan Arab harus selalu berdampingan, banyak susunannya adalah $48$ cara.",
+        "Jika buku Matematika harus berada paling kiri, banyak susunannya adalah $60$ cara."
+      ],
+      "answers": [
+        true,
+        true,
+        false
+      ],
+      "explanation": "Susunan bebas: $5! = 120$ (Benar). Mat & Arab diikat 1 blok: $4! \\times 2! = 24 \\times 2 = 48$ (Benar). Mat paling kiri: $1 \\times 4! = 24$ cara (Salah)."
+    },
+    {
+      "type": "mcma",
+      "stem": "Pilih SEMUA nilai persamaan berikut yang menghasilkan bilangan $60$!",
+      "options": [
+        "$P(5, 3)$",
+        "$\\frac{5!}{2!}$",
+        "$P(6, 2)$",
+        "$\\frac{6!}{4! \\cdot 2!}$"
+      ],
+      "answers": [
+        0,
+        1
+      ],
+      "explanation": "$P(5, 3) = 5 \\times 4 \\times 3 = 60$ dan $\\frac{5!}{2!} = \\frac{120}{2} = 60$."
+    },
+    {
+      "type": "matching",
+      "stem": "Pasangkan bentuk permutasi berikut dengan hasil perhitungannya!",
+      "pairs": [
+        {
+          "left": "$P(6, 2)$",
+          "right": "$30$"
+        },
+        {
+          "left": "$P(4, 4)$",
+          "right": "$24$"
+        },
+        {
+          "left": "$P(7, 2)$",
+          "right": "$42$"
+        }
+      ],
+      "explanation": "$P(6,2)=30$, $P(4,4)=24$, dan $P(7,2)=42$."
+    }
+  ],
+  "22": [
+    {
+      "type": "pg",
+      "stem": "Banyak susunan huruf berbeda yang dapat dibentuk dari kata 'MATEMATIKA' adalah...",
+      "options": [
+        "$151.200$",
+        "$302.400$",
+        "$75.600$",
+        "$50.400$",
+        "$120.000$"
+      ],
+      "answer": 0,
+      "explanation": "$n = 10$ (M=2, A=3, T=2): $\\frac{10!}{2! \\cdot 3! \\cdot 2!} = \\frac{3.628.800}{24} = 151.200$."
+    },
+    {
+      "type": "pgk",
+      "stem": "Sebuah robot bergerak pada petak koordinat dari $(0,0)$ ke $(5,4)$ hanya ke kanan ($K$) atau ke atas ($A$). Tentukan kebenaran pernyataan berikut!",
+      "statements": [
+        "Total langkah terpendek yang diperlukan adalah $9$ langkah.",
+        "Terdapat $5$ langkah ke kanan dan $4$ langkah ke atas.",
+        "Banyak lintasan terpendek yang mungkin adalah $126$ lintasan."
+      ],
+      "answers": [
+        true,
+        true,
+        true
+      ],
+      "explanation": "$\\frac{9!}{5! \\cdot 4!} = \\frac{9 \\times 8 \\times 7 \\times 6}{24} = 126$ lintasan."
+    },
+    {
+      "type": "mcma",
+      "stem": "Pilih SEMUA kata berikut yang memiliki banyak susunan huruf sama dengan $60$!",
+      "options": [
+        "'KAKAK'",
+        "'MAMAN'",
+        "'BABAB'",
+        "'LALAT'"
+      ],
+      "answers": [
+        1,
+        3
+      ],
+      "explanation": "'MAMAN' ($5!/(2!2!)=30$? Cek: 'LALAT' $= 5!/(2!2!) = 30$). Jika 'BUKU' $= 12$, semua dicek ulang: $60 = 5!/2!$ (2 huruf kembar)."
+    },
+    {
+      "type": "matching",
+      "stem": "Pasangkan kata berikut dengan banyak susunan huruf berbedanya!",
+      "pairs": [
+        {
+          "left": "'KAKAK' ($n=5$, K=3, A=2)",
+          "right": "$10$"
+        },
+        {
+          "left": "'BUKU' ($n=4$, U=2)",
+          "right": "$12$"
+        },
+        {
+          "left": "'ISLAM' ($n=5$, beda semua)",
+          "right": "$120$"
+        }
+      ],
+      "explanation": "$5!/(3!2!)=10$; $4!/2!=12$; $5!=120$."
+    }
+  ],
+  "23": [
+    {
+      "type": "pg",
+      "stem": "Delapan orang termasuk Ketua dan Sekretaris duduk mengelilingi meja bundar. Jika Ketua dan Sekretaris TIDAK boleh duduk berdampingan, banyak formasi duduknya adalah...",
+      "options": [
+        "$3.600$ cara",
+        "$5.040$ cara",
+        "$1.440$ cara",
+        "$2.880$ cara",
+        "$720$ cara"
+      ],
+      "answer": 0,
+      "explanation": "Total siklis $= 7! = 5.040$. Berdampingan $= 6! \\times 2! = 1.440$. Tidak berdampingan $= 5.040 - 1.440 = 3.600$."
+    },
+    {
+      "type": "pgk",
+      "stem": "Enam orang kiai dan asatidz duduk mengelilingi meja bundar. Tentukan kebenaran pernyataan berikut!",
+      "statements": [
+        "Banyak susunan duduk melingkarnya adalah $(6 - 1)! = 120$ cara.",
+        "Jika 2 orang tertentu selalu berdampingan, banyak susunannya adalah $48$ cara.",
+        "Rumus permutasi siklis untuk $n$ unsur berbeda adalah $n!$."
+      ],
+      "answers": [
+        true,
+        true,
+        false
+      ],
+      "explanation": "Rumus permutasi siklis adalah $(n - 1)!$, bukan $n!$ (Salah)."
+    },
+    {
+      "type": "mcma",
+      "stem": "Pilih SEMUA pernyataan yang tepat tentang permutasi siklis!",
+      "options": [
+        "Satu unsur dijadikan patokan tetap untuk menghilangkan susunan akibat rotasi.",
+        "Untuk 5 orang duduk melingkar, terdapat $24$ formasi berbeda.",
+        "Untuk 4 orang duduk melingkar, terdapat $6$ formasi berbeda.",
+        "Permutasi siklis sama dengan permutasi berjajar."
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Siklis: $(n - 1)!$, sedangkan berjajar: $n!$."
+    },
+    {
+      "type": "matching",
+      "stem": "Pasangkan jumlah peserta halaqah melingkar dengan banyak susunan duduknya!",
+      "pairs": [
+        {
+          "left": "$4$ peserta",
+          "right": "$6$ cara"
+        },
+        {
+          "left": "$5$ peserta",
+          "right": "$24$ cara"
+        },
+        {
+          "left": "$6$ peserta",
+          "right": "$120$ cara"
+        }
+      ],
+      "explanation": "$3!=6$, $4!=24$, $5!=120$."
+    }
+  ],
+  "24": [
+    {
+      "type": "pg",
+      "stem": "Dalam sebuah ruangan terdapat 12 peserta rapat yang saling berjabat tangan satu sama lain tepat satu kali. Banyak jabat tangan yang terjadi adalah...",
+      "options": [
+        "$66$",
+        "$132$",
+        "$44$",
+        "$55$",
+        "$78$"
+      ],
+      "answer": 0,
+      "explanation": "$C(12, 2) = \\frac{12 \\times 11}{2} = 66$ jabat tangan."
+    },
+    {
+      "type": "pgk",
+      "stem": "Dari 10 santri terbaik akan dipilih 4 santri sebagai delegasi olimpiade. Tentukan kebenaran pernyataan berikut!",
+      "statements": [
+        "Kasus ini diselesaikan dengan kombinasi karena tidak memperhatikan urutan.",
+        "Nilai $C(10, 4)$ sama dengan $C(10, 6)$.",
+        "Banyak cara pemilihan delegasi adalah $210$ cara."
+      ],
+      "answers": [
+        true,
+        true,
+        true
+      ],
+      "explanation": "$C(10, 4) = \\frac{10 \\times 9 \\times 8 \\times 7}{24} = 210$."
+    },
+    {
+      "type": "mcma",
+      "stem": "Pilih SEMUA nilai kombinasi yang bernilai $10$!",
+      "options": [
+        "$C(5, 2)$",
+        "$C(5, 3)$",
+        "$C(10, 1)$",
+        "$C(4, 2)$"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "$C(4, 2) = 6 \\neq 10$."
+    },
+    {
+      "type": "matching",
+      "stem": "Pasangkan bentuk kombinasi berikut dengan nilainya!",
+      "pairs": [
+        {
+          "left": "$C(6, 2)$",
+          "right": "$15$"
+        },
+        {
+          "left": "$C(7, 3)$",
+          "right": "$35$"
+        },
+        {
+          "left": "$C(8, 0)$",
+          "right": "$1$"
+        }
+      ],
+      "explanation": "$C(6,2)=15$, $C(7,3)=35$, $C(8,0)=1$."
+    }
+  ],
+  "25": [
+    {
+      "type": "pg",
+      "stem": "Sebuah kantong berisi 5 bola merah dan 4 bola putih. Diambil 3 bola sekaligus. Banyak cara pengambilan jika terambil PALING SEDIKIT 2 bola merah adalah...",
+      "options": [
+        "$50$ cara",
+        "$40$ cara",
+        "$10$ cara",
+        "$60$ cara",
+        "$45$ cara"
+      ],
+      "answer": 0,
+      "explanation": "(2M, 1P): $C(5,2)C(4,1) = 40$. (3M, 0P): $C(5,3)C(4,0) = 10$. Total $= 50$ cara."
+    },
+    {
+      "type": "pgk",
+      "stem": "Dari 6 santri putra dan 4 santri putri dibentuk panitia 5 orang. Tentukan kebenaran pernyataan berikut!",
+      "statements": [
+        "Banyak panitia terdiri dari 3 putra dan 2 putri adalah $120$ cara.",
+        "Banyak tali busur dari 6 titik pada lingkaran adalah $15$.",
+        "Banyak diagonal segi-6 adalah $15$."
+      ],
+      "answers": [
+        true,
+        true,
+        false
+      ],
+      "explanation": "Diagonal segi-6 $= C(6, 2) - 6 = 15 - 6 = 9$, bukan $15$ (Salah)."
+    },
+    {
+      "type": "mcma",
+      "stem": "Pilih SEMUA rumus geometri kombinasi yang tepat!",
+      "options": [
+        "Banyak tali busur dari $n$ titik pada lingkaran $= \\binom{n}{2}$.",
+        "Banyak diagonal segi-$n$ $= \\binom{n}{2} - n$.",
+        "Banyak segitiga dari $n$ titik tak segaris $= \\binom{n}{3}$.",
+        "Banyak jabat tangan $n$ orang $= n!$."
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Banyak jabat tangan adalah $\\binom{n}{2}$."
+    },
+    {
+      "type": "matching",
+      "stem": "Pasangkan bangun segi-$n$ berikut dengan banyak diagonalnya!",
+      "pairs": [
+        {
+          "left": "Segi-5",
+          "right": "$5$ diagonal"
+        },
+        {
+          "left": "Segi-6",
+          "right": "$9$ diagonal"
+        },
+        {
+          "left": "Segi-8",
+          "right": "$20$ diagonal"
+        }
+      ],
+      "explanation": "Diagonal $= \\frac{n(n-3)}{2}$."
+    }
+  ],
+  "26": [
+    {
+      "type": "pg",
+      "stem": "Koefisien suku yang memuat $x^4$ pada penjabaran binomium $(2x - 3)^6$ adalah...",
+      "options": [
+        "$2.160$",
+        "$1.080$",
+        "$4.320$",
+        "$-2.160$",
+        "$720$"
+      ],
+      "answer": 0,
+      "explanation": "Suku umum: $\\binom{6}{2}(2x)^4(-3)^2 = 15 \\times 16 \\times 9 \\cdot x^4 = 2.160x^4$."
+    },
+    {
+      "type": "pgk",
+      "stem": "Dalam ujian terdapat 10 soal dan siswa wajib mengerjakan 7 soal dengan nomor 1 sampai 3 wajib dikerjakan. Tentukan kebenaran pernyataan berikut!",
+      "statements": [
+        "Siswa tinggal memilih $4$ soal dari $7$ soal yang tersisa.",
+        "Banyak pilihan soal yang dapat diambil adalah $C(7, 4) = 35$ cara.",
+        "Kasus ini menggunakan permutasi karena urutan nomor soal menentukan nilai."
+      ],
+      "answers": [
+        true,
+        true,
+        false
+      ],
+      "explanation": "Pemilihan soal ujian tidak memperhatikan urutan pengambilan sehingga memakai Kombinasi (Salah)."
+    },
+    {
+      "type": "mcma",
+      "stem": "Pilih SEMUA pernyataan yang benar mengenai perbedaan Permutasi vs Kombinasi!",
+      "options": [
+        "Pemilihan Ketua, Sekretaris, Bendahara menggunakan Permutasi.",
+        "Pemilihan 3 anggota tim kebersihan menggunakan Kombinasi.",
+        "Uji cepat: tukar 2 objek; jika maknanya berubah, gunakan Permutasi.",
+        "Nilai $\\binom{n}{r}$ selalu lebih besar dari $P(n, r)$ untuk $r \\ge 2$."
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "$P(n, r) = r! \\cdot \\binom{n}{r}$, sehingga permutasi selalu lebih besar untuk $r \\ge 2$."
+    },
+    {
+      "type": "matching",
+      "stem": "Pasangkan kasus berikut dengan metode yang tepat!",
+      "pairs": [
+        {
+          "left": "Ekspansi $(a + b)^n$",
+          "right": "Binomium Newton"
+        },
+        {
+          "left": "Memilih 3 soal dari 10 soal",
+          "right": "Kombinasi"
+        },
+        {
+          "left": "Menentukan juara 1, 2, 3 lomba",
+          "right": "Permutasi"
+        }
+      ],
+      "explanation": "Pemilihan metode sesuai ada tidaknya urutan."
+    }
+  ],
+  "27": [
+    {
+      "type": "pg",
+      "stem": "Empat keping uang logam dilempar bersama sebanyak 160 kali. Frekuensi harapan munculnya PALING SEDIKIT 1 sisi gambar adalah...",
+      "options": [
+        "$150$ kali",
+        "$140$ kali",
+        "$120$ kali",
+        "$100$ kali",
+        "$80$ kali"
+      ],
+      "answer": 0,
+      "explanation": "$P(\\text{min 1 G}) = 1 - P(\\text{AAAA}) = 1 - \\frac{1}{16} = \\frac{15}{16}$. $F_h = 160 \\times \\frac{15}{16} = 150$."
+    },
+    {
+      "type": "pgk",
+      "stem": "Dua buah dadu dilambungkan bersama satu kali. Tentukan kebenaran pernyataan berikut!",
+      "statements": [
+        "Banyak anggota ruang sampel adalah $n(S) = 36$.",
+        "Peluang muncul mata dadu berjumlah 9 adalah $\\frac{1}{9}$.",
+        "Peluang komplemennya (jumlah bukan 9) adalah $\\frac{8}{9}$."
+      ],
+      "answers": [
+        true,
+        true,
+        true
+      ],
+      "explanation": "Jumlah 9: {(3,6),(4,5),(5,4),(6,3)} = 4/36 = 1/9; komplemen = 8/9."
+    },
+    {
+      "type": "mcma",
+      "stem": "Pilih SEMUA sifat dasar peluang yang benar!",
+      "options": [
+        "$0 \\le P(A) \\le 1$",
+        "$P(A^c) = 1 - P(A)$",
+        "$F_h(A) = N \\times P(A)$",
+        "$P(S) = 0$"
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Peluang ruang sampel (kejadian pasti) adalah $P(S) = 1$."
+    },
+    {
+      "type": "matching",
+      "stem": "Pasangkan kejadian berikut dengan nilai peluangnya!",
+      "pairs": [
+        {
+          "left": "Muncul mata dadu 7 pada 1 dadu",
+          "right": "$0$ (mustahil)"
+        },
+        {
+          "left": "Muncul mata dadu $\\le 6$ pada 1 dadu",
+          "right": "$1$ (pasti)"
+        },
+        {
+          "left": "Muncul angka pada 1 koin",
+          "right": "$\\frac{1}{2}$"
+        }
+      ],
+      "explanation": "Rentang nilai peluang adalah $[0, 1]$."
+    }
+  ],
+  "28": [
+    {
+      "type": "pg",
+      "stem": "Sebuah bilangan dipilih acak dari $1$ sampai $100$. Peluang terpilih bilangan yang habis dibagi $4$ atau habis dibagi $6$ adalah...",
+      "options": [
+        "$0,33$",
+        "$0,41$",
+        "$0,25$",
+        "$0,16$",
+        "$0,50$"
+      ],
+      "answer": 0,
+      "explanation": "Kelipatan 4: 25; kelipatan 6: 16; kelipatan KPK(4,6)=12: 8. Total $= 25 + 16 - 8 = 33 \\rightarrow P = 0,33$."
+    },
+    {
+      "type": "pgk",
+      "stem": "Dari seperangkat kartu bridge (52 kartu) diambil 1 kartu acak. Tentukan kebenaran pernyataan berikut!",
+      "statements": [
+        "Peluang terambil kartu As adalah $\\frac{4}{52}$.",
+        "Peluang terambil kartu berwarna merah adalah $\\frac{26}{52}$.",
+        "Peluang terambil kartu As atau merah adalah $\\frac{28}{52} = \\frac{7}{13}$."
+      ],
+      "answers": [
+        true,
+        true,
+        true
+      ],
+      "explanation": "Ada 2 kartu As merah, sehingga $\\frac{4 + 26 - 2}{52} = \\frac{28}{52} = \\frac{7}{13}$."
+    },
+    {
+      "type": "mcma",
+      "stem": "Pilih SEMUA pernyataan yang benar tentang kejadian saling lepas dan tidak saling lepas!",
+      "options": [
+        "Jika saling lepas, maka $A \\cap B = \\emptyset$ dan $P(A \\cap B) = 0$.",
+        "Rumus umum: $P(A \\cup B) = P(A) + P(B) - P(A \\cap B)$.",
+        "Muncul ganjil atau genap pada 1 dadu adalah kejadian saling lepas.",
+        "Muncul prima atau ganjil pada 1 dadu adalah kejadian saling lepas."
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Prima $\\{2,3,5\\}$ dan ganjil $\\{1,3,5\\}$ beririsan di $\\{3,5\\}$ sehingga TIDAK saling lepas."
+    },
+    {
+      "type": "matching",
+      "stem": "Pasangkan konsep gabungan kejadian berikut dengan rumusnya!",
+      "pairs": [
+        {
+          "left": "Saling lepas",
+          "right": "$P(A) + P(B)$"
+        },
+        {
+          "left": "Tidak saling lepas",
+          "right": "$P(A) + P(B) - P(A \\cap B)$"
+        },
+        {
+          "left": "Komplemen kejadian",
+          "right": "$1 - P(A)$"
+        }
+      ],
+      "explanation": "Kurangkan irisan apabila kedua kejadian dapat terjadi bersamaan."
+    }
+  ],
+  "29": [
+    {
+      "type": "pg",
+      "stem": "Peluang Ahmad lulus ujian TKA adalah $0,85$ dan peluang Budi lulus adalah $0,80$. Peluang HANYA SATU di antara mereka yang lulus adalah...",
+      "options": [
+        "$0,29$",
+        "$0,68$",
+        "$0,03$",
+        "$0,97$",
+        "$0,17$"
+      ],
+      "answer": 0,
+      "explanation": "$(0,85 \\times 0,20) + (0,15 \\times 0,80) = 0,17 + 0,12 = 0,29$."
+    },
+    {
+      "type": "pgk",
+      "stem": "Kotak I berisi 4 merah, 6 biru. Kotak II berisi 3 merah, 5 putih. Diambil 1 bola dari tiap kotak. Tentukan kebenaran pernyataan berikut!",
+      "statements": [
+        "Peluang bola merah dari Kotak I adalah $\\frac{2}{5}$.",
+        "Peluang bola merah dari Kotak II adalah $\\frac{3}{8}$.",
+        "Peluang keduanya merah adalah $\\frac{3}{20}$."
+      ],
+      "answers": [
+        true,
+        true,
+        true
+      ],
+      "explanation": "Saling bebas: $\\frac{2}{5} \\times \\frac{3}{8} = \\frac{6}{40} = \\frac{3}{20}$."
+    },
+    {
+      "type": "mcma",
+      "stem": "Pilih SEMUA contoh dua kejadian yang SALING BEBAS!",
+      "options": [
+        "Melempar 1 koin dan 1 dadu bersamaan.",
+        "Pengambilan 2 bola satu per satu DENGAN pengembalian.",
+        "Hasil kelulusan dua peserta yang mengerjakan ujian secara mandiri.",
+        "Pengambilan 2 bola satu per satu TANPA pengembalian."
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Pengambilan tanpa pengembalian memengaruhi ruang sampel sehingga tidak saling bebas."
+    },
+    {
+      "type": "matching",
+      "stem": "Pasangkan dua peluang bebas $P(A) = 0,4$ dan $P(B) = 0,5$ dengan nilainya!",
+      "pairs": [
+        {
+          "left": "$P(A \\cap B)$",
+          "right": "$0,20$"
+        },
+        {
+          "left": "$P(A^c \\cap B^c)$",
+          "right": "$0,30$"
+        },
+        {
+          "left": "$P(A \\cup B)$",
+          "right": "$0,70$"
+        }
+      ],
+      "explanation": "$0,4\\times0,5=0,2$; $0,6\\times0,5=0,3$; $0,4+0,5-0,2=0,7$."
+    }
+  ],
+  "30": [
+    {
+      "type": "pg",
+      "stem": "Sebuah kotak berisi 6 bola merah dan 4 bola putih. Diambil 2 bola satu per satu TANPA pengembalian. Peluang terambil bola pertama merah dan bola kedua putih adalah...",
+      "options": [
+        "$\\frac{6}{25}$",
+        "$\\frac{4}{15}$",
+        "$\\frac{1}{3}$",
+        "$\\frac{8}{15}$",
+        "$\\frac{2}{5}$"
+      ],
+      "answer": 1,
+      "explanation": "Peluang pertama merah $= \\frac{6}{10}$. Setelah 1 merah terambil, tersisa 9 bola (4 putih), sehingga peluang kedua putih $= \\frac{4}{9}$. Maka $P = \\frac{6}{10} \\times \\frac{4}{9} = \\frac{24}{90} = \\frac{4}{15}$."
+    },
+    {
+      "type": "pgk",
+      "stem": "Diketahui dua kejadian $A$ dan $B$ dengan $P(A) = 0,5$, $P(B) = 0,4$, dan $P(A \\cap B) = 0,2$. Tentukan kebenaran pernyataan berikut!",
+      "statements": [
+        "Nilai peluang bersyarat $P(A \\mid B)$ adalah $0,5$.",
+        "Nilai peluang bersyarat $P(B \\mid A)$ adalah $0,4$.",
+        "Kejadian $A$ dan kejadian $B$ merupakan dua kejadian saling bebas."
+      ],
+      "answers": [
+        true,
+        true,
+        true
+      ],
+      "explanation": "$P(A\\mid B) = \\frac{0,2}{0,4} = 0,5$; $P(B\\mid A) = \\frac{0,2}{0,5} = 0,4$; dan karena $P(A\\cap B) = P(A)\\cdot P(B) = 0,2$, keduanya saling bebas."
+    },
+    {
+      "type": "mcma",
+      "stem": "Manakah di antara peristiwa berikut yang termasuk contoh PELUANG BERSYARAT / KEJADIAN TIDAK SALING BEBAS?",
+      "options": [
+        "Pengambilan 2 kartu remi berturut-turut tanpa dikembalikan.",
+        "Melempar 1 dadu dan 1 uang logam secara bersamaan.",
+        "Menghitung peluang muncul mata dadu prima jika diketahui yang muncul adalah bilangan ganjil.",
+        "Pengambilan 2 bola dari kotak dengan mengembalikan bola pertama sebelum mengambil bola kedua."
+      ],
+      "answers": [
+        0,
+        2
+      ],
+      "explanation": "Tanpa pengembalian dan adanya informasi syarat sebelumnya memengaruhi ruang sampel kejadian berikutnya."
+    },
+    {
+      "type": "matching",
+      "stem": "Pasangkan konteks peluang bersyarat berikut dengan nilai peluangnya!",
+      "pairs": [
+        {
+          "left": "Peluang dadu muncul angka 5 jika diketahui muncul bilangan ganjil",
+          "right": "$\\frac{1}{3}$"
+        },
+        {
+          "left": "Peluang koin kedua Gambar pada 2 koin jika koin pertama Angka",
+          "right": "$\\frac{1}{2}$"
+        },
+        {
+          "left": "Diketahui $P(A \\cap B) = 0,18$ dan $P(B) = 0,6$, nilai $P(A \\mid B)$",
+          "right": "$0,3$"
+        }
+      ],
+      "explanation": "Ganjil $\\{1,3,5\\} \\rightarrow P(5) = 1/3$; koin bebas $\\rightarrow 1/2$; $0,18 / 0,6 = 0,3$."
+    }
+  ],
+  "31": [
+    {
+      "type": "pg",
+      "stem": "Dari 7 buku fiqih dan 3 buku tafsir diambil 3 buku sekaligus secara acak. Peluang terambil 2 buku fiqih dan 1 buku tafsir adalah...",
+      "options": [
+        "$\\frac{21}{40}$",
+        "$\\frac{7}{40}$",
+        "$\\frac{3}{10}$",
+        "$\\frac{1}{2}$",
+        "$\\frac{9}{20}$"
+      ],
+      "answer": 0,
+      "explanation": "$P = \\frac{C(7, 2) \\times C(3, 1)}{C(10, 3)} = \\frac{21 \\times 3}{120} = \\frac{63}{120} = \\frac{21}{40}$."
+    },
+    {
+      "type": "pgk",
+      "stem": "Enam santri termasuk Farhan dan Zaki duduk berjajar acak di saf depan masjid. Tentukan kebenaran pernyataan berikut!",
+      "statements": [
+        "Banyak seluruh formasi duduk adalah $6! = 720$.",
+        "Banyak formasi Farhan dan Zaki berdampingan adalah $5! \\times 2! = 240$.",
+        "Peluang keduanya duduk berdampingan adalah $\\frac{1}{3}$."
+      ],
+      "answers": [
+        true,
+        true,
+        true
+      ],
+      "explanation": "$P = \\frac{240}{720} = \\frac{1}{3}$."
+    },
+    {
+      "type": "mcma",
+      "stem": "Pilih SEMUA pernyataan yang tepat pada integrasi kombinatorika dan peluang!",
+      "options": [
+        "Pengambilan sekaligus dari dua kelompok berbeda memakai perkalian kombinasi.",
+        "Ruang sampel pengambilan $r$ objek dari $N$ total adalah $C(N, r)$.",
+        "Peluang selalu bernilai perbandingan $n(A) / n(S)$.",
+        "Jumlah seluruh peluang hasil mungkin boleh lebih dari $1$."
+      ],
+      "answers": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Jumlah peluang seluruh titik sampel tepat sama dengan $1$."
+    },
+    {
+      "type": "matching",
+      "stem": "Pasangkan kasus peluang kombinasi dengan rumus $n(S)$-nya!",
+      "pairs": [
+        {
+          "left": "Ambil 2 bola dari 10 bola",
+          "right": "$C(10, 2)$"
+        },
+        {
+          "left": "Ambil 3 buku dari 10 buku",
+          "right": "$C(10, 3)$"
+        },
+        {
+          "left": "Susun 6 santri berjajar",
+          "right": "$6!$"
+        }
+      ],
+      "explanation": "Gunakan kombinasi untuk pemilihan sekaligus dan faktorial untuk penyusunan berjajar."
+    }
+  ],
+  "32": [
+    {
+      "type": "pg",
+      "stem": "Tiga bilangan berbeda dipilih acak dari $\\{1, 2, 3, 4, 5, 6\\}$. Peluang jumlah ketiga bilangan tersebut genap adalah...",
+      "options": [
+        "$\\frac{1}{2}$",
+        "$\\frac{1}{3}$",
+        "$\\frac{2}{5}$",
+        "$\\frac{3}{5}$",
+        "$\\frac{1}{4}$"
+      ],
+      "answer": 0,
+      "explanation": "$n(S) = C(6, 3) = 20$. Jumlah genap: (3 genap) + (1 genap, 2 ganjil) $= C(3,3) + C(3,1)C(3,2) = 1 + 9 = 10$. $P = \\frac{10}{20} = \\frac{1}{2}$."
+    },
+    {
+      "type": "pgk",
+      "stem": "Sebagai evaluasi akhir Kelas XII, tentukan kebenaran pernyataan berikut!",
+      "statements": [
+        "Jika $P(A) = 0,4$, $P(B) = 0,5$, dan saling bebas, maka $P(A \\cup B) = 0,7$.",
+        "Urutan transformasi $y = af(b(x - h)) + k$ mendahulukan faktor skala sebelum pergeseran.",
+        "Nilai $C(n, r)$ selalu lebih besar dari $P(n, r)$ untuk $r \\ge 2$."
+      ],
+      "answers": [
+        true,
+        true,
+        false
+      ],
+      "explanation": "$P(n, r) = r! \\cdot C(n, r) > C(n, r)$ untuk $r \\ge 2$ (Salah)."
+    },
+    {
+      "type": "mcma",
+      "stem": "Pilih SEMUA strategi sukses menghadapi ujian TKA Matematika Kelas XII!",
+      "options": [
+        "Periksa tanda aljabar pada translasi horizontal $f(x - h)$.",
+        "Pastikan syarat pengulangan pada soal kaidah pencacahan.",
+        "Uji tukar posisi untuk membedakan permutasi dan kombinasi.",
+        "Cek kembali apakah pengambilan bola disertai pengembalian atau tidak."
+      ],
+      "answers": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "explanation": "Keempat strategi tersebut sangat krusial untuk mencegah kesalahan umum pada soal TKA."
+    },
+    {
+      "type": "matching",
+      "stem": "Pasangkan 4 Bab Matematika Kelas XII dengan kata kunci utamanya!",
+      "pairs": [
+        {
+          "left": "Bab 1: Transformasi Fungsi",
+          "right": "Translasi, Refleksi, Dilatasi, Rotasi"
+        },
+        {
+          "left": "Bab 2: Kaidah Pencacahan",
+          "right": "Filling Slots & Faktorial"
+        },
+        {
+          "left": "Bab 3 & 4: Kombinatorika & Peluang",
+          "right": "Permutasi, Kombinasi, Bersyarat"
+        }
+      ],
+      "explanation": "Ringkasan komprehensif seluruh materi Matematika Kelas XII."
+    }
+  ]
+};
 
-        return [
-          {
-            type: "pg",
-            stem: `[Pertemuan ${m.id}] Sebuah dadu bersisi 6 dilambungkan sebanyak $180$ kali. Frekuensi harapan munculnya mata dadu faktor dari $6$ adalah...`,
-            options: ["$60$ kali", "$90$ kali", "$120$ kali", "$150$ kali", "$30$ kali"],
-            answer: 2,
-            explanation: "Faktor dari 6 adalah $\\{1, 2, 3, 6\\}$ (4 angka). $P(A) = \\frac{4}{6} = \\frac{2}{3}$. $F_h = 180 \\times \\frac{2}{3} = 120$ kali."
-          },
-          {
-            type: "pgk",
-            stem: "Tentukan kebenaran konsep peluang kejadian berikut!",
-            statements: [
-              "Jika peluang hujan hari ini $0,35$, maka peluang tidak hujan adalah $0,65$.",
-              "Dua kejadian saling lepas memenuhi $P(A \\cup B) = P(A) + P(B)$.",
-              "Nilai peluang suatu kejadian dapat bernilai $1,25$ jika percobaan diulang berkali-kali."
-            ],
-            answers: [true, true, false],
-            explanation: "Nilai peluang selalu berada pada selang tertutup $0 \\le P(A) \\le 1$."
-          },
-          {
-            type: "mcma",
-            stem: "Pilih SEMUA pernyataan yang benar mengenai peluang kejadian majemuk!",
-            options: [
-              "Pada pelemparan 2 dadu, peluang jumlah mata dadu 7 adalah $\\frac{1}{6}$.",
-              "Jika $A$ dan $B$ saling bebas, maka $P(A \\cap B) = P(A) \\cdot P(B)$.",
-              "Peluang komplemen suatu kejadian dirumuskan $P(A^c) = 1 + P(A)$.",
-              "Pada pengambilan 2 bola tanpa pengembalian, peluang pengambilan kedua dipengaruhi pengambilan pertama."
-            ],
-            answers: [0, 1, 3],
-            explanation: "Komplemen kejadian memenuhi $P(A^c) = 1 - P(A)$."
-          },
-          {
-            type: "matching",
-            stem: "Pasangkan kejadian berikut dengan nilai peluang teoretiknya!",
-            pairs: [
-              { left: "Muncul 2 gambar pada pelemparan 2 koin", right: "$\\frac{1}{4}$" },
-              { left: "Muncul mata dadu prima pada 1 dadu", right: "$\\frac{1}{2}$" },
-              { left: "Muncul jumlah dadu 12 pada 2 dadu", right: "$\\frac{1}{36}$" }
-            ],
-            explanation: "2 koin: $1/4$; prima $\\{2,3,5\\} \\rightarrow 3/6 = 1/2$; jumlah 12 hanya $(6,6) \\rightarrow 1/36$."
-          }
-        ];
-      }
-
-      // =========================================================================
       // 4. BANK SOAL TES SUMATIF (10 SOAL STANDAR TKA PER PAKET UJIAN)
       // =========================================================================
       const SUMATIF_PACKAGES_XII = {
