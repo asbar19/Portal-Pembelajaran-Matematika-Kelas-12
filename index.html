@@ -5978,9 +5978,20 @@ async function startSumatifSession() {
     if (nameInput) nameInput.focus();
     return;
   }
-      
+
   const pkg = getSumatifPackageData(sumatifState.packageKey);
   const urlScript = "https://script.google.com/macros/s/AKfycbwUAvSS8nfkYkIqIvjnljWMVQnhJfE4lUo155VLesu_8h_vv9H7EU4SxFODoYSo0VjUWw/exec";
+
+  // --- TAMBAHKAN BLOK INI ---
+  clearInterval(sumatifState.timerId);
+  sumatifState.started = true;
+  sumatifState.submitted = false;
+  sumatifState.questions = shuffleArray(pkg.questions).map(cloneAndShuffleQuestion);
+  sumatifState.userAnswers = {};
+  sumatifState.secondsLeft = 30 * 60;
+  sumatifState.violations = 0;
+  sumatifState.lastViolationAt = 0;
+  // --------------------------
 
   syncExamLockdownUI();
   enterExamFullscreenSafely();
