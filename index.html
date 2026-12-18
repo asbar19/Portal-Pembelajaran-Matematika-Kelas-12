@@ -5969,7 +5969,7 @@ function normalizeName(name) {
   return name.trim().toLowerCase().replace(/\s+/g, " ");
 }
 
-function startSumatifSession() {
+async function startSumatifSession() {
   const nameInput = document.getElementById("tka-student-name");
   const rawName = (nameInput && nameInput.value.trim()) || "";
 
@@ -5978,53 +5978,9 @@ function startSumatifSession() {
     if (nameInput) nameInput.focus();
     return;
   }
-
-  // Lanjut mulai ujian seperti biasa...
-}
       
   const pkg = getSumatifPackageData(sumatifState.packageKey);
   const urlScript = "https://script.google.com/macros/s/AKfycbwUAvSS8nfkYkIqIvjnljWMVQnhJfE4lUo155VLesu_8h_vv9H7EU4SxFODoYSo0VjUWw/exec";
-
-  // 1. Cek riwayat lokal (IndexedDB) agar tetap aman saat offline
-  const localTaken = cachedScores.some(
-    (s) =>
-      s.category === "Tes Sumatif TKA" &&
-      String(s.studentAccount || "").toLowerCase() === studentAccount.toLowerCase() &&
-      String(s.title || "").toLowerCase() === String(pkg.title).toLowerCase()
-  );
-  if (localTaken) {
-    showToast(`Akun "${studentAccount}" sudah pernah melaksanakan ujian ini di perangkat ini!`, "🚫");
-    return;
-  }
-
-  // 2. Cek langsung ke Google Spreadsheet
-  showToast("Memeriksa status akun di server...", "⏳");
-  try {
-    const checkUrl = `${urlScript}?action=check&account=${encodeURIComponent(studentAccount)}&package=${encodeURIComponent(pkg.title)}`;
-    const res = await fetch(checkUrl);
-    const result = await res.json();
-    if (result.alreadyTaken) {
-      showToast(`Akses ditolak: Akun "${studentAccount}" sudah terdaftar di Spreadsheet untuk paket ini!`, "🚫");
-      return;
-    }
-  } catch (err) {
-    showToast("Gagal memeriksa server, melanjutkan dengan validasi lokal.", "⚠️");
-  }
-
-  // Jika lolos pengecekan, jalankan ujian seperti biasa
-  updateExamSecurityConfig();
-  clearInterval(sumatifState.timerId);
-  sumatifState = {
-    packageKey: sumatifState.packageKey,
-    started: true,
-    submitted: false,
-    questions: shuffleArray(pkg.questions).map(cloneAndShuffleQuestion),
-    userAnswers: {},
-    secondsLeft: 30 * 60,
-    timerId: null,
-    violations: 0,
-    lastViolationAt: Date.now()
-  };
 
   syncExamLockdownUI();
   enterExamFullscreenSafely();
