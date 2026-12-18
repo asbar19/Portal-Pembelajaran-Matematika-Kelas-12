@@ -700,8 +700,8 @@
               <select id="sel-sumatif-package" onchange="window.selectSumatifType(this.value)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-bold text-pesantren-900"></select>
             </div>
             <div class="lg:col-span-3">
-  <label class="block text-xs font-bold text-slate-600 mb-1">Akun Peserta *</label>
-  <input type="text" id="tka-student-account" placeholder="Contoh: email" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold" />
+  <label class="block text-xs font-bold text-slate-600 mb-1">Nama Lengkap Peserta *</label>
+  <input type="text" id="tka-student-name" placeholder="Masukkan nama lengkap..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold" />
 </div>
             <div class="lg:col-span-2">
               <label class="block text-xs font-bold text-slate-600 mb-1">Rombel</label>
@@ -5964,23 +5964,24 @@ function exitFullscreen() {
         }
       }
 
-      async function startSumatifSession() {
-  const accountInput = document.getElementById("tka-student-account");
-  const nameInput = document.getElementById("tka-student-name");
-  const studentAccount = (accountInput && accountInput.value.trim()) || "";
-  const studentName = (nameInput && nameInput.value.trim()) || "";
+      // Fungsi untuk menyamakan format nama (huruf kecil & rapikan spasi)
+function normalizeName(name) {
+  return name.trim().toLowerCase().replace(/\s+/g, " ");
+}
 
-  if (!studentAccount) {
-    showToast("Harap masukkan Akun / NIS Anda terlebih dahulu!", "⚠️");
-    if (accountInput) accountInput.focus();
-    return;
-  }
-  if (!studentName) {
-    showToast("Harap masukkan Nama Peserta Ujian!", "⚠️");
+function startSumatifSession() {
+  const nameInput = document.getElementById("tka-student-name");
+  const rawName = (nameInput && nameInput.value.trim()) || "";
+
+  if (!rawName) {
+    showToast("Harap masukkan Nama Lengkap Peserta!", "⚠️");
     if (nameInput) nameInput.focus();
     return;
   }
 
+  // Lanjut mulai ujian seperti biasa...
+}
+      
   const pkg = getSumatifPackageData(sumatifState.packageKey);
   const urlScript = "https://script.google.com/macros/s/AKfycbwUAvSS8nfkYkIqIvjnljWMVQnhJfE4lUo155VLesu_8h_vv9H7EU4SxFODoYSo0VjUWw/exec";
 
