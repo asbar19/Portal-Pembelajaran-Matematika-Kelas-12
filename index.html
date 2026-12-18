@@ -4113,53 +4113,43 @@
         enterExamFullscreenSafely();
       }
 
-      // Listener Pengawas Ujian: VisibilityChange, Blur, Anti-Copy/ContextMenu/Shortcut, BeforeUnload
-      document.addEventListener("visibilitychange", () => {
-        if (document.hidden && isExamLocked() && examLockConfig.detectTabSwitch) {
-          triggerExamViolation("Sistem mendeteksi Anda berpindah tab browser atau meminimalkan jendela selama Tes Sumatif TKA berlangsung.");
-        }
-      });
-
-      window.addEventListener("blur", () => {
-        if (isExamLocked() && examLockConfig.detectTabSwitch) {
-          triggerExamViolation("Fokus jendela ujian terlepas (membuka aplikasi lain atau berpindah layar). Harap tetap berada di lembar ujian.");
-        }
-      });
-
-      document.addEventListener("contextmenu", (e) => {
-        if (isExamLocked() && examLockConfig.fullscreenAndAntiCopy) {
-          e.preventDefault();
-          showToast("🛡️ Klik kanan dinonaktifkan selama ujian berlangsung.", "🔒");
-        }
-      });
-
-      document.addEventListener("copy", (e) => {
-        if (isExamLocked() && examLockConfig.fullscreenAndAntiCopy) {
-          e.preventDefault();
-          showToast("🛡️ Menyalin teks soal dilarang selama ujian berlangsung.", "🔒");
-        }
-      });
-
       document.addEventListener("keydown", (e) => {
-        if (!isExamLocked() || !examLockConfig.fullscreenAndAntiCopy) return;
+        if (!isExamLocked()) return;
         const key = (e.key || "").toLowerCase();
-        if (
-          e.key === "F12" ||
-          e.key === "PrintScreen" ||
-          ((e.ctrlKey || e.metaKey) && ["c", "x", "v", "u", "s", "p", "a"].includes(key))
-        ) {
+
+        // 1. Blokir tombol Refresh (F5 atau Ctrl+R / Cmd+R)
+        if (e.key === "F5" || ((e.ctrlKey || e.metaKey) && key === "r")) {
           e.preventDefault();
-          showToast("🛡️ Pintasan keyboard diblokir oleh Mode Pengawas Ujian.", "🔒");
+          triggerExamViolation("Terdeteksi menekan tombol Refresh (F5 / Ctrl+R) saat ujian berlangsung!");
+          return;
+        }
+
+        // 2. Blokir tombol Escape (Esc)
+        if (e.key === "Escape" || e.keyCode === 27) {
+          e.preventDefault();
+          triggerExamViolation("Terdeteksi menekan tombol Escape (Esc). Dilarang keluar dari layar penuh selama ujian!");
+          return;
+        }
+
+        // 3. Blokir pintasan lain (Anti-Copy, Inspect Element, Tab Baru, dll.)
+        if (examLockConfig.fullscreenAndAntiCopy) {
+          if (
+            e.key === "F12" ||
+            e.key === "PrintScreen" ||
+            ((e.ctrlKey || e.metaKey) && ["c", "x", "v", "u", "s", "p", "a", "t", "n", "w"].includes(key))
+          ) {
+            e.preventDefault();
+            showToast("🛡️ Pintasan keyboard diblokir oleh Mode Pengawas Ujian.", "🔒");
+          }
         }
       });
-
+      
       window.addEventListener("beforeunload", (e) => {
-        if (isExamLocked()) {
-          e.preventDefault();
-          e.returnValue = "Ujian Tes Sumatif TKA sedang berlangsung. Yakin ingin meninggalkan halaman?";
+        document.addEventListener("fullscreenchange", () => {
+        if (isExamLocked() && examLockConfig.fullscreenAndAntiCopy && !document.fullscreenElement) {
+          triggerExamViolation("Anda keluar dari mode Layar Penuh (Fullscreen). Harap klik kembali ke lembar ujian untuk melanjutkan dalam mode layar penuh.");
         }
       });
-
       function populateSumatifPackageSelect() {
         const sel = document.getElementById("sel-sumatif-package");
         if (!sel) return;
@@ -4295,7 +4285,8 @@
               <div class="p-3.5 rounded-2xl bg-sky-50 border border-sky-200 text-xs text-pesantren-900 text-left space-y-1">
                 <p class="font-extrabold">🛡️ Tata Tertib Mode Pengawas Ujian Ketat:</p>
                 <p>• Selama ujian berlangsung, fitur perpindahan tab portal (Bahan Ajar, Kuis, Rekap, Mode Guru) terkunci otomatis.</p>
-                <p>• Berpindah tab browser atau keluar dari jendela ujian akan tercatat sebagai pelanggaran (batas toleransi: <strong>${examLockConfig.maxViolations} kali</strong> sebelum jawaban dikumpulkan otomatis).</p>
+                <p>• <strong>Dilarang keras</strong> berpindah tab browser, menekan tombol <strong>Esc</strong>, keluar dari layar penuh, atau me-<strong>refresh (F5 / Ctrl+R)</strong> halaman.</p>
+                <p>• Setiap tindakan di atas akan tercatat sebagai pelanggaran (batas toleransi: <strong>${examLockConfig.maxViolations} kali</strong> sebelum jawaban dikumpulkan otomatis).</p>
               </div>
               <div class="grid grid-cols-3 gap-3 text-center pt-2">
                 <div class="p-3 rounded-2xl bg-sky-50 border border-sky-100">
