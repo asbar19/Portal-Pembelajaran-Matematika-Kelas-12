@@ -5511,6 +5511,19 @@ function exitFullscreen() {
       // =========================================================================
       // 13. KUIS MATEMATIKA INTERAKTIF (32 PERTEMUAN + EDITOR BANK SOAL GURU)
       // =========================================================================
+      function getQuizQuestionsForMeeting(meetingId) {
+  const editKey = `quiz_xii_p${meetingId}`;
+  if (cachedEdits[editKey]) {
+    try {
+      const parsed = JSON.parse(cachedEdits[editKey]);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        return parsed;
+      }
+    } catch (e) {}
+  }
+  return JSON.parse(JSON.stringify(EXPLICIT_QUIZZES_XII[String(meetingId)] || []));
+}
+      
       function startNewQuizSession() {
         const raw = getQuizQuestionsForMeeting(state.meetingId);
         quizState = {
@@ -7385,17 +7398,18 @@ function downloadFromPreviewDOCX() {
       });
 
       window.addEventListener("DOMContentLoaded", async () => {
-        await loadAllPersistentData();
-        renderCurriculumMapChips();
-        syncSemesterSelectors();
-        syncPerangkatSelectors();
-        syncQuizSelectors();
-        populateSumatifPackageSelect();
-        updateExamSecurityConfig();
-        syncExamLockdownUI();
-        applyHomeSavedTexts();
-        renderMathSafely(document.body);
-      });
+  await loadAllPersistentData();
+  renderCurriculumMapChips();
+  syncSemesterSelectors();
+  syncPerangkatSelectors();
+  syncQuizSelectors();
+  renderQuizWorkspace(); 
+  populateSumatifPackageSelect();
+  updateExamSecurityConfig();
+  syncExamLockdownUI();
+  applyHomeSavedTexts();
+  renderMathSafely(document.body);
+});
     })();
   </script>
 </body>
