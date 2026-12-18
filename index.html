@@ -4145,11 +4145,18 @@
       });
       
       window.addEventListener("beforeunload", (e) => {
-        document.addEventListener("fullscreenchange", () => {
+        if (isExamLocked()) {
+          e.preventDefault();
+          e.returnValue = "";
+        }
+      });
+
+      document.addEventListener("fullscreenchange", () => {
         if (isExamLocked() && examLockConfig.fullscreenAndAntiCopy && !document.fullscreenElement) {
           triggerExamViolation("Anda keluar dari mode Layar Penuh (Fullscreen). Harap klik kembali ke lembar ujian untuk melanjutkan dalam mode layar penuh.");
         }
       });
+        
       function populateSumatifPackageSelect() {
         const sel = document.getElementById("sel-sumatif-package");
         if (!sel) return;
