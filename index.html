@@ -700,9 +700,9 @@
               <select id="sel-sumatif-package" onchange="window.selectSumatifType(this.value)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm font-bold text-pesantren-900"></select>
             </div>
             <div class="lg:col-span-3">
-              <label class="block text-xs font-bold text-slate-600 mb-1">Nama Peserta Ujian</label>
-              <input type="text" id="tka-student-name" placeholder="Nama Santri Kelas XII..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold" />
-            </div>
+  <label class="block text-xs font-bold text-slate-600 mb-1">Akun Peserta *</label>
+  <input type="text" id="tka-student-account" placeholder="Contoh: email" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold" />
+</div>
             <div class="lg:col-span-2">
               <label class="block text-xs font-bold text-slate-600 mb-1">Rombel</label>
               <select id="tka-student-class" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold">
@@ -5964,43 +5964,87 @@ function exitFullscreen() {
         }
       }
 
-      function startSumatifSession() {
-        updateExamSecurityConfig();
-        const pkg = getSumatifPackageData(sumatifState.packageKey);
-        clearInterval(sumatifState.timerId);
-        sumatifState = {
-          packageKey: sumatifState.packageKey,
-          started: true,
-          submitted: false,
-          questions: shuffleArray(pkg.questions).map(cloneAndShuffleQuestion),
-          userAnswers: {},
-          secondsLeft: 30 * 60,
-          timerId: null,
-          violations: 0,
-          lastViolationAt: Date.now()
-        };
+      async function startSumatifSession() {
+  const accountInput = document.getElementById("tka-student-account");
+  const nameInput = document.getElementById("tka-student-name");
+  const studentAccount = (accountInput && accountInput.value.trim()) || "";
+  const studentName = (nameInput && nameInput.value.trim()) || "";
 
-        // Aktifkan kunci navigasi & mode layar penuh otomatis
-        syncExamLockdownUI();
-        enterExamFullscreenSafely();
+  if (!studentAccount) {
+    showToast("Harap masukkan Akun / NIS Anda terlebih dahulu!", "⚠️");
+    if (accountInput) accountInput.focus();
+    return;
+  }
+  if (!studentName) {
+    showToast("Harap masukkan Nama Peserta Ujian!", "⚠️");
+    if (nameInput) nameInput.focus();
+    return;
+  }
 
-        sumatifState.timerId = setInterval(() => {
-          sumatifState.secondsLeft--;
-          const timerEl = document.getElementById("sumatif-timer-badge");
-          if (timerEl) {
-            const mm = String(Math.floor(Math.max(0, sumatifState.secondsLeft) / 60)).padStart(2, "0");
-            const ss = String(Math.max(0, sumatifState.secondsLeft) % 60).padStart(2, "0");
-            timerEl.textContent = `⏱️ Sisa Waktu: ${mm}:${ss}`;
-          }
-          if (sumatifState.secondsLeft <= 0) {
-            clearInterval(sumatifState.timerId);
-            submitSumatifAnswers(true, "Waktu Ujian 30:00 Habis (Auto-Submit)");
-          }
-        }, 1000);
+  const pkg = getSumatifPackageData(sumatifState.packageKey);
+  const urlScript = "https://script.google.com/macros/s/AKfycbwUAvSS8nfkYkIqIvjnljWMVQnhJfE4lUo155VLesu_8h_vv9H7EU4SxFODoYSo0VjUWw/exec";
 
-        renderSumatifWorkspace();
-        showToast("🛡️ Ujian TKA dimulai! Mode Pengawas Ujian Ketat aktif.", "🚀");
-      }
+  // 1. Cek riwayat lokal (IndexedDB) agar tetap aman saat offline
+  const localTaken = cachedScores.some(
+    (s) =>
+      s.category === "Tes Sumatif TKA" &&
+      String(s.studentAccount || "").toLowerCase() === studentAccount.toLowerCase() &&
+      String(s.title || "").toLowerCase() === String(pkg.title).toLowerCase()
+  );
+  if (localTaken) {
+    showToast(`Akun "${studentAccount}" sudah pernah melaksanakan ujian ini di perangkat ini!`, "🚫");
+    return;
+  }
+
+  // 2. Cek langsung ke Google Spreadsheet
+  showToast("Memeriksa status akun di server...", "⏳");
+  try {
+    const checkUrl = `${urlScript}?action=check&account=${encodeURIComponent(studentAccount)}&package=${encodeURIComponent(pkg.title)}`;
+    const res = await fetch(checkUrl);
+    const result = await res.json();
+    if (result.alreadyTaken) {
+      showToast(`Akses ditolak: Akun "${studentAccount}" sudah terdaftar di Spreadsheet untuk paket ini!`, "🚫");
+      return;
+    }
+  } catch (err) {
+    showToast("Gagal memeriksa server, melanjutkan dengan validasi lokal.", "⚠️");
+  }
+
+  // Jika lolos pengecekan, jalankan ujian seperti biasa
+  updateExamSecurityConfig();
+  clearInterval(sumatifState.timerId);
+  sumatifState = {
+    packageKey: sumatifState.packageKey,
+    started: true,
+    submitted: false,
+    questions: shuffleArray(pkg.questions).map(cloneAndShuffleQuestion),
+    userAnswers: {},
+    secondsLeft: 30 * 60,
+    timerId: null,
+    violations: 0,
+    lastViolationAt: Date.now()
+  };
+
+  syncExamLockdownUI();
+  enterExamFullscreenSafely();
+
+  sumatifState.timerId = setInterval(() => {
+    sumatifState.secondsLeft--;
+    const timerEl = document.getElementById("sumatif-timer-badge");
+    if (timerEl) {
+      const mm = String(Math.floor(Math.max(0, sumatifState.secondsLeft) / 60)).padStart(2, "0");
+      const ss = String(Math.max(0, sumatifState.secondsLeft) % 60).padStart(2, "0");
+      timerEl.textContent = `⏱️ Sisa Waktu: ${mm}:${ss}`;
+    }
+    if (sumatifState.secondsLeft <= 0) {
+      clearInterval(sumatifState.timerId);
+      submitSumatifAnswers(true, "Waktu Ujian 30:00 Habis (Auto-Submit)");
+    }
+  }, 1000);
+
+  renderSumatifWorkspace();
+  showToast("🛡️ Ujian TKA dimulai! Akun terverifikasi.", "🚀");
+}
 
       function renderSumatifWorkspace() {
         const ws = document.getElementById("sumatif-workspace");
@@ -6128,6 +6172,8 @@ function exitFullscreen() {
         clearInterval(sumatifState.timerId);
         const nameInput = document.getElementById("tka-student-name");
         const classInput = document.getElementById("tka-student-class");
+        const accountInput = document.getElementById("tka-student-account");
+        const studentAccount = (accountInput && accountInput.value.trim()) || "Tanpa Akun";
         const studentName = (nameInput && nameInput.value.trim()) || "Santri Kelas XII";
         const studentClass = (classInput && classInput.value) || "XII-A";
         const pkg = getSumatifPackageData(sumatifState.packageKey);
@@ -6162,16 +6208,18 @@ function exitFullscreen() {
           ? (autoReason || "Dikumpulkan Otomatis oleh Pengawas Ujian")
           : `Selesai Normal (Pelanggaran Pindah Tab: ${sumatifState.violations}/${examLockConfig.maxViolations})`;
 
-        const record = {
-          date: new Date().toLocaleString("id-ID"),
-          studentName,
-          studentClass,
-          category: "Tes Sumatif TKA",
-          title: pkg.title,
-          score: finalScore,
-          lockdownStatus,
-          details
-        };
+const record = {
+  date: new Date().toLocaleString("id-ID"),
+  studentAccount,
+  studentName,
+  studentClass,
+  category: "Tes Sumatif TKA",
+  title: pkg.title,
+  score: finalScore,
+  lockdownStatus,
+  details
+};       
+        
         const newId = await dbPut("scores", record);
         record.id = newId;
         cachedScores.push(record);
