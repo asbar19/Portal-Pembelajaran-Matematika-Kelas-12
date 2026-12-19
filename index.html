@@ -1139,7 +1139,7 @@
           id: 2, semester: "ganjil", bab: 1, babTitle: "Bab 1: Transformasi Fungsi",
           week: "Minggu ke-2 (Juli)", jp: "3 JP (3 × 45 Menit)",
           title: "Translasi Horizontal Fungsi $y = f(x - h)$",
-          tp: "Peserta didik mampu menentukan persamaan dan sketsa grafik bayangan fungsi akibat translasi horizontal $y = f(x - h)$ serta mengidentifikasi perubahan sumbu simetri atau asimtot tegak.",
+          tp: "Peserta didik mampu menentukan persamaan dan sketsa grafik bayangan fungsi akibat translasi horizontal $y = f(x - h)$ serta mengidentifikasi perubahan sumbu simetri atau garis pendekatan kurva tegak.",
           hikmah: "Tanda berlawanan pada $f(x - h)$ mengajarkan bahwa memahami suatu persoalan secara mendalam sering kali menuntut kita melihat dari sudut pandang kebalikan secara teliti dan sabar.",
           formula: "$$y = f(x - h) \\iff T = \\begin{pmatrix} h \\\\ 0 \\end{pmatrix}$$",
           concept: "Translasi horizontal sejauh $h$ satuan sepanjang sumbu-$X$ mengubah setiap titik $(x, y)$ menjadi $(x + h, y)$. Karena $x' = x + h \\Rightarrow x = x' - h$, maka persamaan bayangannya adalah $y = f(x - h)$. Jika $h > 0$, grafik bergeser ke kanan; jika $h < 0$ (tertulis $f(x + |h|)$), grafik bergeser ke kiri.",
@@ -1148,8 +1148,8 @@
             a: "Geser ke kanan $2$ satuan berarti $h = 2$. Substitusikan $x \\to (x - 2)$: $g(x) = 3(x - 2) - 4 = 3x - 10$."
           },
           exampleHots: {
-            q: "Fungsi rasional $f(x) = \\frac{2x + 1}{x - 3}$ digeser ke kiri sejauh $4$ satuan. Tentukan persamaan asimtot tegak bayangannya!",
-            a: "Asimtot tegak awal $f(x)$ adalah $x = 3$. Pergeseran ke kiri sejauh $4$ satuan ($h = -4$) menggeser asimtot tegak menjadi $x = 3 - 4 = -1$. Secara aljabar $g(x) = f(x + 4) = \\frac{2(x+4)+1}{(x+4)-3} = \\frac{2x+9}{x+1}$, asimtot tegaknya $x = -1$."
+            q: "Fungsi rasional $f(x) = \\frac{2x + 1}{x - 3}$ digeser ke kiri sejauh $4$ satuan. Tentukan persamaan garis pendekatan kurva tegak bayangannya!",
+            a: "garis pendekatan kurva tegak awal $f(x)$ adalah $x = 3$. Pergeseran ke kiri sejauh $4$ satuan ($h = -4$) menggeser garis pendekatan kurva tegak menjadi $x = 3 - 4 = -1$. Secara aljabar $g(x) = f(x + 4) = \\frac{2(x+4)+1}{(x+4)-3} = \\frac{2x+9}{x+1}$, garis pendekatan kurva tegaknya $x = -1$."
           }
         },
         {
@@ -1274,18 +1274,18 @@
         {
           id: 10, semester: "ganjil", bab: 1, babTitle: "Bab 1: Transformasi Fungsi",
           week: "Minggu ke-10 (September)", jp: "3 JP (3 × 45 Menit)",
-          title: "Transformasi pada Fungsi Eksponensial & Logaritma (Asimtot & Titik Acuan)",
-          tp: "Peserta didik mampu menentukan asimtot datar fungsi eksponensial dan asimtot tegak fungsi logaritma setelah mengalami serangkaian transformasi.",
-          hikmah: "Asimtot adalah garis batas yang didekati terus-menerus namun tidak pernah dilampaui—cerminan ketundukan akal manusia di hadapan batas ketetapan Ilahi.",
-          formula: "$$f(x) = a \\cdot p^{b(x-h)} + k \\text{ (Asimtot Datar } y = k\\text{)} \\quad ; \\quad g(x) = a \\log_p(b(x-h)) + k \\text{ (Asimtot Tegak } x = h\\text{)}$$",
-          concept: "Pada fungsi eksponensial $y = a \\cdot p^{b(x-h)} + k$, pergeseran vertikal $k$ menggeser asimtot datar dari $y = 0$ menjadi $y = k$. Pada fungsi logaritma $y = a \\log_p(b(x-h)) + k$, pergeseran horizontal $h$ menggeser asimtot tegak dari $x = 0$ menjadi $x = h$, dengan syarat numerus $b(x - h) > 0$.",
+          title: "Transformasi pada Fungsi Eksponensial & Logaritma (garis pendekatan kurva & Titik Acuan)",
+          tp: "Peserta didik mampu menentukan garis pendekatan kurva datar fungsi eksponensial dan garis pendekatan kurva tegak fungsi logaritma setelah mengalami serangkaian transformasi.",
+          hikmah: "garis pendekatan kurva adalah garis batas yang didekati terus-menerus namun tidak pernah dilampaui—cerminan ketundukan akal manusia di hadapan batas ketetapan Ilahi.",
+          formula: "$$f(x) = a \\cdot p^{b(x-h)} + k \\text{ (garis pendekatan kurva Datar } y = k\\text{)} \\quad ; \\quad g(x) = a \\log_p(b(x-h)) + k \\text{ (garis pendekatan kurva Tegak } x = h\\text{)}$$",
+          concept: "Pada fungsi eksponensial $y = a \\cdot p^{b(x-h)} + k$, pergeseran vertikal $k$ menggeser garis pendekatan kurva datar dari $y = 0$ menjadi $y = k$. Pada fungsi logaritma $y = a \\log_p(b(x-h)) + k$, pergeseran horizontal $h$ menggeser garis pendekatan kurva tegak dari $x = 0$ menjadi $x = h$, dengan syarat numerus $b(x - h) > 0$.",
           exampleBasic: {
-            q: "Tentukan persamaan asimtot datar dan titik potong sumbu-$Y$ dari $f(x) = 3 \\cdot 2^{x - 1} - 6$!",
-            a: "Asimtot datar: $y = -6$. Titik potong sumbu-$Y$ ($x=0$): $f(0) = 3 \\cdot 2^{-1} - 6 = 1,5 - 6 = -4,5$, yaitu $(0, -4,5)$."
+            q: "Tentukan persamaan garis pendekatan kurva datar dan titik potong sumbu-$Y$ dari $f(x) = 3 \\cdot 2^{x - 1} - 6$!",
+            a: "garis pendekatan kurva datar: $y = -6$. Titik potong sumbu-$Y$ ($x=0$): $f(0) = 3 \\cdot 2^{-1} - 6 = 1,5 - 6 = -4,5$, yaitu $(0, -4,5)$."
           },
           exampleHots: {
-            q: "Grafik $f(x) = \\log_3(x)$ dicerminkan terhadap sumbu-$Y$, kemudian digeser ke kanan $4$ satuan dan ke atas $2$ satuan. Tentukan domain dan asimtot tegak bayangannya!",
-            a: "Cermin sumbu-$Y$: $y = \\log_3(-x)$. Geser kanan $4$ & atas $2$: $g(x) = \\log_3(-(x - 4)) + 2 = \\log_3(4 - x) + 2$. Syarat numerus: $4 - x > 0 \\Rightarrow x < 4$, asimtot tegak $x = 4$."
+            q: "Grafik $f(x) = \\log_3(x)$ dicerminkan terhadap sumbu-$Y$, kemudian digeser ke kanan $4$ satuan dan ke atas $2$ satuan. Tentukan domain dan garis pendekatan kurva tegak bayangannya!",
+            a: "Cermin sumbu-$Y$: $y = \\log_3(-x)$. Geser kanan $4$ & atas $2$: $g(x) = \\log_3(-(x - 4)) + 2 = \\log_3(4 - x) + 2$. Syarat numerus: $4 - x > 0 \\Rightarrow x < 4$, garis pendekatan kurva tegak $x = 4$."
           }
         },
         {
@@ -1294,7 +1294,7 @@
           title: "Pemodelan Kontekstual & Analisis Grafik Transformasi Fungsi (Standar TKA)",
           tp: "Peserta didik mampu merekonstruksi persamaan fungsi dari gambar grafik hasil transformasi dan menerapkannya pada pemodelan pertumbuhan/peluruhan.",
           hikmah: "Membaca grafik berarti membaca pola perubahan zaman agar kita mampu mengambil keputusan yang bijaksana.",
-          formula: "$$\\text{Identifikasi titik acuan } (x_0, y_0) \\text{ & asimtot} \\implies \\text{Tentukan } h, k, a$$",
+          formula: "$$\\text{Identifikasi titik acuan } (x_0, y_0) \\text{ & garis pendekatan kurva} \\implies \\text{Tentukan } h, k, a$$",
           concept: "Dalam soal TKA, siswa sering diberikan kurva hasil transformasi beserta titik puncak/titik belok $(h, k)$ dan satu titik bantu $(x_1, y_1)$. Substitusikan $(h, k)$ terlebih dahulu ke bentuk kanonik, lalu gunakan titik bantu $(x_1, y_1)$ untuk menemukan faktor skala $a$.",
           exampleBasic: {
             q: "Suatu grafik fungsi kuadrat hasil transformasi dari $y = x^2$ memiliki titik puncak di $(2, -3)$ dan melalui titik $(4, 5)$. Tentukan persamaannya!",
@@ -1302,7 +1302,7 @@
           },
           exampleHots: {
             q: "Suhu secangkir air panas mengikuti fungsi $T(t) = 25 + 65 \\cdot (0,8)^t$. Jika ruangan dipindahkan ke ruang ber-AC bersuhu $18^\\circ\\text{C}$ dengan selisih awal yang sama, tuliskan model transformasi $T_{\\text{baru}}(t)$!",
-            a: "Suhu ruangan awal adalah asimtot datar $y = 25$. Pindah ke ruang bersuhu $18^\\circ\\text{C}$ berarti translasi vertikal $k = 18 - 25 = -7$. Maka $T_{\\text{baru}}(t) = T(t) - 7 = 18 + 65 \\cdot (0,8)^t$."
+            a: "Suhu ruangan awal adalah garis pendekatan kurva datar $y = 25$. Pindah ke ruang bersuhu $18^\\circ\\text{C}$ berarti translasi vertikal $k = 18 - 25 = -7$. Maka $T_{\\text{baru}}(t) = T(t) - 7 = 18 + 65 \\cdot (0,8)^t$."
           }
         },
         {
@@ -1688,8 +1688,8 @@
       hint: "Geser ke kiri $3$ satuan berarti $h = -3$. Substitusikan $x \\to (x + 3)$ ke dalam $f(x)$."
     },
     a2: {
-      prompt: "Fungsi rasional $f(x) = \\frac{3x - 2}{x + 4}$ digeser ke kanan sejauh $5$ satuan. Tentukan persamaan asimtot tegak bayangannya!",
-      hint: "Tentukan asimtot tegak awal ($x + 4 = 0$), lalu geser ke kanan sejauh $5$ satuan ($+5$)."
+      prompt: "Fungsi rasional $f(x) = \\frac{3x - 2}{x + 4}$ digeser ke kanan sejauh $5$ satuan. Tentukan persamaan garis pendekatan kurva tegak bayangannya!",
+      hint: "Tentukan garis pendekatan kurva tegak awal ($x + 4 = 0$), lalu geser ke kanan sejauh $5$ satuan ($+5$)."
     }
   },
   3: {
@@ -1764,11 +1764,11 @@
   },
   10: {
     a1: {
-      prompt: "Tentukan persamaan asimtot datar dan titik potong sumbu-$Y$ dari $f(x) = 2 \\cdot 3^{x - 2} + 4$!",
-      hint: "Asimtot datar dibaca dari konstanta vertikal $k$, titik potong sumbu-$Y$ diperoleh saat $x = 0$."
+      prompt: "Tentukan persamaan garis pendekatan kurva datar dan titik potong sumbu-$Y$ dari $f(x) = 2 \\cdot 3^{x - 2} + 4$!",
+      hint: "garis pendekatan kurva datar dibaca dari konstanta vertikal $k$, titik potong sumbu-$Y$ diperoleh saat $x = 0$."
     },
     a2: {
-      prompt: "Grafik $f(x) = \\log_2(x)$ dicerminkan terhadap sumbu-$Y$, kemudian digeser ke kanan $6$ satuan dan ke bawah $3$ satuan. Tentukan domain dan asimtot tegak bayangannya!",
+      prompt: "Grafik $f(x) = \\log_2(x)$ dicerminkan terhadap sumbu-$Y$, kemudian digeser ke kanan $6$ satuan dan ke bawah $3$ satuan. Tentukan domain dan garis pendekatan kurva tegak bayangannya!",
       hint: "Bentuk bayangannya adalah $g(x) = \\log_2(6 - x) - 3$. Selesaikan syarat numerus $> 0$."
     }
   },
@@ -2025,14 +2025,14 @@ const EXPLICIT_QUIZZES_XII = {
       "statements": [
         "Daerah hasil (range) dari fungsi $g(x)$ adalah $\\{y \\mid y > 4, y \\in \\mathbb{R}\\}$.",
         "Titik potong grafik $g(x)$ terhadap sumbu-$Y$ adalah $(0, 4)$.",
-        "Persamaan asimtot datar grafik $g(x)$ adalah garis $y = 4$."
+        "Persamaan garis pendekatan kurva datar grafik $g(x)$ adalah garis $y = 4$."
       ],
       "answers": [
         true,
         false,
         true
       ],
-      "explanation": "Asimtot datar bergeser dari $y = 0$ ke $y = 4$, sehingga range-nya $y > 4$ (Benar). Untuk $x = 0$, $g(0) = 3^0 + 4 = 1 + 4 = 5$, titik potong sumbu-$Y$ adalah $(0, 5)$ (Salah)."
+      "explanation": "garis pendekatan kurva datar bergeser dari $y = 0$ ke $y = 4$, sehingga range-nya $y > 4$ (Benar). Untuk $x = 0$, $g(0) = 3^0 + 4 = 1 + 4 = 5$, titik potong sumbu-$Y$ adalah $(0, 5)$ (Salah)."
     },
     {
       "type": "mcma",
@@ -2090,15 +2090,15 @@ const EXPLICIT_QUIZZES_XII = {
       "stem": "Fungsi rasional $f(x) = \\frac{2x + 1}{x - 3}$ digeser ke kiri sejauh $4$ satuan menghasilkan $g(x)$. Tentukan kebenaran pernyataan berikut!",
       "statements": [
         "Substitusi yang digunakan adalah $x \\to (x + 4)$.",
-        "Asimtot tegak fungsi $g(x)$ adalah garis $x = -1$.",
-        "Asimtot datar fungsi $g(x)$ ikut bergeser menjadi $y = -2$."
+        "garis pendekatan kurva tegak fungsi $g(x)$ adalah garis $x = -1$.",
+        "garis pendekatan kurva datar fungsi $g(x)$ ikut bergeser menjadi $y = -2$."
       ],
       "answers": [
         true,
         true,
         false
       ],
-      "explanation": "Geser kiri 4 satuan berarti $g(x) = f(x + 4) = \\frac{2x+9}{x+1}$. Asimtot tegak $x = -1$ (Benar). Translasi horizontal tidak mengubah asimtot datar, tetap $y = 2$ (Salah)."
+      "explanation": "Geser kiri 4 satuan berarti $g(x) = f(x + 4) = \\frac{2x+9}{x+1}$. garis pendekatan kurva tegak $x = -1$ (Benar). Translasi horizontal tidak mengubah garis pendekatan kurva datar, tetap $y = 2$ (Salah)."
     },
     {
       "type": "mcma",
@@ -2593,7 +2593,7 @@ const EXPLICIT_QUIZZES_XII = {
   "10": [
     {
       "type": "pg",
-      "stem": "Persamaan asimtot datar dari fungsi eksponensial $f(x) = 3 \\cdot 2^{x - 1} - 6$ adalah...",
+      "stem": "Persamaan garis pendekatan kurva datar dari fungsi eksponensial $f(x) = 3 \\cdot 2^{x - 1} - 6$ adalah...",
       "options": [
         "$y = -6$",
         "$y = 3$",
@@ -2602,14 +2602,14 @@ const EXPLICIT_QUIZZES_XII = {
         "$y = -3$"
       ],
       "answer": 0,
-      "explanation": "Asimtot datar dari $y = a \\cdot p^{b(x - h)} + k$ adalah $y = k = -6$."
+      "explanation": "garis pendekatan kurva datar dari $y = a \\cdot p^{b(x - h)} + k$ adalah $y = k = -6$."
     },
     {
       "type": "pgk",
       "stem": "Grafik $f(x) = \\log_3(x)$ dicerminkan terhadap sumbu-$Y$, digeser ke kanan $4$ satuan, dan ke atas $2$ satuan menghasilkan $g(x)$. Tentukan kebenaran pernyataan berikut!",
       "statements": [
         "Persamaan bayangannya adalah $g(x) = \\log_3(4 - x) + 2$.",
-        "Asimtot tegak fungsi $g(x)$ adalah garis $x = 4$.",
+        "garis pendekatan kurva tegak fungsi $g(x)$ adalah garis $x = 4$.",
         "Domain fungsi $g(x)$ adalah $x > 4$."
       ],
       "answers": [
@@ -2621,23 +2621,23 @@ const EXPLICIT_QUIZZES_XII = {
     },
     {
       "type": "mcma",
-      "stem": "Pilih SEMUA pernyataan yang benar mengenai asimtot fungsi!",
+      "stem": "Pilih SEMUA pernyataan yang benar mengenai garis pendekatan kurva fungsi!",
       "options": [
-        "Asimtot datar $f(x) = 5^x + 4$ adalah $y = 4$.",
-        "Asimtot tegak $g(x) = \\log_2(x - 3)$ adalah $x = 3$.",
-        "Asimtot datar $f(x) = 2^{x - 5}$ adalah $y = -5$.",
-        "Asimtot tegak $g(x) = \\log_5(x + 2) - 7$ adalah $x = -2$."
+        "garis pendekatan kurva datar $f(x) = 5^x + 4$ adalah $y = 4$.",
+        "garis pendekatan kurva tegak $g(x) = \\log_2(x - 3)$ adalah $x = 3$.",
+        "garis pendekatan kurva datar $f(x) = 2^{x - 5}$ adalah $y = -5$.",
+        "garis pendekatan kurva tegak $g(x) = \\log_5(x + 2) - 7$ adalah $x = -2$."
       ],
       "answers": [
         0,
         1,
         3
       ],
-      "explanation": "Pada $f(x) = 2^{x - 5}$, konstanta vertikal $k = 0$ sehingga asimtot datarnya $y = 0$."
+      "explanation": "Pada $f(x) = 2^{x - 5}$, konstanta vertikal $k = 0$ sehingga garis pendekatan kurva datarnya $y = 0$."
     },
     {
       "type": "matching",
-      "stem": "Pasangkan fungsi berikut dengan persamaan asimtotnya!",
+      "stem": "Pasangkan fungsi berikut dengan persamaan garis pendekatan kurvanya!",
       "pairs": [
         {
           "left": "$f(x) = 2^x + 7$",
@@ -2652,7 +2652,7 @@ const EXPLICIT_QUIZZES_XII = {
           "right": "$y = -1$"
         }
       ],
-      "explanation": "Eksponensial punya asimtot datar $y = k$; logaritma punya asimtot tegak $x = h$."
+      "explanation": "Eksponensial punya garis pendekatan kurva datar $y = k$; logaritma punya garis pendekatan kurva tegak $x = h$."
     }
   ],
   "11": [
@@ -2673,7 +2673,7 @@ const EXPLICIT_QUIZZES_XII = {
       "type": "pgk",
       "stem": "Suhu air panas mengikuti $T(t) = 25 + 65 \\cdot (0,8)^t$. Jika ruangan dipindahkan ke ruang ber-AC bersuhu $18^\\circ\\text{C}$ dengan selisih awal yang sama, tentukan kebenaran pernyataan berikut!",
       "statements": [
-        "Asimtot datar awal adalah $y = 25$.",
+        "garis pendekatan kurva datar awal adalah $y = 25$.",
         "Terjadi translasi vertikal sebesar $k = -7$.",
         "Model suhu baru menjadi $T_{\\text{baru}}(t) = 18 + 65 \\cdot (0,8)^t$."
       ],
@@ -2682,7 +2682,7 @@ const EXPLICIT_QUIZZES_XII = {
         true,
         true
       ],
-      "explanation": "Suhu ruangan berperan sebagai asimtot datar; $18 - 25 = -7$ sehingga seluruh kurva turun $7$ satuan."
+      "explanation": "Suhu ruangan berperan sebagai garis pendekatan kurva datar; $18 - 25 = -7$ sehingga seluruh kurva turun $7$ satuan."
     },
     {
       "type": "mcma",
@@ -3293,7 +3293,7 @@ const EXPLICIT_QUIZZES_XII = {
           "right": "$y = -f(x)$"
         },
         {
-          "left": "Asimtot datar $f(x) = 2^x + k$",
+          "left": "garis pendekatan kurva datar $f(x) = 2^x + k$",
           "right": "$y = k$"
         },
         {
@@ -4100,21 +4100,21 @@ const EXPLICIT_QUIZZES_XII = {
             },
             {
               type: "pg",
-              stem: "Diketahui fungsi eksponensial $f(x) = 3^{2x - 1} + 2$. Jika grafik $f(x)$ dicerminkan terhadap sumbu-$X$, lalu digeser ke atas sejauh $5$ satuan, persamaan asimtot datar grafik akhirnya adalah...",
+              stem: "Diketahui fungsi eksponensial $f(x) = 3^{2x - 1} + 2$. Jika grafik $f(x)$ dicerminkan terhadap sumbu-$X$, lalu digeser ke atas sejauh $5$ satuan, persamaan garis pendekatan kurva datar grafik akhirnya adalah...",
               options: ["$y = 3$", "$y = -2$", "$y = 7$", "$y = 5$", "$y = -3$"],
               answer: 0,
-              explanation: "Asimtot datar awal $y = 2$. Dicerminkan terhadap sumbu-$X$ menjadi $y = -2$. Digeser ke atas $5$ satuan menjadi $y = -2 + 5 = 3$."
+              explanation: "garis pendekatan kurva datar awal $y = 2$. Dicerminkan terhadap sumbu-$X$ menjadi $y = -2$. Digeser ke atas $5$ satuan menjadi $y = -2 + 5 = 3$."
             },
             {
               type: "pgk",
               stem: "Suatu fungsi $f(x) = \\log_2(x - 1)$ mengalami dilatasi horizontal dengan faktor skala $\\frac{1}{3}$, kemudian digeser ke kanan sejauh $2$ satuan menghasilkan $g(x)$. Tentukan kebenaran setiap pernyataan berikut!",
               statements: [
                 "Persamaan fungsi bayangan yang terbentuk adalah $g(x) = \\log_2(3x - 7)$.",
-                "Persamaan asimtot tegak fungsi $g(x)$ adalah garis $x = \\frac{7}{3}$.",
+                "Persamaan garis pendekatan kurva tegak fungsi $g(x)$ adalah garis $x = \\frac{7}{3}$.",
                 "Grafik fungsi $g(x)$ memotong sumbu-$X$ di titik $\\left(\\frac{8}{3}, 0\\right)$."
               ],
               answers: [true, true, true],
-              explanation: "Dilatasi horizontal faktor $1/3$: $y = \\log_2(3x - 1)$. Geser kanan $2$: $g(x) = \\log_2(3(x - 2) - 1) = \\log_2(3x - 7)$. Asimtot tegak $3x - 7 = 0 \\Rightarrow x = 7/3$. Potong sumbu-$X$: $3x - 7 = 1 \\Rightarrow x = 8/3$."
+              explanation: "Dilatasi horizontal faktor $1/3$: $y = \\log_2(3x - 1)$. Geser kanan $2$: $g(x) = \\log_2(3(x - 2) - 1) = \\log_2(3x - 7)$. garis pendekatan kurva tegak $3x - 7 = 0 \\Rightarrow x = 7/3$. Potong sumbu-$X$: $3x - 7 = 1 \\Rightarrow x = 8/3$."
             },
             {
               type: "mcma",
@@ -4156,12 +4156,12 @@ const EXPLICIT_QUIZZES_XII = {
               type: "pgk",
               stem: "Perhatikan fungsi rasional $f(x) = \\frac{3x - 5}{x - 2}$ yang ditranslasikan oleh $T = \\binom{-2}{4}$ menghasilkan $g(x)$. Tentukan kebenaran pernyataan berikut!",
               statements: [
-                "Asimtot tegak fungsi $g(x)$ adalah $x = 0$ (sumbu-$Y$).",
-                "Asimtot datar fungsi $g(x)$ adalah $y = 7$.",
+                "garis pendekatan kurva tegak fungsi $g(x)$ adalah $x = 0$ (sumbu-$Y$).",
+                "garis pendekatan kurva datar fungsi $g(x)$ adalah $y = 7$.",
                 "Fungsi $g(x)$ memotong sumbu-$X$ di titik $\\left(-\\frac{1}{7}, 0\\right)$."
               ],
               answers: [true, true, true],
-              explanation: "Asimtot tegak $x = 2 - 2 = 0$; asimtot datar $y = 3 + 4 = 7$. Persamaan $g(x) = \\frac{3(x+2)-5}{(x+2)-2} + 4 = \\frac{3x+1}{x} + 4 = \\frac{7x+1}{x}$, potong sumbu-$X$ di $x = -1/7$."
+              explanation: "garis pendekatan kurva tegak $x = 2 - 2 = 0$; garis pendekatan kurva datar $y = 3 + 4 = 7$. Persamaan $g(x) = \\frac{3(x+2)-5}{(x+2)-2} + 4 = \\frac{3x+1}{x} + 4 = \\frac{7x+1}{x}$, potong sumbu-$X$ di $x = -1/7$."
             },
             {
               type: "pg",
@@ -4306,11 +4306,11 @@ const EXPLICIT_QUIZZES_XII = {
               stem: "Fungsi $f(x) = 2^{x + 1} - 4$ mengalami dilatasi vertikal dengan faktor skala $3$ menghasilkan $g(x)$. Tentukan kebenaran pernyataan berikut!",
               statements: [
                 "Persamaan fungsi $g(x)$ adalah $g(x) = 3 \\cdot 2^{x + 1} - 12$.",
-                "Asimtot datar grafik $g(x)$ adalah $y = -12$.",
+                "garis pendekatan kurva datar grafik $g(x)$ adalah $y = -12$.",
                 "Titik potong grafik $g(x)$ dengan sumbu-$X$ tetap di titik $(1, 0)$."
               ],
               answers: [true, true, true],
-              explanation: "$g(x) = 3(2^{x+1}-4) = 3\\cdot2^{x+1}-12$. Asimtot $y=-12$. Saat $x=1$, $g(1) = 3(4)-12 = 0$ (titik potong sumbu-$X$ selalu invarian pada dilatasi vertikal)."
+              explanation: "$g(x) = 3(2^{x+1}-4) = 3\\cdot2^{x+1}-12$. garis pendekatan kurva $y=-12$. Saat $x=1$, $g(1) = 3(4)-12 = 0$ (titik potong sumbu-$X$ selalu invarian pada dilatasi vertikal)."
             },
             {
               type: "mcma",
@@ -4337,9 +4337,9 @@ const EXPLICIT_QUIZZES_XII = {
               pairs: [
                 { left: "Bayangan titik $(3, -5)$ oleh refleksi terhadap garis $y = x$", right: "$(-5, 3)$" },
                 { left: "Banyak bilangan 3 angka berbeda dari $\\{2, 4, 6, 8\\}$", right: "$24$" },
-                { left: "Asimtot datar fungsi $f(x) = 5^x - 9$", right: "$y = -9$" }
+                { left: "garis pendekatan kurva datar fungsi $f(x) = 5^x - 9$", right: "$y = -9$" }
               ],
-              explanation: "Refleksi $y=x$ menukar koordinat; $4\\times3\\times2=24$; asimtot datar $y=-9$."
+              explanation: "Refleksi $y=x$ menukar koordinat; $4\\times3\\times2=24$; garis pendekatan kurva datar $y=-9$."
             },
             {
               type: "pg",
@@ -4629,7 +4629,7 @@ const EXPLICIT_QUIZZES_XII = {
               type: "matching",
               stem: "Pasangkan topik komprehensif Kelas XII berikut dengan hasil yang tepat!",
               pairs: [
-                { left: "Asimtot tegak fungsi $f(x) = \\log_5(2x - 8) + 3$", right: "$x = 4$" },
+                { left: "garis pendekatan kurva tegak fungsi $f(x) = \\log_5(2x - 8) + 3$", right: "$x = 4$" },
                 { left: "Banyak susunan huruf dari kata 'ALJABAR'", right: "$840$" },
                 { left: "Peluang muncul jumlah dadu 10 pada 2 dadu", right: "$\\frac{1}{12}$" }
               ],
@@ -5715,7 +5715,7 @@ const lkpdVars = getLkpdVariantProblems(m);
         }
         ctx.fillText("O(0,0)", cx + 4, cy + 13);
 
-        // Gambar Asimtot Datar untuk fungsi eksponensial
+        // Gambar garis pendekatan kurva Datar untuk fungsi eksponensial
         if (transformLabState.baseFunc === "exponential" && transformLabState.rotateDeg === 0) {
           const asymY = cy - transformLabState.k * scale;
           ctx.save();
