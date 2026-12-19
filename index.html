@@ -1670,6 +1670,336 @@
         }
       ];
 
+      const LKPD_XII = {
+  // BAB 1: TRANSFORMASI FUNGSI (PERTEMUAN 1 - 12)
+  1: {
+    a1: {
+      prompt: "Tentukan persamaan bayangan fungsi kuadrat $f(x) = x^2 + 4x - 5$ jika digeser ke bawah sejauh $3$ satuan!",
+      hint: "Translasi vertikal ke bawah sejauh $3$ satuan berarti $k = -3$, sehingga $g(x) = f(x) - 3$."
+    },
+    a2: {
+      prompt: "Diketahui grafik fungsi $g(x) = 3^x + c$ melalui titik $(2, 14)$. Jika grafik $g(x)$ digeser ke atas sejauh $6$ satuan menghasilkan $h(x)$, tentukan nilai $h(3)$!",
+      hint: "Cari nilai $c$ dengan mensubstitusikan titik $(2, 14)$ ke $g(x)$, lalu tambahkan $6$ untuk membentuk $h(x)$."
+    }
+  },
+  2: {
+    a1: {
+      prompt: "Tentukan persamaan bayangan garis $f(x) = 4x + 5$ setelah ditranslasikan sejauh $3$ satuan ke kiri!",
+      hint: "Geser ke kiri $3$ satuan berarti $h = -3$. Substitusikan $x \\to (x + 3)$ ke dalam $f(x)$."
+    },
+    a2: {
+      prompt: "Fungsi rasional $f(x) = \\frac{3x - 2}{x + 4}$ digeser ke kanan sejauh $5$ satuan. Tentukan persamaan asimtot tegak bayangannya!",
+      hint: "Tentukan asimtot tegak awal ($x + 4 = 0$), lalu geser ke kanan sejauh $5$ satuan ($+5$)."
+    }
+  },
+  3: {
+    a1: {
+      prompt: "Grafik $f(x) = x^2$ ditranslasikan oleh $T = \\binom{4}{-2}$. Tentukan persamaan bayangan dan koordinat titik puncaknya!",
+      hint: "Gunakan bentuk kanonik $g(x) = (x - h)^2 + k$ dengan $h = 4$ dan $k = -2$."
+    },
+    a2: {
+      prompt: "Parabola $y = x^2 + 6x + 5$ ditranslasikan oleh $T = \\binom{a}{b}$ sehingga bayangannya memiliki titik puncak di $(2, 3)$. Tentukan nilai $a - b$!",
+      hint: "Ubah ke bentuk kuadrat sempurna $y = (x + 3)^2 - 4$ untuk menemukan titik puncak awal, lalu hitung perpindahan $a$ dan $b$."
+    }
+  },
+  4: {
+    a1: {
+      prompt: "Tentukan bayangan fungsi eksponensial $f(x) = 2^{x + 3} - 4$ jika dicerminkan terhadap sumbu-$Y$!",
+      hint: "Refleksi terhadap sumbu-$Y$ mengubah $x$ menjadi $-x$, sehingga $g(x) = f(-x)$."
+    },
+    a2: {
+      prompt: "Diketahui $f(x) = x^3 + 2x^2 - 3x + 4$. Jika $g(x)$ adalah bayangan $f(x)$ oleh refleksi terhadap sumbu-$X$, tentukan nilai $g(2) - f(2)$!",
+      hint: "Ingat bahwa $g(x) = -f(x)$, sehingga $g(2) - f(2) = -2f(2)$."
+    }
+  },
+  5: {
+    a1: {
+      prompt: "Tentukan bayangan fungsi linear $f(x) = 4x + 8$ jika dicerminkan terhadap garis $y = x$!",
+      hint: "Tukar posisi variabel $x$ dan $y$, lalu nyatakan kembali dalam bentuk $y = \\dots$"
+    },
+    a2: {
+      prompt: "Grafik $f(x) = (x + 2)^2 - 3$ dicerminkan terhadap garis $x = 1$, lalu hasilnya dicerminkan terhadap garis $y = 2$. Tentukan koordinat titik puncak akhir!",
+      hint: "Gunakan rumus $x' = 2a - x$ untuk cermin $x = a$, lalu $y'' = 2b - y$ untuk cermin $y = b$."
+    }
+  },
+  6: {
+    a1: {
+      prompt: "Grafik $f(x) = x^2 - 9$ diregangkan secara vertikal dengan faktor skala $4$. Tentukan persamaan bayangan dan titik potong sumbu-$X$-nya!",
+      hint: "Kalikan seluruh fungsi dengan $a = 4$; periksa bahwa akar-akar $y = 0$ tetap sama."
+    },
+    a2: {
+      prompt: "Diketahui $f(x) = \\log_3(x + 2)$ diregangkan vertikal dengan faktor $k$ sehingga melalui titik $(7, 10)$. Tentukan nilai $k$!",
+      hint: "Substitusikan $x = 7$ dan $y = 10$ ke $g(x) = k \\log_3(x + 2)$."
+    }
+  },
+  7: {
+    a1: {
+      prompt: "Tentukan persamaan bayangan $f(x) = 3x^2 + 4x - 2$ jika dimampatkan secara horizontal dengan faktor skala $\\frac{1}{3}$!",
+      hint: "Faktor skala $\\frac{1}{3}$ berarti $b = 3$, sehingga substitusikan $x \\to 3x$."
+    },
+    a2: {
+      prompt: "Jika grafik $f(x) = \\sqrt{9 - x^2}$ mengalami peregangan horizontal dengan faktor skala $3$, tentukan domain baru dari fungsi bayangan $g(x)$!",
+      hint: "Gunakan $b = \\frac{1}{3}$ sehingga $g(x) = \\sqrt{9 - \\frac{1}{9}x^2}$, lalu selesaikan syarat di dalam akar $\\ge 0$."
+    }
+  },
+  8: {
+    a1: {
+      prompt: "Garis $y = -2x + 5$ dirotasikan sebesar $180^\\circ$ terhadap pusat $O(0,0)$. Tentukan persamaan bayangannya!",
+      hint: "Pada rotasi $180^\\circ$, substitusikan $x \\to -x$ dan $y \\to -y$."
+    },
+    a2: {
+      prompt: "Kurva $y = x^2 - 3$ dirotasikan sebesar $90^\\circ$ searah jarum jam ($-90^\\circ$ atau $+270^\\circ$) terhadap titik $O(0,0)$. Tentukan persamaan kurva bayangannya!",
+      hint: "Pada $R_{-90^\\circ}$: $(x', y') = (y, -x)$, sehingga $y = x'$ dan $x = -y'$."
+    }
+  },
+  9: {
+    a1: {
+      prompt: "Diketahui $f(x) = x^2$. Tentukan persamaan akhir setelah $f(x)$ diregangkan vertikal dengan faktor $3$, digeser ke kiri $2$ satuan, dan digeser ke atas $5$ satuan!",
+      hint: "Susun dalam bentuk $g(x) = 3f(x + 2) + 5$, lalu jabarkan."
+    },
+    a2: {
+      prompt: "Nyatakan urutan transformasi dari $f(x) = \\sqrt{x}$ menuju $g(x) = 2\\sqrt{-3x + 12} - 5$!",
+      hint: "Faktorkan bagian dalam akar terlebih dahulu: $-3x + 12 = -3(x - 4)$."
+    }
+  },
+  10: {
+    a1: {
+      prompt: "Tentukan persamaan asimtot datar dan titik potong sumbu-$Y$ dari $f(x) = 2 \\cdot 3^{x - 2} + 4$!",
+      hint: "Asimtot datar dibaca dari konstanta vertikal $k$, titik potong sumbu-$Y$ diperoleh saat $x = 0$."
+    },
+    a2: {
+      prompt: "Grafik $f(x) = \\log_2(x)$ dicerminkan terhadap sumbu-$Y$, kemudian digeser ke kanan $6$ satuan dan ke bawah $3$ satuan. Tentukan domain dan asimtot tegak bayangannya!",
+      hint: "Bentuk bayangannya adalah $g(x) = \\log_2(6 - x) - 3$. Selesaikan syarat numerus $> 0$."
+    }
+  },
+  11: {
+    a1: {
+      prompt: "Suatu grafik fungsi kuadrat hasil transformasi dari $y = x^2$ memiliki titik puncak di $(-1, 4)$ dan melalui titik $(2, -5)$. Tentukan persamaannya!",
+      hint: "Gunakan $y = a(x + 1)^2 + 4$, lalu substitusikan titik $(2, -5)$ untuk mencari $a$."
+    },
+    a2: {
+      prompt: "Suhu ruangan server mengikuti fungsi $T(t) = 22 + 40 \\cdot (0,75)^t$. Jika ruangan dipindahkan ke ruang pendingin bersuhu $16^\\circ\\text{C}$ dengan selisih awal yang sama, tuliskan model transformasi $T_{\\text{baru}}(t)$!",
+      hint: "Hitung pergeseran vertikal $k = 16 - 22 = -6$, lalu kurangkan $6$ dari $T(t)$."
+    }
+  },
+  12: {
+    a1: {
+      prompt: "Garis $y = 3x - 4$ ditranslasikan oleh $T = \\binom{-2}{3}$, kemudian dicerminkan terhadap sumbu-$Y$. Tentukan persamaan akhirnya!",
+      hint: "Lakukan translasi terlebih dahulu ($x \\to x + 2, y \\to y - 3$), baru ganti $x \\to -x$."
+    },
+    a2: {
+      prompt: "Diketahui $f(x) = x^2 + 4x + 7$. Jika $g(x) = -f(x - 2) + 5$, tentukan nilai maksimum dari fungsi $g(x)$!",
+      hint: "Ubah $f(x)$ ke bentuk $(x + 2)^2 + 3$ untuk menemukan titik balik awalnya."
+    }
+  },
+
+  // BAB 2: KAIDAH PENCACAHAN & FAKTORIAL (PERTEMUAN 13 - 20)
+  13: {
+    a1: {
+      prompt: "Di perpustakaan madrasah tersedia $5$ buku Sirah dan $6$ buku Akhlak. Jika santri hanya boleh meminjam $1$ buku, berapa banyak pilihannya? Bagaimana jika meminjam $1$ Sirah dan $1$ Akhlak?",
+      hint: "Gunakan aturan penjumlahan untuk kata 'ATAU' dan aturan perkalian untuk kata 'DAN'."
+    },
+    a2: {
+      prompt: "Dari Kota X ke Kota Y ada $4$ jalur bus, dari Kota Y ke Kota Z ada $5$ jalur kereta. Jika seseorang berangkat dari X ke Z melalui Y lalu kembali dari Z ke X melalui Y tanpa melewati jalur yang sama saat pergi, berapa banyak rute pulang-pergi?",
+      hint: "Kalikan banyak rute pergi dengan banyak rute pulang yang sudah dikurangi $1$ jalur pada masing-masing segmen."
+    }
+  },
+  14: {
+    a1: {
+      prompt: "Dua buah koin dan sebuah dadu bersisi $6$ dilempar bersama. Tentukan banyak seluruh kombinasi hasil yang muncul!",
+      hint: "Kalikan banyak sisi pada masing-masing benda: $2 \\times 2 \\times 6$."
+    },
+    a2: {
+      prompt: "Dua santri (Ali dan Umar) bermain tenis meja. Pemenang adalah yang lebih dulu menang $2$ set (tidak ada seri). Buatlah analisis banyak cabang pertandingan minimal dan maksimal menggunakan diagram pohon!",
+      hint: "Cabang berhenti saat salah satu pemain sudah meraih total $2$ kemenangan (minimal 2 set, maksimal 3 set)."
+    }
+  },
+  15: {
+    a1: {
+      prompt: "Dari angka-angka $1, 2, 3, 4, 5, 6, 7$ akan disusun bilangan ratusan dengan angka berbeda. Berapa banyak bilangan yang terbentuk?",
+      hint: "Isi 3 slot (ratusan, puluhan, satuan) tanpa pengulangan: $7 \\times 6 \\times 5$."
+    },
+    a2: {
+      prompt: "Dari angka $0, 1, 2, 3, 4, 5, 6$ akan disusun bilangan genap terdiri atas $3$ angka berbeda. Berapa banyak bilangan yang dapat dibuat?",
+      hint: "Pecah menjadi dua kasus: Kasus 1 (satuan $= 0$) dan Kasus 2 (satuan $= 2, 4, 6$)."
+    }
+  },
+  16: {
+    a1: {
+      prompt: "Berapa banyak kode loker $3$ digit yang dapat dibuat dari angka $0$ sampai $9$ jika angka boleh berulang dan digit pertama tidak boleh $0$?",
+      hint: "Digit ke-1 memiliki $9$ pilihan, sedangkan digit ke-2 dan ke-3 masing-masing $10$ pilihan."
+    },
+    a2: {
+      prompt: "Dari angka $1, 2, 3, 4, 5, 6$ disusun bilangan $3$ angka yang nilainya lebih dari $520$ dan tidak ada angka berulang. Tentukan banyaknya!",
+      hint: "Bagi kasus: ratusan $= 5$ (puluhan $\\ge 2$) dan ratusan $= 6$ (puluhan bebas sisa)."
+    }
+  },
+  17: {
+    a1: {
+      prompt: "Hitunglah nilai dari $\\frac{10!}{7! \\cdot 3!}$!",
+      hint: "Uraikan $10! = 10 \\times 9 \\times 8 \\times 7!$ lalu sederhanakan dengan $7!$."
+    },
+    a2: {
+      prompt: "Tentukan nilai bilangan asli $n$ yang memenuhi persamaan $\\frac{(n + 1)!}{(n - 2)!} = 60$!",
+      hint: "Cari tiga bilangan berurutan yang hasil kalinya $60$."
+    }
+  },
+  18: {
+    a1: {
+      prompt: "Sederhanakan bentuk aljabar $\\frac{(3n + 1)!}{(3n - 1)!}$!",
+      hint: "Uraikan pembilang menjadi $(3n + 1)(3n)(3n - 1)!$."
+    },
+    a2: {
+      prompt: "Tentukan nilai $n$ jika $\\frac{1}{(n - 1)!} + \\frac{1}{n!} = \\frac{16}{(n + 1)!}$!",
+      hint: "Kalikan kedua ruas dengan $(n + 1)!$ hingga membentuk persamaan kuadrat $(n + 1)^2 = 16$."
+    }
+  },
+  19: {
+    a1: {
+      prompt: "Sebuah kartu anggota memiliki kode $2$ huruf vokal berbeda diikuti $2$ angka berbeda dari $1$–$6$. Berapa banyak kode kartu yang dapat dibuat?",
+      hint: "Huruf vokal (5 pilihan): $5 \\times 4$. Angka (6 pilihan): $6 \\times 5$."
+    },
+    a2: {
+      prompt: "Berapa banyak bilangan bulat positif kurang dari $1.000$ yang memuat tepat satu angka $5$?",
+      hint: "Bagi menjadi bilangan 1 digit, 2 digit, dan 3 digit, lalu periksa posisi angka $5$ di tiap digit."
+    }
+  },
+  20: {
+    a1: {
+      prompt: "Hitung nilai $\\frac{9!}{6! \\cdot 2!} - 3!$.",
+      hint: "Sederhanakan $\\frac{9 \\times 8 \\times 7}{2}$ lalu kurangkan dengan $6$."
+    },
+    a2: {
+      prompt: "Banyak fungsi injektif (satu-satu) yang dapat dibentuk dari himpunan $A = \\{p, q, r\\}$ ke himpunan $B = \\{1, 2, 3, 4, 5, 6\\}$ adalah...",
+      hint: "Setiap anggota $A$ harus dipetakan ke anggota $B$ yang berbeda: $6 \\times 5 \\times 4$."
+    }
+  },
+
+  // BAB 3: PERMUTASI DAN KOMBINASI (PERTEMUAN 21 - 26)
+  21: {
+    a1: {
+      prompt: "Dari $9$ calon pengurus Rohis akan dipilih Ketua, Wakil, dan Sekretaris. Berapa banyak susunan pengurus yang mungkin?",
+      hint: "Gunakan permutasi $P(9, 3) = 9 \\times 8 \\times 7$."
+    },
+    a2: {
+      prompt: "Delapan santri duduk berjajar pada $8$ kursi. Jika $3$ santri tertentu harus selalu duduk berdampingan, berapa banyak formasi duduk yang mungkin?",
+      hint: "Ikat $3$ santri menjadi $1$ blok (total $6$ objek), lalu kalikan dengan permutasi internal blok ($3!$)."
+    }
+  },
+  22: {
+    a1: {
+      prompt: "Berapa banyak susunan huruf berbeda yang dapat dibentuk dari kata 'STATISTIKA'?",
+      hint: "Hitung total huruf $n = 10$ dan bagi dengan faktorial huruf kembar: S(2), T(3), A(2), I(2)."
+    },
+    a2: {
+      prompt: "Sebuah drone bergerak pada petak koordinat dari titik $(0,0)$ menuju titik $(4,3)$ hanya dengan langkah ke kanan ($K$) atau ke atas ($A$). Berapa banyak lintasan terpendek yang dapat dilalui?",
+      hint: "Total $7$ langkah dengan $4$ langkah $K$ dan $3$ langkah $A$: $\\frac{7!}{4! \\cdot 3!}$."
+    }
+  },
+  23: {
+    a1: {
+      prompt: "Tujuh orang guru duduk mengelilingi meja bundar untuk rapat kurikulum. Berapa banyak posisi duduk melingkar yang berbeda?",
+      hint: "Gunakan rumus permutasi siklis $(n - 1)! = (7 - 1)!$."
+    },
+    a2: {
+      prompt: "Tujuh orang termasuk Ketua dan Bendahara duduk melingkar. Jika Ketua dan Bendahara TIDAK boleh duduk berdampingan, berapa banyak formasi duduknya?",
+      hint: "Kurangkan total siklis bebas ($6!$) dengan formasi berdampingan ($5! \\times 2!$)."
+    }
+  },
+  24: {
+    a1: {
+      prompt: "Dari $12$ santri berprestasi akan dipilih $3$ santri sebagai delegasi lomba karya tulis. Berapa banyak cara pemilihan delegasi?",
+      hint: "Tanpa urutan, gunakan kombinasi $C(12, 3)$."
+    },
+    a2: {
+      prompt: "Dalam sebuah seminar terdapat $15$ peserta yang saling berjabat tangan satu sama lain tepat satu kali. Berapa banyak jabat tangan yang terjadi?",
+      hint: "Setiap jabat tangan melibatkan $2$ orang: $C(15, 2)$."
+    }
+  },
+  25: {
+    a1: {
+      prompt: "Dari $7$ santri putra dan $5$ santri putri akan dibentuk panitia beranggotakan $5$ orang yang terdiri atas $3$ putra dan $2$ putri. Berapa banyak susunan panitia?",
+      hint: "Kalikan kombinasi putra dan putri: $C(7, 3) \\times C(5, 2)$."
+    },
+    a2: {
+      prompt: "Sebuah kotak berisi $6$ bola biru dan $3$ bola hijau. Diambil $3$ bola sekaligus. Berapa banyak cara pengambilan jika terambil PALING SEDIKIT $2$ bola biru?",
+      hint: "Jumlahkan Kasus 1 (2 biru, 1 hijau) dan Kasus 2 (3 biru, 0 hijau)."
+    }
+  },
+  26: {
+    a1: {
+      prompt: "Dalam ujian terdapat $12$ soal dan siswa wajib mengerjakan $8$ soal dengan syarat nomor $1$ sampai $4$ wajib dikerjakan. Berapa banyak pilihan soal?",
+      hint: "Sisa yang harus dipilih adalah $4$ soal dari $8$ soal tersisa: $C(8, 4)$."
+    },
+    a2: {
+      prompt: "Tentukan koefisien suku yang memuat $x^3$ pada penjabaran $(2x + 1)^5$!",
+      hint: "Gunakan suku umum $\\binom{5}{r} (2x)^{5-r} (1)^r$ dengan $5 - r = 3 \\Rightarrow r = 2$."
+    }
+  },
+
+  // BAB 4: PELUANG KEJADIAN (PERTEMUAN 27 - 32)
+  27: {
+    a1: {
+      prompt: "Dua buah dadu dilambungkan bersama satu kali. Tentukan peluang munculnya mata dadu berjumlah $8$!",
+      hint: "Daftar pasangan berjumlah $8$: $\\{(2,6), (3,5), (4,4), (5,3), (6,2)\\}$, lalu bagi $n(S) = 36$."
+    },
+    a2: {
+      prompt: "Tiga keping uang logam dilempar bersama sebanyak $240$ kali. Tentukan frekuensi harapan munculnya PALING SEDIKIT $1$ sisi angka!",
+      hint: "Gunakan komplemen $P(\\text{min 1 A}) = 1 - P(\\text{GGG}) = 1 - \\frac{1}{8}$, lalu kalikan $240$."
+    }
+  },
+  28: {
+    a1: {
+      prompt: "Dari seperangkat kartu bridge ($52$ kartu) diambil $1$ kartu secara acak. Tentukan peluang terambil kartu King atau kartu berwarna hitam!",
+      hint: "Gunakan $P(K \\cup H) = P(K) + P(H) - P(K \\cap H)$ dengan $2$ kartu King hitam."
+    },
+    a2: {
+      prompt: "Sebuah bilangan dipilih acak dari bilangan bulat $1$ sampai $120$. Tentukan peluang terpilih bilangan yang habis dibagi $3$ atau habis dibagi $5$!",
+      hint: "Hitung kelipatan $3$, kelipatan $5$, lalu kurangkan kelipatan $\\text{KPK}(3,5) = 15$."
+    }
+  },
+  29: {
+    a1: {
+      prompt: "Kotak I berisi $3$ bola merah dan $5$ bola biru. Kotak II berisi $4$ bola merah dan $6$ bola putih. Dari masing-masing kotak diambil $1$ bola. Tentukan peluang terambil keduanya bola merah!",
+      hint: "Saling bebas: kalikan $P(M_1) = \\frac{3}{8}$ dengan $P(M_2) = \\frac{4}{10}$."
+    },
+    a2: {
+      prompt: "Peluang Hasan lulus seleksi adalah $0,90$ dan peluang Husain lulus adalah $0,75$. Tentukan peluang HANYA SATU di antara mereka yang lulus!",
+      hint: "Jumlahkan $(0,90 \\times 0,25) + (0,10 \\times 0,75)$."
+    }
+  },
+  30: {
+    a1: {
+      prompt: "Dalam kotak terdapat $6$ kelereng merah dan $4$ kelereng putih. Diambil $2$ kelereng satu per satu TANPA pengembalian. Tentukan peluang keduanya merah!",
+      hint: "Pengambilan pertama $\\frac{6}{10}$, pengambilan kedua $\\frac{5}{9}$."
+    },
+    a2: {
+      prompt: "Sebuah dadu dilempar satu kali. Diketahui mata dadu yang muncul adalah bilangan genap. Tentukan peluang mata dadu yang muncul tersebut adalah bilangan prima!",
+      hint: "Syarat $B$ (genap) $= \\{2, 4, 6\\}$; irisan prima dan genap hanya $\\{2\\}$."
+    }
+  },
+  31: {
+    a1: {
+      prompt: "Dari $6$ buku sains dan $4$ buku sastra diambil $3$ buku sekaligus secara acak. Tentukan peluang terambil $2$ buku sains dan $1$ buku sastra!",
+      hint: "Hitung $\\frac{C(6, 2) \\times C(4, 1)}{C(10, 3)}$."
+    },
+    a2: {
+      prompt: "Lima santri termasuk Zaid dan Amr duduk berjajar acak di sebuah bangku panjang. Tentukan peluang Zaid dan Amr duduk berdampingan!",
+      hint: "Hitung $n(S) = 5!$ dan $n(A) = 4! \\times 2!$."
+    }
+  },
+  32: {
+    a1: {
+      prompt: "Jika $P(A) = 0,3$, $P(B) = 0,6$, dan $A, B$ saling bebas, tentukan $P(A \\cup B)$!",
+      hint: "Cari $P(A \\cap B) = 0,3 \\times 0,6$, lalu gunakan rumus $P(A) + P(B) - P(A \\cap B)$."
+    },
+    a2: {
+      prompt: "Tiga bilangan berbeda dipilih acak dari $\\{1, 2, 3, 4, 5, 6, 7\\}$. Tentukan peluang jumlah ketiga bilangan tersebut ganjil!",
+      hint: "$n(S) = C(7, 3) = 35$. Jumlah ganjil terjadi jika (3 ganjil) atau (1 ganjil, 2 genap)."
+    }
+  }
+};
+
       // =========================================================================
 // BANK SOAL KUIS LENGKAP 32 PERTEMUAN x 4 SOAL = 128 SOAL (STANDAR TKA)
 // Ganti seluruh objek EXPLICIT_QUIZZES_XII di index (1).html dengan kode ini
@@ -4855,26 +5185,16 @@ function exitFullscreen() {
       }
 
 function getLkpdVariantProblems(m) {
-  // Jika setiap pertemuan m memiliki m.lkpdProblems, gunakan itu dulu
-  if (m.lkpdProblems && m.lkpdProblems.length >= 2) {
-    return m.lkpdProblems;
+  const data = (typeof LKPD_XII !== "undefined" && LKPD_XII[m.id]) ? LKPD_XII[m.id] : null;
+  if (data) {
+    return [
+      { label: "Soal 1 (Konsep Dasar)", prompt: data.a1.prompt, hint: data.a1.hint },
+      { label: "Soal 2 (HOTS Standar TKA)", prompt: data.a2.prompt, hint: data.a2.hint }
+    ];
   }
-
-  // Fallback otomatis: buat 2 soal berbeda dari Bahan Ajar berdasarkan id/judul pertemuan
-  const shift = (m.id % 5) + 2; // menghasilkan angka 2..6 yang berbeda per pertemuan
-  const k = (m.id % 4) + 1;     // menghasilkan angka 1..4
-
   return [
-    {
-      label: "Soal 1",
-      prompt: `Tentukan bayangan/hasil dari bentuk ${m.title} dengan parameter pergeseran $h = ${shift}$ dan $k = ${k}$ (gunakan titik uji atau fungsi berbeda dari contoh Bahan Ajar).`,
-      hint: `Substitusikan $h = ${shift}$ dan $k = ${k}$ menggunakan langkah penyelesaian yang sama seperti pada Bahan Ajar.`
-    },
-    {
-      label: "Soal 2",
-      prompt: `Diberikan permasalahan kontekstual baru yang sejenis dengan ${m.title} dengan nilai skala $a = ${k + 1}$ dan konstanta $c = ${shift + 1}$. Selesaikan dan tuliskan kesimpulannya secara lengkap!`,
-      hint: `Ikuti struktur langkah pada contoh kedua di Bahan Ajar, lalu periksa kembali tanda positif/negatifnya.`
-    }
+    { label: "Soal 1", prompt: `Kerjakan soal latihan dasar materi ${m.title}.`, hint: "Ikuti langkah contoh 1 pada Bahan Ajar." },
+    { label: "Soal 2", prompt: `Kerjakan soal penalaran HOTS materi ${m.title}.`, hint: "Ikuti langkah contoh 2 pada Bahan Ajar." }
   ];
 }
       
@@ -5160,17 +5480,17 @@ const lkpdVars = getLkpdVariantProblems(m);
   </div>
 </div>
 
-            <!-- 2. Aktivitas 1: Pemahaman Konsep Dasar -->
-            <div class="lkpd-section">
-              <h4>2. Aktivitas 1 — Pemahaman Konsep Dasar</h4>
-<p class="text-xs sm:text-sm font-bold text-slate-800 mt-3 mb-1">Kesimpulan & Penyelesaian Dasar (${lkpdVars[0].label}):</p>
-<p class="text-[11px] text-slate-500 italic mb-2">Petunjuk: ${lkpdVars[0].hint}</p>
-              <textarea class="lkpd-textarea" rows="3"
-                oninput="window.saveLkpdField(${m.id}, 'ans1', this.value)"
-                placeholder="Tuliskan kesimpulan rumus dan jawaban Aktivitas 1...">${cachedEdits[`lkpd_xii_p${m.id}_ans1`] || ""}</textarea>
-            </div>
+            <!-- Aktivitas 1: Pemahaman Konsep Dasar -->
+<div class="lkpd-section">
+  <h4>2. Aktivitas 1 — Pemahaman Konsep Dasar</h4>
+  <p class="text-xs sm:text-sm font-semibold text-slate-900 mb-1">${lkpdVars[0].label}: ${lkpdVars[0].prompt}</p>
+  <p class="text-[11px] text-slate-500 italic mb-2">Petunjuk: ${lkpdVars[0].hint}</p>
+  <textarea class="lkpd-textarea" rows="3"
+    oninput="window.saveLkpdField(${m.id}, 'ans1', this.value)"
+    placeholder="Tuliskan kesimpulan rumus dan jawaban Aktivitas 1...">${cachedEdits[`lkpd_xii_p${m.id}_ans1`] || ""}</textarea>
+</div>
 
-            <!-- 3. Aktivitas 2: Tantangan HOTS Standar TKA -->
+            <!-- Aktivitas 2: Tantangan HOTS Standar TKA -->
             <div class="lkpd-section">
               <h4>3. Aktivitas 2 — Tantangan HOTS (Standar TKA)</h4>
               <p class="text-xs sm:text-sm font-semibold text-slate-900 mb-1">${lkpdVars[1].label}: ${lkpdVars[1].prompt}</p>
@@ -5193,9 +5513,9 @@ const lkpdVars = getLkpdVariantProblems(m);
               </div>
             </div>
 
-            <!-- 4. Cek Miskonsepsi & Refleksi Mandiri -->
+            <!-- Refleksi -->
             <div class="lkpd-section" style="margin-bottom:0;">
-              <h4>4. Cek Miskonsepsi & Refleksi Mandiri</h4>
+              <h4>4. Refleksi</h4>
               <textarea class="lkpd-textarea" rows="2"
                 oninput="window.saveLkpdField(${m.id}, 'refleksi', this.value)"
                 placeholder="Bagian mana yang paling sering membuat saya salah hitung atau tertukar?">${cachedEdits[`lkpd_xii_p${m.id}_refleksi`] || ""}</textarea>
@@ -5212,49 +5532,6 @@ const lkpdVars = getLkpdVariantProblems(m);
         await dbPut("edits", { key, value });
       }
 
-      window.applyTransformPreset = function(h, k, a, b) {
-  // 1. Simpan preset ke state Laboratorium Virtual
-  transformLabState.h = h;
-  transformLabState.k = k;
-  transformLabState.a = Math.abs(a);
-  transformLabState.b = Math.abs(b);
-  transformLabState.reflectX = a < 0;
-  transformLabState.reflectY = b < 0;
-  transformLabState.rotateDeg = 0;
-
-  // 2. Pastikan pindah ke sub-tab Bahan Ajar (tempat Lab Virtual berada)
-  if (state.docSubTab !== "bahan") {
-    switchDocSubTab("bahan");
-  }
-
-  // 3. Tunggu DOM Lab selesai dirender, lalu sinkronkan UI & scroll ke canvas
-  setTimeout(() => {
-    const elH = document.getElementById("lab-h");
-    const elK = document.getElementById("lab-k");
-    const elA = document.getElementById("lab-a");
-    const elB = document.getElementById("lab-b");
-    const elRefX = document.getElementById("lab-ref-x");
-    const elRefY = document.getElementById("lab-ref-y");
-    const elRot = document.getElementById("lab-rot");
-
-    if (elH) elH.value = transformLabState.h;
-    if (elK) elK.value = transformLabState.k;
-    if (elA) elA.value = transformLabState.a;
-    if (elB) elB.value = transformLabState.b;
-    if (elRefX) elRefX.checked = transformLabState.reflectX;
-    if (elRefY) elRefY.checked = transformLabState.reflectY;
-    if (elRot) elRot.value = "0";
-
-    if (typeof updateTransformLab === "function") updateTransformLab();
-
-    const canvas = document.getElementById("transform-lab-canvas");
-    if (canvas) {
-      canvas.scrollIntoView({ behavior: "smooth", block: "center" });
-    } else {
-      showToast("Laboratorium Virtual hanya tersedia pada Bab 1 (Pertemuan 1–12).", "ℹ️");
-    }
-  }, 100);
-};
       function getDocStorageKey() {
         if (state.docSubTab === "promes") return `doc_promes_${state.semester}`;
         return `doc_${state.docSubTab}_p${state.meetingId}`;
