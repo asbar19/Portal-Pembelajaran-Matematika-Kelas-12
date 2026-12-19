@@ -5160,79 +5160,17 @@ const lkpdVars = getLkpdVariantProblems(m);
   </div>
 </div>
 
-            <!-- 2. Pemantik & Tadabbur Nilai -->
+            <!-- 2. Aktivitas 1: Pemahaman Konsep Dasar -->
             <div class="lkpd-section">
-              <h4>1. Pemantik & Tadabbur Nilai</h4>
-              <p class="text-xs sm:text-sm text-slate-700 mb-2">
-                Pahami rumus inti <strong>${m.formula}</strong> pada topik <em>${m.title}</em>. Dalam kehidupan, perubahan posisi (<em>hijrah/translasi</em>) tidak mengubah jati diri. Tuliskan dugaan awalmu tentang pengaruh perubahan parameter pada grafik/masalah ini:
-              </p>
-              <textarea class="lkpd-textarea" rows="2"
-                oninput="window.saveLkpdField(${m.id}, 'pemantik', this.value)"
-                placeholder="Dugaan awal saya...">${cachedEdits[`lkpd_xii_p${m.id}_pemantik`] || ""}</textarea>
-            </div>
-
-            <!-- 3. Aktivitas 1: Eksplorasi Lab Virtual / Konsep -->
-            <div class="lkpd-section">
-              <h4>2. Aktivitas 1 — Eksplorasi Lab Virtual & Konsep</h4>
+              <h4>2. Aktivitas 1 — Pemahaman Konsep Dasar</h4>
 <p class="text-xs sm:text-sm font-bold text-slate-800 mt-3 mb-1">Kesimpulan & Penyelesaian Dasar (${lkpdVars[0].label}):</p>
 <p class="text-[11px] text-slate-500 italic mb-2">Petunjuk: ${lkpdVars[0].hint}</p>
-                Gunakan <strong>Laboratorium Virtual Transformasi Fungsi</strong>, atur slider sesuai tabel, lalu catat perubahannya:
-              </p>
-              <table class="lkpd-table">
-                <thead>
-                  <tr>
-                    <th>Percobaan</th>
-                    <th>Pengaturan Slider</th>
-                    <th>Arah Pergeseran / Perubahan Bentuk</th>
-                    <th class="no-print">Aksi</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><strong>A</strong></td>
-                    <td><code>h = 3, k = 0, a = 1, b = 1</code></td>
-                    <td>
-                      <input type="text" class="lkpd-input" value="${v('expA')}"
-                        oninput="window.saveLkpdField(${m.id}, 'expA', this.value)"
-                        placeholder="Contoh: geser ke kanan 3 satuan" />
-                    </td>
-                    <td class="no-print">
-                      <button type="button" class="btn-sim-jump" onclick="applyTransformPreset(3, 0, 1, 1)">Uji di Lab</button>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td><strong>B</strong></td>
-                    <td><code>h = -2, k = 4, a = 1, b = 1</code></td>
-                    <td>
-                      <input type="text" class="lkpd-input" value="${v('expB')}"
-                        oninput="window.saveLkpdField(${m.id}, 'expB', this.value)"
-                        placeholder="Catat perubahan posisi puncak/asimtot" />
-                    </td>
-                    <td class="no-print">
-                      <button type="button" class="btn-sim-jump" onclick="applyTransformPreset(-2, 4, 1, 1)">Uji di Lab</button>
-                    </td>
-                  </tr>
-                  <tr>
-                    <td><strong>C</strong></td>
-                    <td><code>h = 0, k = 0, a = -1, b = 1</code></td>
-                    <td>
-                      <input type="text" class="lkpd-input" value="${v('expC')}"
-                        oninput="window.saveLkpdField(${m.id}, 'expC', this.value)"
-                        placeholder="Apa yang terjadi terhadap sumbu-X?" />
-                    </td>
-                    <td class="no-print">
-                      <button type="button" class="btn-sim-jump" onclick="applyTransformPreset(0, 0, -1, 1)">Uji di Lab</button>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-              <p class="text-xs sm:text-sm font-bold text-slate-800 mt-3 mb-1">Kesimpulan & Penyelesaian Dasar (${m.exampleBasic.q}):</p>
               <textarea class="lkpd-textarea" rows="3"
                 oninput="window.saveLkpdField(${m.id}, 'ans1', this.value)"
                 placeholder="Tuliskan kesimpulan rumus dan jawaban Aktivitas 1...">${cachedEdits[`lkpd_xii_p${m.id}_ans1`] || ""}</textarea>
             </div>
 
-            <!-- 4. Aktivitas 2: Tantangan HOTS Standar TKA -->
+            <!-- 3. Aktivitas 2: Tantangan HOTS Standar TKA -->
             <div class="lkpd-section">
               <h4>3. Aktivitas 2 — Tantangan HOTS (Standar TKA)</h4>
               <p class="text-xs sm:text-sm font-semibold text-slate-900 mb-1">${lkpdVars[1].label}: ${lkpdVars[1].prompt}</p>
@@ -5255,7 +5193,7 @@ const lkpdVars = getLkpdVariantProblems(m);
               </div>
             </div>
 
-            <!-- 5. Cek Miskonsepsi & Refleksi Mandiri -->
+            <!-- 4. Cek Miskonsepsi & Refleksi Mandiri -->
             <div class="lkpd-section" style="margin-bottom:0;">
               <h4>4. Cek Miskonsepsi & Refleksi Mandiri</h4>
               <textarea class="lkpd-textarea" rows="2"
