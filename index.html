@@ -5243,22 +5243,22 @@ function exitFullscreen() {
       }
 
       window.applyTransformPreset = function(h, k, a, b) {
-        const setSlider = (id, val) => {
-          const el = document.getElementById(id);
-          if (el) {
-            el.value = val;
-            el.dispatchEvent(new Event('input'));
-          }
-        };
+  const setSlider = (id, val) => {
+    const el = document.getElementById(id);
+    if (el) {
+      el.value = val;
+      el.dispatchEvent(new Event('input'));
+    }
+  };
 
-        setSlider('slider-h', h);
-        setSlider('slider-k', k);
-        setSlider('slider-a', a);
-        setSlider('slider-b', b);
+  setSlider('lab-h', h);
+  setSlider('lab-k', k);
+  setSlider('lab-a', a);
+  setSlider('lab-b', b);
 
-        const canvas = document.getElementById('transform-lab-canvas');
-        if (canvas) canvas.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      };
+  const canvas = document.getElementById('transform-lab-canvas');
+  if (canvas) canvas.scrollIntoView({ behavior: 'smooth', block: 'center' });
+};
 
       function getDocStorageKey() {
         if (state.docSubTab === "promes") return `doc_promes_${state.semester}`;
