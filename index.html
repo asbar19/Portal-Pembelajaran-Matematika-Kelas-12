@@ -5100,7 +5100,7 @@ function exitFullscreen() {
         }
         
         // Sub-tab: LKPD Digital & Cetak (Auto-save ke IndexedDB)
-        const v = (field) => (cachedEdits[`lkpd_xii_p${m.id}_${field}`] || "").replace(/"/g, """);
+        const v = (field) => (cachedEdits[`lkpd_xii_p${m.id}_${field}`] || "").replace(/"/g, "&quot;");
         const chk = (field) => cachedEdits[`lkpd_xii_p${m.id}_${field}`] ? "checked" : "";
 
         return `
