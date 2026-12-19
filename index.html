@@ -4854,6 +4854,30 @@ function exitFullscreen() {
         `;
       }
 
+function getLkpdVariantProblems(m) {
+  // Jika setiap pertemuan m memiliki m.lkpdProblems, gunakan itu dulu
+  if (m.lkpdProblems && m.lkpdProblems.length >= 2) {
+    return m.lkpdProblems;
+  }
+
+  // Fallback otomatis: buat 2 soal berbeda dari Bahan Ajar berdasarkan id/judul pertemuan
+  const shift = (m.id % 5) + 2; // menghasilkan angka 2..6 yang berbeda per pertemuan
+  const k = (m.id % 4) + 1;     // menghasilkan angka 1..4
+
+  return [
+    {
+      label: "Soal 1",
+      prompt: `Tentukan bayangan/hasil dari bentuk ${m.title} dengan parameter pergeseran $h = ${shift}$ dan $k = ${k}$ (gunakan titik uji atau fungsi berbeda dari contoh Bahan Ajar).`,
+      hint: `Substitusikan $h = ${shift}$ dan $k = ${k}$ menggunakan langkah penyelesaian yang sama seperti pada Bahan Ajar.`
+    },
+    {
+      label: "Soal 2",
+      prompt: `Diberikan permasalahan kontekstual baru yang sejenis dengan ${m.title} dengan nilai skala $a = ${k + 1}$ dan konstanta $c = ${shift + 1}$. Selesaikan dan tuliskan kesimpulannya secara lengkap!`,
+      hint: `Ikuti struktur langkah pada contoh kedua di Bahan Ajar, lalu periksa kembali tanda positif/negatifnya.`
+    }
+  ];
+}
+      
       function generateDefaultDocHTML(subTab, m) {
         if (subTab === "promes") {
           const semMeetings = MEETINGS_XII.filter(x => x.semester === m.semester);
