@@ -7006,6 +7006,37 @@ const record = {
         generateA4PdfViaVisibleOverlay(currentPreviewHTML, currentPreviewFilename);
       }
 
+function syncLkpdInputsToClone(sourceEl, cloneEl) {
+  const srcInputs = sourceEl.querySelectorAll('input[type="text"]');
+  const cloneInputs = cloneEl.querySelectorAll('input[type="text"]');
+  srcInputs.forEach((src, i) => {
+    const val = src.value || '\u00A0';
+    const box = document.createElement('div');
+    box.style.cssText = 'border:1px solid #cbd5e1; background:#ffffff; padding:6px 10px; border-radius:4px; font-weight:600; min-height:20px; color:#0f172a;';
+    box.textContent = val;
+    cloneInputs[i].replaceWith(box);
+  });
+
+  const srcAreas = sourceEl.querySelectorAll('textarea');
+  const cloneAreas = cloneEl.querySelectorAll('textarea');
+  srcAreas.forEach((src, i) => {
+    const val = src.value || '\u00A0';
+    const box = document.createElement('div');
+    box.style.cssText = 'border:1px solid #cbd5e1; background:#ffffff; padding:8px 10px; border-radius:6px; min-height:60px; white-space:pre-wrap; word-break:break-word; color:#0f172a;';
+    box.textContent = val;
+    cloneAreas[i].replaceWith(box);
+  });
+
+  const srcChecks = sourceEl.querySelectorAll('input[type="checkbox"]');
+  const cloneChecks = cloneEl.querySelectorAll('input[type="checkbox"]');
+  srcChecks.forEach((src, i) => {
+    const mark = document.createElement('span');
+    mark.style.cssText = 'display:inline-block; width:14px; font-weight:bold; margin-right:6px;';
+    mark.textContent = src.checked ? '☑' : '☐';
+    cloneChecks[i].replaceWith(mark);
+  });
+}
+      
       function exportCurrentDocPDF() {
         const container = document.getElementById("perangkat-doc-container");
         if (!container) return;
