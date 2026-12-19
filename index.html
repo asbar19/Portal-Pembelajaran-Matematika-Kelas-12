@@ -5484,7 +5484,6 @@ const lkpdVars = getLkpdVariantProblems(m);
 <div class="lkpd-section">
   <h4>Aktivitas 1 — Pemahaman Konsep Dasar</h4>
   <p class="text-xs sm:text-sm font-semibold text-slate-900 mb-1">${lkpdVars[0].label}: ${lkpdVars[0].prompt}</p>
-  <p class="text-[11px] text-slate-500 italic mb-2">Petunjuk: ${lkpdVars[0].hint}</p>
   <textarea class="lkpd-textarea" rows="3"
     oninput="window.saveLkpdField(${m.id}, 'ans1', this.value)"
     placeholder="Tuliskan kesimpulan rumus dan jawaban Aktivitas 1...">${cachedEdits[`lkpd_xii_p${m.id}_ans1`] || ""}</textarea>
@@ -5494,19 +5493,9 @@ const lkpdVars = getLkpdVariantProblems(m);
             <div class="lkpd-section">
               <h4>Aktivitas 2 — Tantangan HOTS (Standar TKA)</h4>
               <p class="text-xs sm:text-sm font-semibold text-slate-900 mb-1">${lkpdVars[1].label}: ${lkpdVars[1].prompt}</p>
-              <p class="text-[11px] text-slate-500 italic mb-2">Petunjuk: ${lkpdVars[1].hint}</p>
               <div class="text-xs sm:text-sm space-y-1 mb-2">
-                <label class="block">
-                  <input type="checkbox" ${chk('hots1')} onchange="window.saveLkpdField(${m.id}, 'hots1', this.checked)" />
-                  Saya sudah mengidentifikasi data yang diketahui dan yang ditanyakan.
-                </label>
-                <label class="block">
-                  <input type="checkbox" ${chk('hots2')} onchange="window.saveLkpdField(${m.id}, 'hots2', this.checked)" />
-                  Saya sudah memeriksa kembali ketepatan tanda (+ / −) atau rumus.
-                </label>
               </div>
               <div class="lkpd-write-box">
-                <small class="text-slate-500"><em>Ruang langkah penyelesaian (ketik ringkas atau kerjakan dengan tulisan tangan setelah dicetak):</em></small>
                 <textarea class="lkpd-textarea" rows="4" style="border:none; background:transparent; margin-top:4px;"
                   oninput="window.saveLkpdField(${m.id}, 'ans2', this.value)"
                   placeholder="Tuliskan langkah analisis dan kesimpulan akhir Aktivitas 2 di sini...">${cachedEdits[`lkpd_xii_p${m.id}_ans2`] || ""}</textarea>
